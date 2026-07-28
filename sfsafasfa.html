@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Panton — Duda Website Designer &amp; Developer</title>
+<meta name="description" content="James Panton designs and builds Duda websites for white-label agencies, direct clients, home service businesses, and SaaS startups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#E0DAD6;
+    --navy-2:#D6CEC8;
+    --navy-3:#EDE8E4;
+    --azure:#0A5BFF;
+    --sky:#2F5FD0;
+    --redline:#C1421A;
+    --white:#17130F;
+    --slate:#726B64;
+    --line:rgba(23,19,16,0.14);
+    --line-strong:rgba(23,19,16,0.30);
+    --on-accent:#F5F8FF;
+    --radius:14px;
+    --display:'Poppins',sans-serif;
+    --head:'Archivo',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy);
+    color:var(--white);
+    font-family:var(--display);
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---- Global paper grain overlay: fixed, non-interactive, real paper photo ---- */
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:999;
+    pointer-events:none;
+    opacity:.07;
+    mix-blend-mode:overlay;
+    background-image:url("paper-texture.jpg");
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:calc(50% + var(--grain-x, 0px)) calc(50% + var(--grain-y, 0px));
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 48px;}
+  @media(max-width:1024px){
+    /* RESPONSIVE: tablet — slightly tighter side padding */
+    .wrap{padding:0 32px;}
+  }
+  @media(max-width:640px){
+    /* RESPONSIVE: mobile — fixed 48px padding was eating ~30% of a
+       320px screen's width; drop to 20px so content has room to breathe */
+    .wrap{padding:0 20px;}
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--redline);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:'';width:16px;height:1px;background:var(--redline);}
+  h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-0.02em;line-height:1.08;transition:color .35s ease, letter-spacing .35s ease;cursor:default;}
+  h1:hover,h2:hover,h3:hover{letter-spacing:-0.01em;}
+  .muted{color:var(--slate);}
+
+  /* ---- Buttons: stamped / bracketed, not generic pills ---- */
+  .btn{
+    position:relative;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;
+    font-family:var(--mono);font-size:14px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+    border-radius:var(--radius);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--white);color:var(--on-accent);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(23,19,16,.28);}
+  .btn-ghost{border:1px dashed var(--line-strong);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--redline);color:var(--redline);}
+
+  /* ---- .brk: corner-bracket accent removed per request ---- */
+  .brk{position:relative;}
+
+  /* ---- Projects Showcase: dark, infinite mouse-driven carousel ---- */
+  .projects-showcase{
+    background:#0B0B0B;
+    color:#F5F5F5;
+    padding:110px 0 120px;
+    overflow:hidden;
+    position:relative;
+  }
+  @media(max-width:640px){
+    /* RESPONSIVE: 110px/120px padding is excessive on mobile */
+    .projects-showcase{padding:64px 0 72px;}
+  }
+  .projects-showcase .section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .projects-showcase .eyebrow{justify-content:center;color:var(--redline);}
+  .projects-showcase .eyebrow::before{background:var(--redline);}
+  .projects-showcase h2{color:#fff;font-size:clamp(34px,4.6vw,56px);margin-top:14px;}
+  .projects-showcase .section-sub{color:rgba(245,245,245,.55);margin-top:14px;font-size:17px;}
+
+  .carousel-rows{display:flex;flex-direction:column;gap:24px;}
+  .carousel-viewport{
+    position:relative;
+    width:100%;
+    overflow:hidden;
+    cursor:grab;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  }
+  .carousel-viewport:active{cursor:grabbing;}
+  .carousel-track{
+    display:flex;
+    gap:28px;
+    width:max-content;
+    will-change:transform;
+    padding:0 40px;
+  }
+  .project-card{
+    position:relative;
+    /* sized so ~3 cards fill the frame width at once */
+    width:calc((100vw - 160px) / 3);
+    min-width:320px;
+    max-width:600px;
+    flex:0 0 auto;
+    border-radius:22px;
+    overflow:hidden;
+    background:#141414;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+    transition:transform .4s cubic-bezier(0.22,1,0.36,1), box-shadow .4s ease, border-color .4s ease;
+  }
+  .project-card:hover{
+    transform:scale(1.02);
+    box-shadow:0 30px 70px rgba(0,0,0,.55);
+    border-color:rgba(255,255,255,.2);
+  }
+  .project-shot{
+    position:relative;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background-size:cover;
+    background-position:center;
+  }
+  .project-shot-fill{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:rgba(255,255,255,.35);text-align:center;padding:20px;
+    transition:transform .5s cubic-bezier(0.22,1,0.36,1), filter .5s ease;
+  }
+  .project-card:hover .project-shot-fill{transform:scale(1.06);filter:brightness(1.08) contrast(1.05);}
+  .shot-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.8), transparent 55%);
+    opacity:0;transition:opacity .4s ease;
+  }
+  .project-card:hover .shot-overlay{opacity:1;}
+  .card-content{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;}
+  .card-content .pname,
+  .card-content .pcat,
+  .card-content .pbtn{
+    opacity:0;transform:translateY(12px);
+    transition:opacity .4s ease, transform .4s cubic-bezier(0.22,1,0.36,1);
+  }
+  .project-card:hover .card-content .pname{opacity:1;transform:translateY(0);transition-delay:.04s;}
+  .project-card:hover .card-content .pcat{opacity:1;transform:translateY(0);transition-delay:.1s;}
+  .project-card:hover .card-content .pbtn{opacity:1;transform:translateY(0);transition-delay:.16s;}
+  .card-content .pname{font-family:var(--head);font-size:21px;font-weight:800;color:#fff;}
+  .card-content .pcat{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;}
+  .pbtn{
+    display:inline-flex;align-items:center;gap:7px;margin-top:12px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;color:#fff;
+    transition:background .3s ease, color .3s ease, transform .3s ease;
+  }
+  .pbtn .arrow{transition:transform .3s ease;}
+  .pbtn:hover{background:#fff;color:#0B0B0B;transform:scale(1.04);}
+  .pbtn:hover .arrow{transform:translateX(4px);}
+  @media(max-width:640px){
+    .project-card{width:82vw;min-width:0;}
+    .carousel-track{gap:18px;padding:0 16px;}
+    .carousel-rows{gap:16px;}
+  }
+
+  /* ---- Mouse-driven interaction system: shared bases ---- */
+  .cursor-glow{
+    position:fixed;top:0;left:0;
+    width:420px;height:420px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:40;
+    background:radial-gradient(circle, rgba(10,91,255,.10), transparent 70%);
+    transform:translate3d(-50%,-50%,0);
+    opacity:0;
+    transition:opacity .4s ease;
+    will-change:transform;
+  }
+  .magnetic{will-change:transform;}
+  .tilt-card{will-change:transform;perspective:800px;}
+  .nav-underline{
+    position:absolute;bottom:-4px;height:2px;background:var(--redline);
+    border-radius:2px;opacity:0;transition:opacity .25s ease;
+    will-change:transform,width;pointer-events:none;
+  }
+  @media(prefers-reduced-motion: reduce){
+    .cursor-glow{display:none;}
+  }
+
+  /* ---- Nav ---- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(224,218,214,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .logo{font-family:var(--mono);font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:7px;height:7px;background:var(--redline);border-radius:50%;}
+  .navlinks{display:flex;gap:36px;font-size:15px;font-family:var(--mono);color:var(--slate);position:relative;}
+  .navlinks a:hover{color:var(--white);}
+  .navcta{display:flex;align-items:center;gap:18px;}
+
+  /* RESPONSIVE: hamburger toggle — hidden on desktop, shown ≤860px */
+  .menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;border:none;cursor:pointer;
+    padding:8px;
+    /* 44px+ tap target for touch accessibility */
+    min-width:44px;min-height:44px;
+    align-items:center;justify-content:center;
+  }
+  .menu-toggle span{
+    width:22px;height:2px;background:var(--white);
+    border-radius:2px;transition:transform .3s ease, opacity .3s ease;
+  }
+  .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-toggle.open span:nth-child(2){opacity:0;}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  @media(max-width:860px){
+    /* RESPONSIVE: desktop nav links replaced by a slide-down panel */
+    .navlinks{
+      display:flex;
+      flex-direction:column;
+      gap:0;
+      position:fixed;
+      top:65px;left:0;right:0;
+      background:var(--navy);
+      border-bottom:1px solid var(--line-strong);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .35s ease;
+      z-index:49;
+    }
+    .navlinks.open{max-height:400px;}
+    .navlinks a{
+      padding:16px 24px;
+      border-top:1px solid var(--line);
+      /* full-width, comfortably tappable rows */
+    }
+    .nav-underline{display:none;} /* underline indicator is a desktop-hover-only detail */
+    .menu-toggle{display:flex;}
+    .navcta .btn{padding:12px 20px;font-size:13px;} /* slightly smaller CTA to fit small headers */
+  }
+
+  @media(max-width:480px){
+    /* RESPONSIVE: hide the "Start a project" header CTA on very small
+       phones to prevent header crowding/wrapping — hamburger stays visible */
+    .navcta .btn{display:none;}
+  }
+
+  /* ---- Blueprint grid backdrop ---- */
+  .blueprint{position:relative;}
+  .blueprint::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+    url(background-4.webp),
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-position:center top;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .blueprint > *{position:relative;z-index:1;}
+
+  /* ---- Hero ---- */
+  .hero{
+    position:relative;
+    z-index:2;
+    overflow:visible;
+    padding:90px 0 0;
+    text-align:center;
+    background-color:var(--navy);
+    background-image:
+     url("background-4.webp"),
+      radial-gradient(ellipse 60% 50% at 18% 8%, rgba(10,91,255,.10), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 86% 18%, rgba(193,66,26,.12), transparent 60%);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero h1{font-size:clamp(56px,8vw,104px);line-height:1.02;margin:18px auto 22px;max-width:1080px;}
+  .hero h1 em{font-style:italic;font-weight:900;color:var(--redline);}
+  .hero p{font-size:19px;color:var(--slate);max-width:560px;margin:0 auto 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  @media(max-width:640px){
+    /* RESPONSIVE: less top padding on mobile (sticky header + hamburger
+       take proportionally more space on a small screen) */
+    .hero{padding:60px 0 0;}
+    /* RESPONSIVE: full-width stacked buttons are easier to tap on mobile */
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;justify-content:center;}
+  }
+
+  /* scattered background elements — motion now driven entirely by JS mouse-parallax */
+  .hero-shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+  .h-circle{position:absolute;border:1.5px dashed var(--line-strong);border-radius:50%;will-change:transform;}
+  .h-circle.c1{width:240px;height:240px;top:4%;left:2%;}
+  .h-circle.c2{width:150px;height:150px;bottom:6%;right:4%;}
+  .h-tag{
+    position:absolute;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line-strong);border-radius:999px;padding:9px 18px;
+    background:var(--navy-2);color:var(--redline);
+    will-change:transform;
+  }
+  .h-tag.t1{top:12%;right:8%;}
+  .h-tag.t2{top:56%;left:2%;color:var(--sky);}
+  .h-tag.t3{top:8%;right:22%;}
+  .h-dim{
+    position:absolute;font-family:var(--mono);font-size:11px;color:var(--slate);
+    display:flex;align-items:center;gap:6px;will-change:transform;
+  }
+  .h-dim::before,.h-dim::after{content:'';width:26px;height:1px;background:var(--line-strong);}
+  .h-dim.d1{top:16%;right:1%;}
+  @media(max-width:900px){.h-circle,.h-tag,.h-dim{display:none;}}
+
+  /* oversized mockup that overlaps the section boundary below */
+  .hero-mock-wrap{
+    position:relative;z-index:3;
+    max-width:1000px;margin:60px auto 70px;
+  }
+  .hero-mock-wrap .mock{box-shadow:0 40px 90px rgba(23,19,16,.20);}
+  @media(max-width:760px){.hero-mock-wrap{margin-bottom:40px;}}
+
+  .mock{
+    position:relative;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    background-color:var(--navy-2);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    padding:0;
+  }
+  .mock-bar{
+    display:flex;align-items:center;gap:6px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--slate);
+  }
+  .mock-bar span{width:8px;height:8px;border-radius:50%;background:var(--line-strong);}
+  .mock-url{margin-left:8px;color:var(--slate);}
+  .mock-body{padding:32px;display:flex;flex-direction:column;gap:16px;min-height:420px;}
+  @media(max-width:640px){
+    /* RESPONSIVE: smaller mockup on phones — the fixed 420px height was
+       oversized relative to a small viewport */
+    .mock-body{padding:18px;gap:10px;min-height:260px;}
+  }
+  .mock-block{background:var(--navy-3);border:1px solid var(--line);border-radius:6px;height:18px;}
+  .mock-block.w60{width:60%;}
+  .mock-block.w40{width:40%;}
+  .mock-block.tall{height:170px;}
+  .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  .callout{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    white-space:nowrap;
+  }
+  .callout::before{content:'';width:22px;height:1px;background:currentColor;}
+  @media(max-width:1024px){.callout{display:none;}}
+
+  /* ---- section shell w/ blueprint tag ---- */
+  .section{
+    padding:90px 0;border-top:1px solid var(--line);position:relative;
+    background-color:var(--navy);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+  }
+  @media(max-width:640px){
+    /* RESPONSIVE: 90px top/bottom is excessive on a phone screen */
+    .section{padding:56px 0;}
+  }
+  .section-tag{
+    font-family:var(--mono);font-size:12px;color:var(--slate);
+    position:absolute;top:-1px;right:32px;
+    background:var(--navy);padding:6px 10px;
+    border:1px solid var(--line);border-top:none;
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(40px,5.4vw,68px);margin-top:14px;}
+  .section-head h2 em{font-style:italic;font-weight:900;color:var(--redline);}
+  .section-head p{color:var(--slate);margin-top:14px;font-size:18px;}
+
+  /* ---- stats: spec-sheet ledger, not card grid ---- */
+  .ledger{display:flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;}
+  .ledger-item{flex:1;padding:26px 24px;border-right:1px dashed var(--line-strong);border-radius:0;}
+  .ledger-item:last-child{border-right:none;}
+  .ledger-item .tag{font-family:var(--mono);font-size:11px;color:var(--redline);letter-spacing:.08em;text-transform:uppercase;}
+  .ledger-item .num{font-family:var(--head);font-size:clamp(24px,2.6vw,34px);font-weight:700;margin:8px 0 4px;}
+  .ledger-item .label{color:var(--slate);font-size:14px;}
+  @media(max-width:760px){ .ledger{flex-wrap:wrap;border-radius:var(--radius);} .ledger-item{flex:0 0 50%;border-bottom:1px dashed var(--line-strong);} }
+
+  /* ---- about ---- */
+  .about{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start;}
+  @media(max-width:860px){
+    /* RESPONSIVE: stack portrait above text instead of squeezing two columns */
+    .about{grid-template-columns:1fr;gap:32px;}
+    .portrait{max-width:340px;margin:0 auto;} /* keep portrait from stretching full-width */
+  }
+  .portrait{
+    aspect-ratio:3/4;border-radius:var(--radius);
+    background-color:var(--navy-2);
+    background-image:linear-gradient(160deg,var(--navy-3),var(--navy-2));
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);color:var(--slate);font-size:13px;text-align:center;padding:20px;
+  }
+  .caps{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .cap{
+    font-family:var(--mono);font-size:12px;color:var(--sky);
+    border:1px solid var(--line-strong);padding:7px 12px;border-radius:999px;
+  }
+  .timeline{margin-top:34px;border-left:1px dashed var(--line-strong);padding-left:22px;display:flex;flex-direction:column;gap:22px;}
+  .tl-item .yr{font-family:var(--mono);font-size:14px;color:var(--redline);}
+  .tl-item h4{font-family:var(--head);font-size:20px;margin:4px 0 2px;}
+  .tl-item p{color:var(--slate);font-size:16px;}
+
+  /* ---- services: staggered bento, not uniform grid ---- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    grid-auto-rows:auto;
+    gap:20px;
+  }
+  .service{
+    background:var(--navy-2);border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:34px;
+  }
+  .service:nth-child(1){grid-column:1/5;}
+  .service:nth-child(2){grid-column:5/7;}
+  .service:nth-child(3){grid-column:1/3;}
+  .service:nth-child(4){grid-column:3/7;}
+  .service .idx{font-family:var(--mono);color:var(--redline);font-size:14px;}
+  .service h3{font-family:var(--head);font-size:26px;margin:14px 0 14px;}
+  .service li{color:var(--slate);font-size:16px;padding:5px 0;display:flex;gap:8px;}
+  .service li::before{content:'▸';color:var(--sky);}
+  @media(max-width:860px){
+    .services-grid{grid-template-columns:1fr;}
+    .service:nth-child(1),.service:nth-child(2),.service:nth-child(3),.service:nth-child(4){grid-column:auto;}
+  }
+
+  /* ---- process ---- */
+  .process{display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;}
+  .p-row{display:grid;grid-template-columns:110px 1fr;border-top:1px dashed var(--line);}
+  .p-row:first-child{border-top:none;}
+  .p-day{font-family:var(--mono);font-size:14px;color:var(--redline);padding:24px 20px;background:var(--navy-2);border-right:1px solid var(--line);}
+  .p-content{padding:24px 26px;background:var(--navy-2);}
+  .p-content h4{font-family:var(--head);font-size:20px;margin-bottom:6px;}
+  .p-content p{color:var(--slate);font-size:16px;}
+  @media(max-width:640px){.p-row{grid-template-columns:1fr;}.p-day{border-right:none;border-bottom:1px solid var(--line);padding:14px 20px;}}
+
+  /* ---- pricing: spec-plate cards ---- */
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .lane{
+    border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:34px;background:var(--navy-2);display:flex;flex-direction:column;
+  }
+  .lane .btn{align-self:flex-start;} /* don't stretch to full card width */
+  .lane.highlight{border-color:var(--redline);}
+  .lane .tag{font-family:var(--mono);font-size:13px;color:var(--redline);letter-spacing:.06em;}
+  .lane h3{font-family:var(--head);font-size:30px;margin:10px 0 8px;}
+  .lane p.desc{color:var(--slate);font-size:16px;margin-bottom:22px;}
+  .lane ul{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;flex:1;}
+  .lane li{font-size:16px;color:var(--white);display:flex;gap:8px;}
+  .lane li::before{content:'✓';color:var(--redline);}
+  @media(max-width:760px){
+    .lanes{grid-template-columns:1fr;}
+    /* RESPONSIVE: full-width CTA buttons are easier to tap on mobile */
+    .lane .btn{width:100%;justify-content:center;}
+  }
+
+  /* ---- FAQ ---- */
+  .faq-item{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;padding:0 22px;background:var(--navy-2);}
+  .faq-item:last-child{margin-bottom:0;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;color:var(--white);
+    font-family:var(--head);font-size:19px;font-weight:600;
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  }
+  .faq-q .plus{font-family:var(--mono);color:var(--redline);font-size:20px;transition:transform .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--slate);font-size:16px;}
+  .faq-a p{padding-bottom:22px;max-width:640px;}
+  .faq-item.open .faq-a{max-height:260px;}
+
+  /* ---- testimonials: staggered offset, not matched columns ---- */
+  .testi-note{
+    font-family:var(--mono);font-size:12px;color:var(--slate);
+    border:1px dashed var(--line-strong);border-radius:var(--radius);padding:12px 16px;margin-bottom:40px;
+  }
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .testi{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--navy-2);}
+  .testi:nth-child(2){transform:translateY(28px);}
+  .testi p.quote{font-size:16px;color:var(--white);margin-bottom:18px;}
+  .testi .who{display:flex;align-items:center;gap:10px;}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--navy-3);border:1px solid var(--line-strong);}
+  .who .name{font-size:15px;font-weight:600;}
+  .who .role{font-size:14px;color:var(--slate);}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr;} .testi:nth-child(2){transform:none;}}
+
+  /* ---- contact ---- */
+  .contact{
+    border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:56px;text-align:center;position:relative;overflow:hidden;
+    background-color:var(--navy-2);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+  }
+  @media(max-width:640px){
+    /* RESPONSIVE: reduce padding, and stack the email/select/button in
+       the contact form full-width for easier mobile use */
+    .contact{padding:32px 22px;}
+    .contact-form{flex-direction:column;}
+    .contact-form input, .contact-form select, .contact-form button{width:100%;}
+  }
+  .stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    border:2px solid var(--redline);border-radius:999px;
+    color:var(--redline);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 18px;transform:rotate(-3deg);margin-bottom:22px;
+  }
+  .contact h2{font-family:var(--head);font-size:clamp(40px,5.6vw,68px);margin-bottom:14px;}
+  .contact p{color:var(--slate);margin-bottom:30px;}
+  .contact-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto;}
+  .contact-form input, .contact-form select{
+    flex:1;min-width:200px;padding:14px 16px;border-radius:4px;
+    border:1px solid var(--line-strong);background:var(--navy-3);color:var(--white);font-family:var(--display);font-size:16px;border-radius:var(--radius);
+  }
+
+  /* ---- footer ---- */
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-links{display:flex;gap:24px;font-size:15px;font-family:var(--mono);color:var(--slate);}
+  .foot-links a:hover{color:var(--white);}
+  .copyright{font-family:var(--mono);font-size:12px;color:var(--slate);}
+
+  /* motion for these is now driven by JS mouse-parallax — see script at bottom */
+  .testi, .cap, .mock, .portrait, .avatar, .logo .dot{will-change:transform;}
+
+  /* ---- Marquee / dark contrast band ---- */
+  .marquee-section{
+    position:relative;
+    z-index:1;
+    background-color:var(--white);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    overflow:hidden;
+    padding:22px 0;
+    border-top:1px solid var(--line-strong);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .marquee-track{
+    display:flex;
+    width:max-content;
+    animation:marquee 24s linear infinite;
+  }
+  .marquee-track .set{display:flex;align-items:center;}
+  .marquee-track span{
+    font-family:var(--mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--navy);padding:0 26px;white-space:nowrap;
+    display:flex;align-items:center;gap:26px;
+  }
+  .marquee-track span::after{content:'✦';color:var(--redline);font-size:12px;}
+  /* ---- Manifesto: full-bleed solid color statement section ---- */
+  .manifesto{
+    background-color:var(--redline);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    color:#fff;
+    padding:110px 0;
+  }
+  @media(max-width:640px){
+    /* RESPONSIVE: 110px padding is oversized relative to a phone screen */
+    .manifesto{padding:64px 0;}
+  }
+  .manifesto .eyebrow{color:rgba(255,255,255,.85);}
+  .manifesto .eyebrow::before{background:rgba(255,255,255,.6);}
+  .manifesto h2{
+    font-size:clamp(42px,6.2vw,78px);
+    line-height:1.08;
+    margin:22px 0 44px;
+    max-width:1000px;
+  }
+  .manifesto h2 em{
+    font-style:italic;
+    font-weight:900;
+    text-decoration:underline;
+    text-decoration-thickness:3px;
+    text-underline-offset:6px;
+  }
+  .manifesto-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:820px;}
+  .manifesto-cols p{color:rgba(255,255,255,.85);font-size:17px;line-height:1.6;}
+  @media(max-width:700px){.manifesto-cols{grid-template-columns:1fr;}}
+
+  @keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media(prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+    .testi, .cap, .mock, .portrait, .avatar, .logo .dot{ animation:none; }
+    .testi:nth-child(2){transform:translateY(28px);}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" id="navLogo"><span class="dot"></span>JAMES PANTON</a>
+      <div class="navlinks" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#about">About</a>
+        <span class="nav-underline" id="navUnderline"></span>
+      </div>
+      <div class="navcta">
+        <a class="btn btn-primary magnetic" href="#contact">Start a project</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-shapes" aria-hidden="true">
+    <span class="h-circle c1" data-parallax="0.02"></span>
+    <span class="h-circle c2" data-parallax="0.035"></span>
+    <span class="h-tag t1" data-parallax="0.05">Duda Certified</span>
+    <span class="h-tag t2" data-parallax="0.07" style="color:var(--sky);">Mobile-First</span>
+    <span class="h-tag t3" data-parallax="0.045">SEO Structured</span>
+    <span class="h-dim d1" data-parallax="0.03">// 240px grid</span>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">DUDA WEBSITE DESIGNER &amp; DEVELOPER</div>
+    <h1 data-parallax="0.015">Duda websites,<br><em>engineered.</em></h1>
+    <p>I design and build Duda websites for white-label agencies, direct clients, home service businesses, and SaaS startups — structured to convert, and built so your team can run it without me.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary magnetic" href="#contact">Start a project ↗</a>
+      <a class="btn btn-ghost magnetic" href="#services">See services →</a>
+    </div>
+
+    <div class="hero-mock-wrap" data-parallax="0.02">
+      <div class="mock brk">
+        <div class="mock-bar"><span></span><span></span><span></span><span class="mock-url">yourbusiness.com</span></div>
+        <div class="mock-body">
+          <div class="mock-block w40"></div>
+          <div class="mock-block tall"></div>
+          <div class="mock-grid">
+            <div class="mock-block" style="height:90px;"></div>
+            <div class="mock-block" style="height:90px;"></div>
+          </div>
+          <div class="mock-block w60"></div>
+          <div class="mock-block w40"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="set">
+      <span>Duda Certified</span>
+      <span>White-Label Ready</span>
+      <span>SEO Structured</span>
+      <span>Mobile First</span>
+      <span>48H Turnaround</span>
+      <span>Owner-Editable Handoff</span>
+    </div>
+    <div class="set" aria-hidden="true">
+      <span>Duda Certified</span>
+      <span>White-Label Ready</span>
+      <span>SEO Structured</span>
+      <span>Mobile First</span>
+      <span>48H Turnaround</span>
+      <span>Owner-Editable Handoff</span>
+    </div>
+  </div>
+</div>
+
+<section id="stats">
+  <div class="wrap">
+    <div class="ledger">
+      <div class="ledger-item"><div class="tag">Fig. 01</div><div class="num">Duda</div><div class="label">Certified platform specialist</div></div>
+      <div class="ledger-item"><div class="tag">Fig. 02</div><div class="num">2–4wk</div><div class="label">Kickoff to live, typical</div></div>
+      <div class="ledger-item"><div class="tag">Fig. 03</div><div class="num">48h</div><div class="label">Revision turnaround, agency work</div></div>
+      <div class="ledger-item"><div class="tag">Fig. 04</div><div class="num">100%</div><div class="label">Mobile-first, SEO-structured</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section blueprint" id="about">
+  <div class="section-tag">// 01 ABOUT</div>
+  <div class="wrap">
+    <div class="about">
+      <div class="portrait brk tilt-card" data-parallax="0.025">[ Portrait —<br>replace with photo ]</div>
+      <div>
+        <div class="eyebrow">HELLO</div>
+        <h2 style="margin-top:14px;font-size:clamp(38px,4.4vw,56px);">I'm James Panton, <em style="color:var(--redline);font-style:italic;font-weight:900;">Duda Specialist</em></h2>
+        <p class="muted" style="margin-top:16px;max-width:520px;">I build Duda websites for agencies, direct clients, and founders who need more than a template — service-area structure for home services, and conversion-focused landing pages for SaaS and startups. Every build ships with the custom motion and interaction craft most Duda sites skip.</p>
+        <div class="caps">
+          <span class="cap">Duda</span>
+          <span class="cap">HTML5 / CSS</span>
+          <span class="cap">JavaScript</span>
+          <span class="cap">GSAP</span>
+          <span class="cap">SEO</span>
+          <span class="cap">Figma</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="yr">2024 — Present</div>
+            <h4>Duda Website Designer &amp; Developer</h4>
+            <p>Direct clients, agency white-label production, and SaaS landing pages.</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">Earlier</div>
+            <h4>Frontend &amp; Interaction Design</h4>
+            <p>Custom motion, scroll storytelling, and premium UI across independent projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <div class="eyebrow">SINCE 2024</div>
+    <h2>Great websites aren't built on templates — they're <em>engineered.</em></h2>
+    <div class="manifesto-cols">
+      <p>Every build is mobile-first, SEO-structured, and handed off clean — no bloated page builders, no guesswork.</p>
+      <p>From white-label agency pipelines to direct client launches, nothing ships until it's tested across devices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-tag">// 02 SERVICES</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHAT I DO</div>
+      <h2>Four ways to <em>work together</em></h2>
+      <p>Every build is mobile-first, SEO-structured, and handed off clean — whether you're an agency, a founder, or a local business.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 01</div>
+        <h3>White-Label Production</h3>
+        <ul>
+          <li>Agency-branded Duda builds</li>
+          <li>Templated systems &amp; widget libraries</li>
+          <li>Clean handoff documentation</li>
+        </ul>
+      </div>
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 02</div>
+        <h3>Direct Client Websites</h3>
+        <ul>
+          <li>Design + build, end to end</li>
+          <li>Owner-editable content</li>
+          <li>SEO-ready launch checklist</li>
+        </ul>
+      </div>
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 03</div>
+        <h3>Home Services</h3>
+        <ul>
+          <li>Click-to-call &amp; quote forms</li>
+          <li>Service-area pages</li>
+          <li>Local schema &amp; reviews</li>
+        </ul>
+      </div>
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 04</div>
+        <h3>SaaS &amp; Startup Landing Pages</h3>
+        <ul>
+          <li>Conversion-first structure</li>
+          <li>Pricing &amp; feature sections</li>
+          <li>Waitlist &amp; signup routing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-showcase">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">SELECTED WORK</div>
+      <h2>Projects, in motion.</h2>
+      <p class="section-sub">A few recent builds — swap these placeholders for real screenshots once you've got them.</p>
+    </div>
+  </div>
+
+  <div class="carousel-rows">
+    <div class="carousel-viewport" id="carouselViewportA">
+      <div class="carousel-track" id="carouselTrackA">
+        <!-- Row 1 — Set A -->
+        <article class="project-card tilt-card" data-set="a">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#1a1a1a,#2a2a2a);">
+            <div class="project-shot-fill">[ Screenshot — aCXend ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">aCXend</div>
+              <div class="pcat">Agency Website · Duda</div>
+              <a class="pbtn" href="#">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="a">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#151b2e,#0a5bff22);">
+            <div class="project-shot-fill">[ Screenshot — Aria ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Aria</div>
+              <div class="pcat">SaaS Landing Page</div>
+              <a class="pbtn" href="#">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="a">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#1c1c1c,#2f2f2f);">
+            <div class="project-shot-fill">[ Screenshot — Inspiration Library ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Inspiration Library</div>
+              <div class="pcat">Full-Stack Web App · Next.js</div>
+              <a class="pbtn" href="#">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Row 1 — Set B (duplicate for seamless loop) -->
+        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#1a1a1a,#2a2a2a);">
+            <div class="project-shot-fill">[ Screenshot — aCXend ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">aCXend</div>
+              <div class="pcat">Agency Website · Duda</div>
+              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#151b2e,#0a5bff22);">
+            <div class="project-shot-fill">[ Screenshot — Aria ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Aria</div>
+              <div class="pcat">SaaS Landing Page</div>
+              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#1c1c1c,#2f2f2f);">
+            <div class="project-shot-fill">[ Screenshot — Inspiration Library ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Inspiration Library</div>
+              <div class="pcat">Full-Stack Web App · Next.js</div>
+              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="carousel-viewport" id="carouselViewportB">
+      <div class="carousel-track" id="carouselTrackB">
+        <!-- Row 2 — Set A -->
+        <article class="project-card tilt-card" data-set="a">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#161616,#242424);">
+            <div class="project-shot-fill">[ Screenshot — Wow Mobile Wash ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Wow Mobile Wash</div>
+              <div class="pcat">Local Service Website</div>
+              <a class="pbtn" href="#">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="a">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#1a1512,#2c231d);">
+            <div class="project-shot-fill">[ Screenshot — Randy's Garage ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Randy's Garage</div>
+              <div class="pcat">Concierge Vehicle Rental</div>
+              <a class="pbtn" href="#">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="a">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#181818,#2a2a2a);">
+            <div class="project-shot-fill">[ Screenshot — Aiden Cole Portfolio ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Aiden Cole</div>
+              <div class="pcat">Portfolio Concept · Editorial</div>
+              <a class="pbtn" href="#">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <!-- Row 2 — Set B (duplicate for seamless loop) -->
+        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#161616,#242424);">
+            <div class="project-shot-fill">[ Screenshot — Wow Mobile Wash ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Wow Mobile Wash</div>
+              <div class="pcat">Local Service Website</div>
+              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#1a1512,#2c231d);">
+            <div class="project-shot-fill">[ Screenshot — Randy's Garage ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Randy's Garage</div>
+              <div class="pcat">Concierge Vehicle Rental</div>
+              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
+          <div class="project-shot" style="background-image:linear-gradient(155deg,#181818,#2a2a2a);">
+            <div class="project-shot-fill">[ Screenshot — Aiden Cole Portfolio ]</div>
+            <div class="shot-overlay"></div>
+            <div class="card-content">
+              <div class="pname">Aiden Cole</div>
+              <div class="pcat">Portfolio Concept · Editorial</div>
+              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section blueprint" id="process">
+  <div class="section-tag">// 03 PROCESS</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">THE PROCESS</div>
+      <h2>From brief to live. <em>No mystery.</em></h2>
+    </div>
+    <div class="process">
+      <div class="p-row">
+        <div class="p-day">DAY 1</div>
+        <div class="p-content"><h4>Kickoff</h4><p>Brief received, scope confirmed, goals and content reviewed on a kickoff call.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 2–3</div>
+        <div class="p-content"><h4>Design direction</h4><p>Homepage direction drafted directly in Duda — real layout and type, not moodboards.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 4–9</div>
+        <div class="p-content"><h4>Build</h4><p>Full site build-out, content placement, and interaction polish.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 10–12</div>
+        <div class="p-content"><h4>Review &amp; revise</h4><p>Structured revision rounds, SEO checklist, and QA across devices.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 13–14</div>
+        <div class="p-content"><h4>Launch &amp; handoff</h4><p>Site goes live, with a walkthrough so your team can run it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-tag">// 04 PRICING</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">PICK YOUR LANE</div>
+      <h2>Two ways to <em>get started</em></h2>
+    </div>
+    <div class="lanes">
+      <div class="lane brk tilt-card">
+        <div class="tag">JP · PROJECT</div>
+        <h3>Project Build</h3>
+        <p class="desc">One website, done right — for businesses with a launch in mind.</p>
+        <ul>
+          <li>Design + Duda build from one person</li>
+          <li>2–4 weeks, kickoff to live URL</li>
+          <li>SEO-ready structure &amp; local schema</li>
+          <li>Two structured rounds of revisions</li>
+          <li>Owner-editable handoff &amp; walkthrough</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Book a call</a>
+      </div>
+      <div class="lane highlight brk tilt-card">
+        <div class="tag">JP · RETAINER</div>
+        <h3>White-Label Retainer</h3>
+        <p class="desc">A Duda production partner for agencies that ship every month.</p>
+        <ul>
+          <li>New client sites under your agency's brand</li>
+          <li>Templated systems &amp; widget libraries</li>
+          <li>48-hour turnaround on revisions</li>
+          <li>Documented handoff your team can run</li>
+          <li>Month-to-month, no long contracts</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book a call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section blueprint" id="faq">
+  <div class="section-tag">// 05 FAQ</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked <em>questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Why hire a Duda specialist instead of a generalist? <span class="plus">+</span></button>
+        <div class="faq-a"><p>I build exclusively on Duda, so your site launches faster, converts better, and hands off cleanly to your team — no time spent learning the platform on your project.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you work with agencies on a white-label basis? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — I build under your agency's brand with templated systems and documented handoff, so your clients never know I exist.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does a Duda website take to build? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Most standard sites launch in 2–4 weeks from kickoff. Larger builds with custom interactions or multi-location structure typically run 4–8 weeks.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you redesign an existing Duda site? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. I take over existing Duda sites for redesigns, conversion improvements, and SEO restructuring, and can audit what's holding your site back.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What does a project cost? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Pricing depends on scope. Send a short brief through the form below and I'll reply within one business day with a quote and timeline.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <div class="section-tag">// 06 TESTIMONIALS</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">TESTIMONIALS</div>
+      <h2>What clients say about <em>working together</em></h2>
+    </div>
+    <div class="testi-note">Placeholder content — swap in real client names, roles, and quotes once your first projects are live.</div>
+    <div class="testi-grid">
+      <div class="testi tilt-card">
+        <p class="quote">"[Add a short quote about the build process, communication, or turnaround here.]"</p>
+        <div class="who"><div class="avatar"></div><div><div class="name">[Client Name]</div><div class="role">[Company / Role]</div></div></div>
+      </div>
+      <div class="testi tilt-card">
+        <p class="quote">"[Add a short quote about results — rankings, inquiries, or conversions here.]"</p>
+        <div class="who"><div class="avatar"></div><div><div class="name">[Client Name]</div><div class="role">[Company / Role]</div></div></div>
+      </div>
+      <div class="testi tilt-card">
+        <p class="quote">"[Add a short quote from an agency partner about handoff or reliability here.]"</p>
+        <div class="who"><div class="avatar"></div><div><div class="name">[Client Name]</div><div class="role">[Agency / Role]</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact blueprint brk">
+      <div class="stamp">Now booking new projects</div><br>
+      <h2>Let's build a website that <em style="color:var(--redline);">works</em> as hard as you do.</h2>
+      <p>Tell me about your project — I'll reply within one business day with next steps and a realistic timeline.</p>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="email" placeholder="Your email" required>
+        <select>
+          <option>White-Label Production</option>
+          <option>Direct Client Website</option>
+          <option>Home Services Website</option>
+          <option>SaaS / Startup Landing Page</option>
+          <option>Something else</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="logo" href="#top"><span class="dot"></span>JAMES PANTON</a>
+      <div class="foot-links">
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@jamespanton.com">Email</a>
+      </div>
+      <div class="copyright">© 2026 James Panton</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // RESPONSIVE: mobile hamburger menu toggle (nav links have no other
+  // way to be reached below 860px without this)
+  (function(){
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    if(!toggle || !links) return;
+
+    function closeMenu(){
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    toggle.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    // Close the panel after tapping a link, so it doesn't stay open
+    // when the page jumps to the section.
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  })();
+
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+// =====================================================================
+// MOUSE-DRIVEN MOTION ENGINE
+// -----------------------------------------------------------------
+// Replaces the old load/scroll-triggered animations with continuous,
+// cursor-reactive motion. Structure:
+//   1. Global smoothed cursor state (single rAF loop, lerp-eased)
+//   2. Cursor glow, hero parallax layers, grain drift, nav logo —
+//      all driven off that one loop (no duplicate rAF calls)
+//   3. Magnetic buttons — pulled toward cursor within a radius
+//   4. Card tilt — per-card 3D tilt + glass-reflection highlight
+//   5. Nav underline — smoothly follows the hovered link
+// Everything is transform/opacity only (GPU-friendly), listeners are
+// passive, and the whole system no-ops under prefers-reduced-motion.
+// =====================================================================
+(function initMotionEngine(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced) return; // leave everything at its static CSS default
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  // ---- 1. Global cursor state -------------------------------------
+  // rawX/rawY: pixel offset of the cursor from the viewport center.
+  // smoothX/smoothY: eased version, used by every subsystem below.
+  let rawX = 0, rawY = 0;
+  let smoothX = 0, smoothY = 0;
+  let mousePageX = window.innerWidth / 2;
+  let mousePageY = window.innerHeight / 2;
+  const CURSOR_LERP = 0.08;
+
+  window.addEventListener('mousemove', (e) => {
+    mousePageX = e.clientX;
+    mousePageY = e.clientY;
+    rawX = e.clientX - window.innerWidth / 2;
+    rawY = e.clientY - window.innerHeight / 2;
+  }, { passive: true });
+
+  // ---- 2a. Cursor glow ------------------------------------------------
+  const glow = document.getElementById('cursorGlow');
+  let glowVisible = false;
+  window.addEventListener('mousemove', () => {
+    if(!glowVisible && glow){ glow.style.opacity = '1'; glowVisible = true; }
+  }, { passive: true, once: true });
+
+  // ---- 2b. Hero / decorative parallax layers ---------------------------
+  // Each element's data-parallax value is a small multiplier; final
+  // offset = smoothed cursor offset * multiplier (keeps movement subtle
+  // — a few px for headline/images, a bit more for background shapes).
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]')).map(el => ({
+    el,
+    depth: parseFloat(el.dataset.parallax) || 0.02
+  }));
+
+  // ---- 2c. Magnetic buttons -----------------------------------------
+  const magneticEls = Array.from(document.querySelectorAll('.magnetic')).map(el => ({
+    el,
+    rect: el.getBoundingClientRect(),
+    curX: 0, curY: 0
+  }));
+  const MAGNETIC_RADIUS = 90;
+  const MAGNETIC_STRENGTH = 0.35;
+
+  function refreshMagneticRects(){
+    magneticEls.forEach(m => { m.rect = m.el.getBoundingClientRect(); });
+  }
+  window.addEventListener('resize', refreshMagneticRects, { passive: true });
+  window.addEventListener('scroll', refreshMagneticRects, { passive: true });
+
+  // ---- 2d. Nav logo subtle rotation -----------------------------------
+  const navLogo = document.getElementById('navLogo');
+
+  // ---- main rAF loop ---------------------------------------------------
+  function tick(){
+    smoothX = lerp(smoothX, rawX, CURSOR_LERP);
+    smoothY = lerp(smoothY, rawY, CURSOR_LERP);
+
+    // Cursor glow follows the raw (unsmoothed) position closely, with
+    // just enough lerp baked into CURSOR_LERP-driven smoothX/Y reuse
+    // to feel silky rather than glued to the pointer.
+    if(glow){
+      glow.style.transform = `translate3d(${mousePageX}px, ${mousePageY}px, 0)`;
+    }
+
+    // Paper grain drifts slightly OPPOSITE the cursor for a subtle
+    // parallax-against-content feel.
+    document.documentElement.style.setProperty('--grain-x', (smoothX * -0.04) + 'px');
+    document.documentElement.style.setProperty('--grain-y', (smoothY * -0.04) + 'px');
+
+    // Hero shapes / headline / images
+    parallaxEls.forEach(({ el, depth }) => {
+      const x = clamp(smoothX * depth, -40, 40);
+      const y = clamp(smoothY * depth, -40, 40);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+
+    // Magnetic buttons: pull toward cursor only within radius, ease
+    // back to (0,0) once the cursor leaves.
+    magneticEls.forEach((m) => {
+      const cx = m.rect.left + m.rect.width / 2;
+      const cy = m.rect.top + m.rect.height / 2;
+      const dx = mousePageX - cx;
+      const dy = mousePageY - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      let targetX = 0, targetY = 0;
+      if(dist < MAGNETIC_RADIUS){
+        targetX = dx * MAGNETIC_STRENGTH;
+        targetY = dy * MAGNETIC_STRENGTH;
+      }
+      m.curX = lerp(m.curX, targetX, 0.15);
+      m.curY = lerp(m.curY, targetY, 0.15);
+      m.el.style.transform = `translate3d(${m.curX}px, ${m.curY}px, 0)`;
+    });
+
+    // Logo: a couple degrees of rotation tied to horizontal cursor position.
+    if(navLogo){
+      const rot = clamp((smoothX / (window.innerWidth / 2)) * 6, -6, 6);
+      navLogo.style.transform = `rotate(${rot}deg)`;
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // ---- 3. Nav underline: smoothly follows the hovered link -------------
+  const navLinksWrap = document.getElementById('navLinks');
+  const underline = document.getElementById('navUnderline');
+  if(navLinksWrap && underline){
+    const links = navLinksWrap.querySelectorAll('a');
+    links.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        const linkRect = link.getBoundingClientRect();
+        const wrapRect = navLinksWrap.getBoundingClientRect();
+        underline.style.width = linkRect.width + 'px';
+        underline.style.transform = `translateX(${linkRect.left - wrapRect.left}px)`;
+        underline.style.transition = 'transform .3s cubic-bezier(0.22,1,0.36,1), width .3s cubic-bezier(0.22,1,0.36,1), opacity .25s ease';
+        underline.style.opacity = '1';
+      }, { passive: true });
+    });
+    navLinksWrap.addEventListener('mouseleave', () => {
+      underline.style.opacity = '0';
+    }, { passive: true });
+  }
+
+  // ---- 4. Card tilt + glass reflection ---------------------------------
+  // Only the currently-hovered card computes a tilt target; a single
+  // shared lerp loop per card (started on enter, stopped once settled)
+  // keeps this cheap even with 15+ cards on the page.
+  const TILT_MAX = 8;      // degrees
+  const TILT_LERP = 0.15;
+
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    let targetRX = 0, targetRY = 0, curRX = 0, curRY = 0;
+    let hovering = false;
+    let raf = null;
+    // Capture whatever background-image the card already has (e.g. a
+    // real photo you've swapped in) so the glass-reflection layer can
+    // sit ON TOP of it during hover and be fully restored afterward —
+    // never wiped out.
+    const originalBg = card.style.backgroundImage || '';
+
+    function frame(){
+      curRX = lerp(curRX, targetRX, TILT_LERP);
+      curRY = lerp(curRY, targetRY, TILT_LERP);
+      card.style.transform = `perspective(800px) rotateX(${curRX}deg) rotateY(${curRY}deg) scale(${hovering ? 1.02 : 1})`;
+
+      const settled = Math.abs(curRX - targetRX) < 0.01 && Math.abs(curRY - targetRY) < 0.01;
+      if(hovering || !settled){
+        raf = requestAnimationFrame(frame);
+      } else {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+        card.style.backgroundImage = originalBg; // restore, don't clear
+        raf = null;
+      }
+    }
+
+    card.addEventListener('mouseenter', () => {
+      hovering = true;
+      if(!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;   // 0..1
+      const py = (e.clientY - rect.top) / rect.height;   // 0..1
+      const nx = px * 2 - 1;                              // -1..1
+      const ny = py * 2 - 1;
+
+      targetRY = nx * TILT_MAX;
+      targetRX = -ny * TILT_MAX;
+
+      // Shadow shifts opposite the cursor, like light coming from
+      // the cursor's direction.
+      card.style.boxShadow = `${(-nx * 14)}px ${(-ny * 14) + 20}px 50px rgba(0,0,0,.35)`;
+
+      // Soft glass-reflection highlight layered ON TOP of any existing
+      // background-image (never replaces it) — added as a background
+      // layer, not a pseudo-element, so it never conflicts with the
+      // corner-bracket ::before/::after used on several of these cards.
+      const reflection = `radial-gradient(480px circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,.08), transparent 45%)`;
+      card.style.backgroundImage = originalBg ? `${reflection}, ${originalBg}` : reflection;
+    }, { passive: true });
+
+    card.addEventListener('mouseleave', () => {
+      hovering = false;
+      targetRX = 0;
+      targetRY = 0;
+      if(!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+  });
+})();
+
+// =====================================================================
+// PROJECT CAROUSEL — infinite, cursor-reactive, rAF-driven
+// -----------------------------------------------------------------
+// How it works:
+//  1. Each row's track contains its card list twice ("set A" + "set B").
+//  2. We measure the pixel width of ONE set (setWidth).
+//  3. Position is tracked as a plain number and wrapped with modulo,
+//     so it can grow/shrink forever while always mapping back into
+//     the [0, setWidth) range — that's what makes the loop seamless.
+//  4. On desktop, cursor X position (relative to viewport center)
+//     sets a TARGET speed. Actual speed eases toward that target
+//     every frame (lerp), so direction/speed changes are smooth,
+//     never instant.
+//  5. On touch devices, mouse tracking is disabled; a simple swipe
+//     handler adds momentum to the position instead.
+//  6. Respects prefers-reduced-motion: autoplay + mouse-driven speed
+//     are disabled entirely; native horizontal scroll takes over.
+//  Reusable: call createCarousel(viewportEl, trackEl, { direction }) —
+//  direction: 1 = scrolls left (default), -1 = scrolls right.
+// =====================================================================
+function createCarousel(viewport, track, options){
+  if(!viewport || !track) return;
+  const direction = (options && options.direction) || 1;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+  if(prefersReduced){
+    // Accessibility fallback: no auto-motion, just let the browser
+    // handle horizontal scrolling natively.
+    viewport.style.overflowX = 'auto';
+    viewport.style.webkitMaskImage = 'none';
+    viewport.style.maskImage = 'none';
+    track.style.width = 'max-content';
+    return;
+  }
+
+  // ---- config ----------------------------------------------------
+  const BASE_SPEED = 0.45 * direction;   // px/frame idle autoplay drift
+  const MAX_BOOST = 2.6;                 // extra px/frame at full cursor deflection
+  const SPEED_LERP = 0.06;               // how fast actual speed eases to target speed
+  const DEADZONE = 0.08;                 // fraction of half-width treated as "center, no push"
+
+  // ---- state -------------------------------------------------------
+  let setWidth = 0;             // px width of one full card set
+  let position = 0;             // current scroll offset (px)
+  let currentSpeed = BASE_SPEED;
+  let targetSpeed = BASE_SPEED;
+
+  function measure(){
+    const setA = track.querySelectorAll('[data-set="a"]');
+    if(!setA.length) return;
+    const first = setA[0];
+    const last = setA[setA.length - 1];
+    const trackStyles = getComputedStyle(track);
+    const gap = parseFloat(trackStyles.gap) || 0;
+    setWidth = (last.offsetLeft + last.offsetWidth) - first.offsetLeft + gap;
+  }
+
+  function lerp(a, b, t){ return a + (b - a) * t; }
+
+  // ---- desktop cursor-reactive speed --------------------------------
+  function onMouseMove(e){
+    if(isTouch) return;
+    const rect = viewport.getBoundingClientRect();
+    const relX = e.clientX - rect.left;                 // 0..width
+    const half = rect.width / 2;
+    let norm = (relX - half) / half;                    // -1 (left) .. 1 (right)
+    norm = Math.max(-1, Math.min(1, norm));
+
+    if(Math.abs(norm) < DEADZONE){
+      targetSpeed = BASE_SPEED;                          // center = gentle drift
+    } else {
+      // Right side => push left (translateX grows more negative).
+      // Left side  => push right (reverses direction).
+      // NOT multiplied by `direction` — cursor position should feel
+      // the same in screen-space for both rows; only their idle
+      // autoplay direction differs.
+      targetSpeed = BASE_SPEED + norm * MAX_BOOST;
+    }
+  }
+  function onMouseLeave(){ targetSpeed = BASE_SPEED; }
+
+  if(!isTouch){
+    viewport.addEventListener('mousemove', onMouseMove, { passive: true });
+    viewport.addEventListener('mouseleave', onMouseLeave, { passive: true });
+  }
+
+  // ---- touch / tablet swipe fallback ---------------------------------
+  if(isTouch){
+    let lastTouchX = 0;
+    let swipeVelocity = 0;
+
+    viewport.addEventListener('touchstart', (e) => {
+      lastTouchX = e.touches[0].clientX;
+      swipeVelocity = 0;
+    }, { passive: true });
+
+    viewport.addEventListener('touchmove', (e) => {
+      const x = e.touches[0].clientX;
+      const delta = lastTouchX - x;
+      position += delta;
+      swipeVelocity = delta;
+      lastTouchX = x;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', () => {
+      // Let swipe momentum decay into the normal autoplay speed.
+      targetSpeed = BASE_SPEED + swipeVelocity * 0.3;
+    }, { passive: true });
+  }
+
+  // ---- main render loop ------------------------------------------------
+  function tick(){
+    currentSpeed = lerp(currentSpeed, targetSpeed, SPEED_LERP);
+    position += currentSpeed;
+
+    // Wrap position into [0, setWidth) so the loop never runs out —
+    // this is what makes it feel infinite in both directions.
+    if(setWidth > 0){
+      position = ((position % setWidth) + setWidth) % setWidth;
+    }
+
+    track.style.transform = `translate3d(${-position}px, 0, 0)`;
+    requestAnimationFrame(tick);
+  }
+
+  // ---- boot --------------------------------------------------------
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure, { passive: true });
+
+  requestAnimationFrame(tick);
+}
+
+(function initProjectCarousels(){
+  createCarousel(
+    document.getElementById('carouselViewportA'),
+    document.getElementById('carouselTrackA'),
+    { direction: 1 }
+  );
+  createCarousel(
+    document.getElementById('carouselViewportB'),
+    document.getElementById('carouselTrackB'),
+    { direction: -1 }
+  );
+})();
+</script>
+
+</body>
+</html>
