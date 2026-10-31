@@ -90,94 +90,132 @@
   .btn-ghost:hover{border-color:var(--redline);color:var(--redline);}
   .brk{position:relative;}
 
-  .projects-showcase{
-    background:#0B0B0B;
-    color:#F5F5F5;
-    padding:110px 0 120px;
-    overflow:hidden;
-    position:relative;
+  /* PROJECT IMAGES: keep files in images/ beside index.html.
+     Each project image and destination can be edited in its card below. */
+  .projects-showcase{--work-ink:#29241f;--work-accent:#b94825;--work-line:#d9d1c7;background:#f4f1eb;color:var(--work-ink);padding:100px clamp(20px,4vw,72px);position:relative;}
+  .work-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.6fr);gap:24px;align-items:stretch;}
+  .work-intro{position:static;z-index:auto;background:none;border:0;backdrop-filter:none;padding:36px 26px 36px 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+  .work-kicker,.work-category,.work-number,.work-link,.work-all{font-family:var(--mono);text-transform:uppercase;}
+  .work-kicker{display:flex;align-items:center;gap:10px;font-size:10px;line-height:1.7;letter-spacing:.15em;color:#746d64;margin-bottom:30px;}
+  .work-kicker::before{content:'';flex:0 0 6px;height:6px;border-radius:50%;background:var(--work-accent);}
+  .projects-showcase .work-title{font:400 clamp(64px,6.5vw,104px)/.94 Archivo,'Times New Roman',serif;letter-spacing:-.065em;color:var(--work-ink);margin:0 0 28px;}
+  .work-intro p{max-width:280px;color:#746d64;font-size:14px;line-height:1.9;}
+  .work-all{display:inline-flex;align-items:center;gap:15px;margin-top:38px;font-size:10px;letter-spacing:.1em;color:var(--work-ink);cursor:pointer;border:0;padding:0;background:none;text-align:left;}
+  .work-all-icon{width:48px;height:48px;flex-shrink:0;border:1px solid #b6ab9d;border-radius:50%;display:grid;place-items:center;font:24px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .25s;}
+  .work-all:hover .work-all-icon{background:var(--work-accent);border-color:var(--work-accent);color:#fff;transform:rotate(-35deg);}
+  .work-card{display:grid;grid-template-columns:38% 62%;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#e8e0d5;color:var(--work-ink);min-width:0;text-decoration:none;border:1px solid #34251b0a;transition:transform .3s,box-shadow .3s;}
+  .work-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #4a38251a;}
+  .work-card--featured{min-height:500px;background:#302e2a;color:#faf7ef;}
+  .work-copy{position:relative;grid-column:1;grid-row:1;padding:clamp(26px,3vw,44px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+  .work-number{display:inline-flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.12em;line-height:1.5;margin-bottom:32px;opacity:.65;}
+  .work-number::after{content:'';display:block;background:currentColor;width:32px;height:1px;}
+  .projects-showcase .work-name{font:400 clamp(32px,3.5vw,54px)/1.05 Archivo,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 18px;color:inherit;overflow-wrap:normal;}
+  .work-category{font-size:9px;letter-spacing:.1em;line-height:1.6;margin-bottom:22px;color:#74634f;}
+  .work-card--featured .work-category{color:#d8c4a8;}
+  .work-description{font-size:13px;line-height:1.85;max-width:280px;color:#655d54;}
+  .work-card--featured .work-description{color:#d5d0c7;}
+  .work-link{display:inline-flex;align-items:center;gap:13px;margin-top:30px;font-size:10px;letter-spacing:.06em;line-height:1.5;white-space:nowrap;}
+  .work-link > span{width:31px;height:31px;border:1px solid #a4947d70;border-radius:50%;display:grid;place-items:center;font:16px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s;}
+  .work-card:hover .work-link > span{background:var(--work-accent);border-color:var(--work-accent);color:#fff;}
+  .work-art{position:relative;grid-column:2;grid-row:1;min-width:0;min-height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px 26px 34px 12px;background:radial-gradient(ellipse at 60% 45%,#fff6 0,transparent 70%);}
+  .work-card--featured .work-art{background:radial-gradient(ellipse at 65% 45%,#86786370 0,transparent 72%);}
+  .work-art img{display:block;width:100%;height:100%;max-height:480px;object-fit:contain;object-position:center;filter:drop-shadow(0 20px 18px #1f1a1520);transition:transform .45s cubic-bezier(.2,.7,.3,1);}
+  .work-card:hover .work-art img{transform:scale(1.035);}
+  .work-image-placeholder{position:absolute;inset:32px 24px 32px 12px;border:1px solid #84766450;border-radius:12px;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:16px;padding:24px;font:400 clamp(28px,3vw,44px)/1.1 Archivo,sans-serif;letter-spacing:-.03em;background:linear-gradient(145deg,#ffffff30,#ffffff08);box-shadow:0 20px 40px #1d171510;}
+  .work-image-placeholder::before{content:'● ● ●';position:absolute;left:17px;top:13px;font:8px var(--mono);letter-spacing:4px;opacity:.4;}
+  .work-image-placeholder span{font:10px/1.8 var(--mono);letter-spacing:0;opacity:.65;}
+  .work-art.image-missing .work-image-placeholder{display:flex;}
+  .work-art.image-missing img{visibility:hidden;}
+  .work-bottom{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .work-bottom .work-card{min-height:420px;grid-template-columns:40% 60%;}
+  .work-bottom .work-copy{padding:32px;}
+  .work-bottom .work-name{font-size:36px;}
+  .work-bottom .work-description{font-size:12px;}
+  .work-bottom .work-category{font-size:9px;}
+  .work-card--pkj{background:#e1d0b6;}
+  .work-more{max-width:1440px;margin:64px auto 0;padding-top:36px;border-top:1px solid var(--work-line);}
+  .work-more[hidden]{display:none;}
+  .work-more-title{font:400 clamp(32px,3vw,44px)/1.1 Archivo,sans-serif;letter-spacing:-.04em;margin-bottom:28px;}
+  .work-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;}
+  .more-project-card{display:block;min-width:0;overflow:hidden;border:1px solid #d9d1c7;border-radius:16px;background:#faf8f4;color:var(--work-ink);transition:transform .3s,box-shadow .3s;}
+  .more-project-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px #43322215;}
+  .more-project-image{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f9f4eb,#ded4c5);border-bottom:1px solid #d9d1c7;}
+  .more-project-image img{display:block;width:100%;height:100%;padding:18px;object-fit:contain;object-position:center;transition:transform .4s;}
+  .more-project-card:hover img{transform:scale(1.045);}
+  .more-project-placeholder{position:absolute;inset:22px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:22px;text-align:center;border:1px solid #b9ad9c90;border-radius:10px;font:400 27px/1.15 Archivo,sans-serif;background:#ffffff35;box-shadow:0 10px 22px #45322008;}
+  .more-project-placeholder::before{content:'● ● ●';position:absolute;left:13px;top:10px;font:7px var(--mono);letter-spacing:3px;color:#a69a88;}
+  .more-project-placeholder span{font:10px/1.7 var(--mono);color:#746c60;}
+  .more-project-image.image-missing .more-project-placeholder{display:flex;}
+  .more-project-image.image-missing img{visibility:hidden;}
+  .more-project-caption{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 22px;}
+  .more-project-caption h4{font:400 24px/1.2 Archivo,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere;}
+  .more-project-cta{flex-shrink:0;font:9px/1.6 var(--mono);letter-spacing:.03em;text-transform:uppercase;}
+  .more-project-cta > span{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #d1c7b9;border-radius:50%;margin-left:7px;font:15px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s;}
+  .more-project-card:hover .more-project-cta > span{background:var(--work-accent);border-color:var(--work-accent);color:white;}
+  .projects-showcase a:focus-visible,.work-all:focus-visible{outline:3px solid var(--work-accent);outline-offset:5px;}
+  @media(min-width:761px) and (max-width:1100px){
+    .projects-showcase{padding-top:72px;padding-bottom:72px;}.work-layout{grid-template-columns:1fr 2fr;gap:20px;}.work-intro{padding-right:10px;}.projects-showcase .work-title{font-size:68px;}
+    .work-card--featured{grid-template-columns:45% 55%;min-height:470px;}.work-copy{padding:26px;}.projects-showcase .work-name{font-size:36px;}.work-art{padding:24px 16px 24px 0;}
+    .work-bottom{gap:20px;}.work-bottom .work-card{display:flex;flex-direction:column;}.work-bottom .work-art{order:0;min-height:0;height:270px;padding:24px;}.work-bottom .work-copy{order:1;padding:28px;}.work-bottom .work-description{max-width:100%;}.work-bottom .work-number{margin-bottom:20px;}
+    .work-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
   }
-  @media(max-width:640px){ .projects-showcase{padding:64px 0 72px;} }
-  .projects-showcase .section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
-  .projects-showcase .eyebrow{justify-content:center;color:var(--redline);}
-  .projects-showcase .eyebrow::before{background:var(--redline);}
-  .projects-showcase h2{color:#fff;font-size:clamp(34px,4.6vw,56px);margin-top:14px;}
-  .projects-showcase .section-sub{color:rgba(245,245,245,.55);margin-top:14px;font-size:17px;}
-
-  .carousel-rows{display:flex;flex-direction:column;gap:24px;}
-  .carousel-viewport{ position:relative; width:100%; overflow:hidden; cursor:default; }
-  .carousel-viewport::before,
-  .carousel-viewport::after{
-    content:'';
-    position:absolute;
-    top:0; bottom:0;
-    width:9%;
-    min-width:36px;
-    pointer-events:none;
+  @media(max-width:760px){
+    .projects-showcase{padding:56px 20px;}.work-layout{display:flex;flex-direction:column;gap:20px;}.work-intro{padding:0 0 20px;}.work-kicker{margin-bottom:24px;}.projects-showcase .work-title{font-size:76px;}.work-intro p{max-width:340px;font-size:14px;}.work-all{margin-top:28px;}
+    .work-bottom{display:grid;grid-template-columns:1fr;gap:20px;}.work-card,.work-card--featured,.work-bottom .work-card{min-height:0;display:flex;flex-direction:column;border-radius:16px;}
+    .work-art{order:0;width:100%;height:280px;min-height:0;padding:24px;}.work-art img{height:100%;max-height:none;}.work-image-placeholder{inset:24px;font-size:34px;}.work-copy,.work-bottom .work-copy{order:1;padding:28px;}
+    .work-number{margin-bottom:22px;}.projects-showcase .work-name,.work-bottom .work-name{font-size:40px;margin-bottom:16px;}.work-category,.work-bottom .work-category{font-size:10px;margin-bottom:16px;}.work-description,.work-bottom .work-description{font-size:14px;max-width:100%;}.work-link{margin-top:24px;}
+    .work-more{margin-top:40px;padding-top:28px;}.work-more-grid{grid-template-columns:1fr;gap:20px;}.more-project-caption{padding:22px;}.more-project-caption h4{font-size:25px;}
   }
-  .carousel-viewport::before{left:0; background:linear-gradient(90deg,#0B0B0B,rgba(11,11,11,0));}
-  .carousel-viewport::after{right:0; background:linear-gradient(270deg,#0B0B0B,rgba(11,11,11,0));}
-  .carousel-track{ display:flex; gap:28px; width:max-content; will-change:transform; padding:0 40px; }
-  .project-card{
-    position:relative;
-    width:calc((100vw - 160px) / 3);
-    min-width:320px;
-    max-width:600px;
-    flex:0 0 auto;
-    border-radius:22px;
-    overflow:hidden;
-    background:#141414;
-    border:1px solid rgba(255,255,255,.08);
-    box-shadow:0 20px 50px rgba(0,0,0,.4);
-    transition:transform .4s cubic-bezier(0.22,1,0.36,1), box-shadow .4s ease, border-color .4s ease;
-    contain:layout paint;
+  /* Larger type and images, with compact card spacing. */
+  .projects-showcase{padding:64px clamp(16px,3vw,48px);}
+  .work-layout,.work-bottom{gap:18px;}
+  .work-intro{padding:24px 20px 24px 0;}
+  .work-kicker{font-size:12px;}
+  .work-intro p{font-size:17px;line-height:1.75;}
+  .work-all{font-size:14px;gap:12px;}
+  .work-card--featured{grid-template-columns:36% 64%;min-height:560px;}
+  .work-copy{padding:26px;}
+  .projects-showcase .work-name{font-size:clamp(42px,3.8vw,60px);}
+  .work-number{font-size:12px;margin-bottom:22px;}
+  .work-category,.work-bottom .work-category{font-size:12px;line-height:1.6;margin-bottom:16px;}
+  .work-description,.work-bottom .work-description{font-size:16px;line-height:1.75;max-width:100%;}
+  .work-link{font-size:13px;margin-top:22px;}
+  .work-art{padding:0;}
+  .work-art img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center top;filter:none;}
+  .work-bottom .work-card{display:flex;flex-direction:column;min-height:0;}
+  .work-bottom .work-art{order:0;min-height:0;height:auto;aspect-ratio:16/10;flex-shrink:0;padding:0;}
+  .work-bottom .work-copy{order:1;padding:24px;}
+  .work-bottom .work-name{font-size:44px;}
+  .work-bottom .work-number{margin-bottom:18px;}
+  .work-more-grid{gap:18px;}
+  .more-project-image{aspect-ratio:4/3;}
+  .more-project-image img{padding:0;object-fit:cover;object-position:center top;}
+  .more-project-caption{padding:18px;gap:12px;align-items:flex-start;flex-wrap:wrap;}
+  .more-project-caption h4{font-size:30px;}
+  .more-project-cta{font-size:12px;}
+  .work-image-placeholder,.more-project-placeholder{inset:10px;gap:0;padding:0;border:0;background:transparent;box-shadow:none;color:currentColor;opacity:.35;}
+  .work-image-placeholder::before,.more-project-placeholder::before{content:none;}
+  @media(min-width:761px) and (max-width:1100px){
+    .work-layout{grid-template-columns:1fr 2.3fr;}
+    .work-card--featured{display:flex;flex-direction:column;min-height:0;}
+    .work-card--featured .work-art{order:0;height:360px;min-height:0;}
+    .work-card--featured .work-copy{order:1;padding:24px;}
+    .work-bottom .work-copy{padding:22px;}
+    .projects-showcase .work-name,.work-bottom .work-name{font-size:42px;}
   }
-  .project-card:hover{
-    transform:scale(1.02);
-    box-shadow:0 30px 70px rgba(0,0,0,.55);
-    border-color:rgba(255,255,255,.2);
+  @media(max-width:760px){
+    .projects-showcase{padding:44px 16px;}
+    .work-intro{padding:0 0 16px;}
+    .work-card--featured{display:flex;min-height:0;}
+    .work-art,.work-card--featured .work-art{height:340px;min-height:0;order:0;padding:0;}
+    .work-bottom .work-art{height:auto;aspect-ratio:4/3;}
+    .work-copy,.work-bottom .work-copy{padding:22px;order:1;}
+    .projects-showcase .work-name,.work-bottom .work-name{font-size:44px;}
+    .work-description,.work-bottom .work-description{font-size:16px;}
+    .more-project-caption{padding:18px;}
+    .more-project-caption h4{font-size:30px;}
   }
-  .project-shot{ position:relative; aspect-ratio:4/3; overflow:hidden; background-size:cover; background-position:center; }
-  .project-shot-fill{
-    position:absolute;inset:0;
-    display:flex;align-items:center;justify-content:center;
-    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
-    color:rgba(255,255,255,.35);text-align:center;padding:20px;
-    transition:transform .5s cubic-bezier(0.22,1,0.36,1), filter .5s ease;
-  }
-  .project-card:hover .project-shot-fill{transform:scale(1.06);filter:brightness(1.08) contrast(1.05);}
-  .shot-overlay{
-    position:absolute;inset:0;
-    background:linear-gradient(to top, rgba(0,0,0,.8), transparent 55%);
-    opacity:0;transition:opacity .4s ease;
-  }
-  .project-card:hover .shot-overlay{opacity:1;}
-  .card-content{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;}
-  .card-content .pname,
-  .card-content .pcat,
-  .card-content .pbtn{
-    opacity:0;transform:translateY(12px);
-    transition:opacity .4s ease, transform .4s cubic-bezier(0.22,1,0.36,1);
-  }
-  .project-card:hover .card-content .pname{opacity:1;transform:translateY(0);transition-delay:.04s;}
-  .project-card:hover .card-content .pcat{opacity:1;transform:translateY(0);transition-delay:.1s;}
-  .project-card:hover .card-content .pbtn{opacity:1;transform:translateY(0);transition-delay:.16s;}
-  .card-content .pname{font-family:var(--head);font-size:21px;font-weight:800;color:#fff;}
-  .card-content .pcat{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;}
-  .pbtn{
-    display:inline-flex;align-items:center;gap:7px;margin-top:12px;
-    font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
-    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;color:#fff;
-    transition:background .3s ease, color .3s ease, transform .3s ease;
-  }
-  .pbtn .arrow{transition:transform .3s ease;}
-  .pbtn:hover{background:#fff;color:#0B0B0B;transform:scale(1.04);}
-  .pbtn:hover .arrow{transform:translateX(4px);}
-  @media(max-width:640px){
-    .project-card{width:82vw;min-width:0;}
-    .carousel-track{gap:18px;padding:0 16px;}
-    .carousel-rows{gap:16px;}
-  }
+  @media(prefers-reduced-motion:reduce){.projects-showcase *{transition:none!important;}.work-card:hover,.more-project-card:hover,.work-card:hover img,.more-project-card:hover img,.work-all:hover .work-all-icon{transform:none;}}
 
   .cursor-glow{
     position:fixed;top:0;left:0;
@@ -200,7 +238,7 @@
   }
   @media(prefers-reduced-motion: reduce){ .cursor-glow{display:none;} }
 
-  header{
+  body > header{
     position:sticky;top:0;z-index:50;
     background:rgba(224,218,214,.88);
     backdrop-filter:blur(10px);
@@ -761,6 +799,168 @@
   </div>
 </section>
 
+<section class="projects-showcase" id="projects" aria-labelledby="selected-work-title">
+  <div class="work-layout">
+    <div class="work-intro">
+      <div class="work-kicker">Selected work / Case studies</div>
+      <h2 class="work-title" id="selected-work-title">Selected<br>work</h2>
+      <p>Real websites for real businesses. Thoughtful design, strategic structure and seamless Duda development.</p>
+      <button class="work-all" type="button" aria-expanded="false" aria-controls="all-projects">
+        <span class="work-all-icon" aria-hidden="true">→</span><span class="work-all-label">View all projects</span>
+      </button>
+    </div>
+    <a class="work-card work-card--featured" href="https://www.ezcontractors.ca/" target="_blank" rel="noopener noreferrer" aria-label="View TerraNovus website (opens in a new tab)">
+      <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="ezcontractor.jpg" alt="TerraNovus website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+      <div class="work-copy">
+        <span class="work-number">01</span>
+        <h3 class="work-name">EZ Contractors</h3>
+        <p class="work-category">Construction &amp; Renovation</p>
+        <p class="work-description">A modern, user-focused website for a residential and commercial renovation contractor, designed to showcase their services, highlight quality craftsmanship, and generate client inquiries.</p>
+        <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+    <div class="work-bottom">
+      <a class="work-card work-card--metal" href="https://www.ironcityrodsandcustoms.com/" target="_blank" rel="noopener noreferrer" aria-label="View Metaltrendz website (opens in a new tab)">
+        <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="ironcity.jpg" alt="IronCity website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="work-copy">
+          <span class="work-number">02</span>
+          <h3 class="work-name">Iron City Rods &amp; Customs</h3>
+          <p class="work-category">Custom Auto Shop</p>
+          <p class="work-description">
+Iron City Rods and Customs is a custom car shop specializing in classic car restoration, hot rod builds, and automotive customization.</p>
+          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="work-card work-card--pkj" href="https://www.allseasoncomfortheatingandac.com/" target="_blank" rel="noopener noreferrer" aria-label="View PKJ Designs website (opens in a new tab)">
+        <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="hvac.jpg" alt="PKJ Designs website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="work-copy">
+          <span class="work-number">03</span>
+          <h3 class="work-name">All Season Comfort Heating &amp; AC</h3>
+          <p class="work-category">HVAC Contractor</p>
+          <p class="work-description">All Season Comfort Heating & AC is an HVAC company providing heating and air conditioning services</p>
+          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div> 
+  <div class="work-more" id="all-projects" hidden>
+    <h3 class="work-more-title">More projects</h3>
+    <div class="work-more-grid">
+      <!-- Project image: images/doright.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.mybridalbliss.ca/" target="_blank" rel="noopener noreferrer" aria-label="View Do Right Electrical website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="wedding.jpg" alt="Bridal Bliss Wedding Planning & Event Design" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Bridal Bliss Wedding</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/whitsunday-blinds.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.abquickpaintingsevices.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Whitsunday Blinds website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="abquick.jpg" alt="abquickpaintingseviceswebsite project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>AB Quick</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/golden-city.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.triggerpointprotection.com/" target="_blank" rel="noopener noreferrer" aria-label="View Golden City website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="triggerpoint.jpg" alt="Trigger point website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Trigger Point</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/chaffey-power.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.thatprintedvinylplace.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Chaffey Power website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="merchant.jpg" alt="thatprintedvinylplace website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>That Printedvinyl</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/decadence-gifts.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.metaltrendz.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Decadence Gifts website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="metal.jpg" alt="metaltrendz website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Metal Trendz</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/dunnrite.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dunnriteplumbing.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dunnrite website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="plumbing.jpg" alt="Dunnrite website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Dunnrite</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/wrights-welding.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.pkjdesigns.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Wright’s Welding website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="pkj.jpg" alt="https://www.pkjdesigns.com.au/ website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>PKJ Design's</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/dynamic-4x4.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dynamic4x4.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic 4x4 website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="mecha.jpg" alt="Dynamic 4x4 website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Dynamic 4x4</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/priority-painters.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="http://terranovus.net.au/" target="_blank" rel="noopener noreferrer" aria-label="View Priority Painters website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="cons.jpg" alt="terranovus website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Terranvous</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="services">
   <div class="section-tag">// 02 SERVICES</div>
   <div class="wrap">
@@ -810,165 +1010,7 @@
   </div>
 </section>
 
-<section class="projects-showcase">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="eyebrow">SELECTED WORK</div>
-      <h2>Projects, in motion.</h2>
-      <p class="section-sub">A few recent builds — swap these placeholders for real screenshots once you've got them.</p>
-    </div>
-  </div>
 
-  <div class="carousel-rows">
-    <div class="carousel-viewport" id="carouselViewportA">
-      <div class="carousel-track" id="carouselTrackA">
-       <article class="project-card tilt-card" data-set="a">
-    <div class="project-shot" style="background-image: url('doright.png');">
-        <div class="shot-overlay"></div>
-
-        <div class="card-content">
-            <div class="pname">Doright</div>
-            <div class="pcat">Electrical Website · Duda</div>
-
-            <a class="pbtn"
-               href="https://www.dorightelectrical.com.au/"
-               target="_blank"
-               rel="noopener noreferrer">
-                View Project <span class="arrow">↗</span>
-            </a>
-        </div>
-    </div>
-</article>
-        <article class="project-card tilt-card" data-set="a">
-          <div class="project-shot" style="background-image:url('Screenshot\ 2026-07-24\ 222244.png'), linear-gradient(155deg,#151b2e,#0a5bff22);">
-            <div class="project-shot-fill">[ Screenshot — Aria ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">terranovus</div>
-              <div class="pcat">Construction Website · Duda</div>
-              <a class="pbtn" href="https://www.terranovus.net.au/">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="a">
-          <div class="project-shot" style="background-image: url('Screenshot\ 2026-07-24\ 221739.png'),  linear-gradient(155deg,#1c1c1c,#2f2f2f);">
-            <div class="project-shot-fill">[ Screenshot — Inspiration Library ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Blinds</div>
-              <div class="pcat">Decoration Website · Duda</div>
-              <a class="pbtn" href="https://www.whitsundayblinds.com.au/">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
-          <div class="project-shot" style="background-image: url('Screenshot\ 2026-07-24\ 222106.png'), linear-gradient(155deg,#1a1a1a,#2a2a2a);">
-            <div class="project-shot-fill">[ Screenshot — aCXend ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Golden City</div>
-              <div class="pcat">Landscaping Website · Duda</div>
-              <a class="pbtn" href="https://www.goldencitynurseryandlandscapesupplies.com.au/" tabindex="-1">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
-          <div class="project-shot" style="background-image: url('Screenshot\ 2026-07-24\ 222131.png'), linear-gradient(155deg,#151b2e,#0a5bff22);">
-            <div class="project-shot-fill">[ Screenshot — Aria ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Chaffeypower</div>
-            <div class="pcat">Equipment Website · Duda</div>
-              <a class="pbtn" href="https://www.chaffeypower.com.au/" tabindex="-1">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
-          <div class="project-shot" style="background-image: url('Screenshot\ 2026-07-24\ 222214.png'),linear-gradient(155deg,#1c1c1c,#2f2f2f);">
-            <div class="project-shot-fill">[ Screenshot — Inspiration Library ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">decadencegifts</div>
-               <div class="pcat">Gift Website · Duda</div>
-              <a class="pbtn" href="https://www.decadencegifts.com.au/" tabindex="-1">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-
-    <div class="carousel-viewport" id="carouselViewportB">
-      <div class="carousel-track" id="carouselTrackB">
-        <article class="project-card tilt-card" data-set="a">
-          <div class="project-shot" style="background-image: url('dunnrite.png'),linear-gradient(155deg,#161616,#242424);">
-            <div class="project-shot-fill">[ Screenshot — Wow Mobile Wash ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Dunnrite</div>
-                <div class="pcat">Plumbing Website · Duda</div>
-              <a class="pbtn" href="https://www.dunnriteplumbing.com.au/">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="a">
-          <div class="project-shot" style="background-image: url('metaltrendz.png'), linear-gradient(155deg,#1a1512,#2c231d);">
-            <div class="project-shot-fill">[ Screenshot — Randy's Garage ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Metaltrendz</div>
-             <div class="pcat">Fabrication Website · Duda</div>
-              <a class="pbtn" href="https://www.metaltrendz.com.au/">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="a">
-          <div class="project-shot" style="background-image: url('whrites.png'), linear-gradient(155deg,#181818,#2a2a2a);">
-            <div class="project-shot-fill">[ Screenshot — Aiden Cole Portfolio ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Whrit's Welding</div>
-               <div class="pcat">Welding Website · Duda</div>
-              <a class="pbtn" href="https://www.wrightsweldingoperations.com.au/">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
-          <div class="project-shot" style="background-image:url('dynamic\ 4x4.png'), linear-gradient(155deg,#161616,#242424);">
-            <div class="project-shot-fill">[ Screenshot — Wow Mobile Wash ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Dynami4x4</div>
-             <div class="pcat">Automotive Website · Duda</div>
-              <a class="pbtn" href="https://www.dynamic4x4.com.au/" tabindex="-1">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
-          <div class="project-shot" style="background-image:url('priority\ painters.png'), linear-gradient(155deg,#1a1512,#2c231d);">
-            <div class="project-shot-fill">[ Screenshot — Randy's Garage ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Priority Painters</div>
-             <div class="pcat">Painting Website · Duda</div>
-              <a class="pbtn" href="https://www.prioritypainters.com.au/" tabindex="-1">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card tilt-card" data-set="b" aria-hidden="true">
-          <div class="project-shot" style="background-image:url('doright.png'), linear-gradient(155deg,#181818,#2a2a2a);">
-            <div class="project-shot-fill">[ Screenshot — Aiden Cole Portfolio ]</div>
-            <div class="shot-overlay"></div>
-            <div class="card-content">
-              <div class="pname">Do Right</div>
-              <div class="pcat">Electrical Website · Duda</div>
-              <a class="pbtn" href="#" tabindex="-1">View Project <span class="arrow">↗</span></a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section1 blueprint" id="process">
   <div class="section-tag">// 03 PROCESS</div>
@@ -1344,115 +1386,25 @@
   });
 })();
 
-function createCarousel(viewport, track, options){
-  if(!viewport || !track) return;
-  const direction = (options && options.direction) || 1;
+// Standard project image files; no image is tied to the page scroll position.
+document.querySelectorAll('.work-art img, .more-project-image img').forEach((image) => {
+  const update = () => image.parentElement.classList.toggle('image-missing', !image.naturalWidth);
+  image.addEventListener('error', update);
+  image.addEventListener('load', update);
+  if (image.complete) update();
+});
 
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTouch = window.matchMedia('(pointer: coarse)').matches;
-
-  if(prefersReduced){
-    viewport.style.overflowX = 'auto';
-    viewport.style.webkitMaskImage = 'none';
-    viewport.style.maskImage = 'none';
-    track.style.width = 'max-content';
-    return;
-  }
-
-  const SCROLL_MULTIPLIER = 0.55;
-  const LERP = 0.09;
-  const HOVER_MAX_PUSH = 5;
-  const DEADZONE = 0.08;
-
-  let setWidth = 0;
-  let position = 0;
-  let targetPosition = 0;
-  let hoverPush = 0;
-  let lastScrollY = window.scrollY || window.pageYOffset || 0;
-  let viewportRect = viewport.getBoundingClientRect();
-
-  function measure() {
-    const setA = [...track.querySelectorAll('[data-set="a"]')];
-    if (!setA.length) return;
-
-    setWidth = setA.reduce((total, card) => {
-        const styles = getComputedStyle(card);
-        const margin =
-            parseFloat(styles.marginLeft) +
-            parseFloat(styles.marginRight);
-
-        return total + card.getBoundingClientRect().width + margin;
-    }, 0);
-
-    const gap = parseFloat(getComputedStyle(track).gap) || 0;
-    setWidth += gap * (setA.length - 1);
-    viewportRect = viewport.getBoundingClientRect();
-  }
-
-  function lerp(a, b, t){ return a + (b - a) * t; }
-
-  function onScroll(){
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const delta = scrollY - lastScrollY;
-    lastScrollY = scrollY;
-    targetPosition += delta * SCROLL_MULTIPLIER * direction;
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  function onMouseMove(e){
-    const relX = e.clientX - viewportRect.left;
-    const half = viewportRect.width / 2;
-    let norm = half > 0 ? (relX - half) / half : 0;
-    norm = Math.max(-1, Math.min(1, norm));
-
-    hoverPush = Math.abs(norm) < DEADZONE ? 0 : norm * HOVER_MAX_PUSH;
-  }
-  function onMouseLeave(){ hoverPush = 0; }
-
-  if(!isTouch){
-    viewport.addEventListener('mousemove', onMouseMove, { passive: true });
-    viewport.addEventListener('mouseleave', onMouseLeave, { passive: true });
-  }
-
-  function tick(){
-    if(hoverPush !== 0){
-      targetPosition += hoverPush;
-    }
-    position = lerp(position, targetPosition, LERP);
-
-    if(setWidth > 0 && Math.abs(position) > setWidth * 50){
-      const shift = Math.floor(position / setWidth) * setWidth;
-      position -= shift;
-      targetPosition -= shift;
-    }
-
-    const renderPos = setWidth > 0
-      ? ((position % setWidth) + setWidth) % setWidth
-      : position;
-
-    track.style.transform = `translate3d(${-renderPos}px, 0, 0)`;
-    requestAnimationFrame(tick);
-  }
-
-  measure();
-  window.addEventListener('resize', measure, { passive: true });
-  window.addEventListener('load', measure, { passive: true });
-
-  requestAnimationFrame(tick);
+// Expand the original project collection without leaving the page.
+const workToggle = document.querySelector('.work-all');
+const moreProjects = document.getElementById('all-projects');
+if (workToggle && moreProjects) {
+  workToggle.addEventListener('click', () => {
+    const expanded = workToggle.getAttribute('aria-expanded') === 'true';
+    workToggle.setAttribute('aria-expanded', String(!expanded));
+    moreProjects.hidden = expanded;
+    workToggle.querySelector('.work-all-label').textContent = expanded ? 'View all projects' : 'Show fewer projects';
+  });
 }
-
-(function initProjectCarousels(){
-  createCarousel(
-    document.getElementById('carouselViewportA'),
-    document.getElementById('carouselTrackA'),
-    { direction: 1 }
-  );
-  createCarousel(
-    document.getElementById('carouselViewportB'),
-    document.getElementById('carouselTrackB'),
-    { direction: -1 }
-  );
-})();
 </script>
 
 </body>

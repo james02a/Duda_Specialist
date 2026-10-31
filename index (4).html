@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Panton — Duda Website Designer &amp; Developer</title>
+<meta name="description" content="James Panton designs and builds Duda websites for white-label agencies, direct clients, home service businesses, and SaaS startups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/svg+xml" href="favicon1.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Archivo:ital,wght@0,700;0,800;0,900;1,800;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#E0DAD6;
+    --navy-2:#D6CEC8;
+    --navy-3:#EDE8E4;
+    --azure:#0A5BFF;
+    --sky:#2F5FD0;
+    --redline:#C1421A;
+    --white:#17130F;
+    --slate:#726B64;
+    --line:rgba(23,19,16,0.14);
+    --line-strong:rgba(23,19,16,0.30);
+    --on-accent:#F5F8FF;
+    --radius:14px;
+    --display:'Poppins',sans-serif;
+    --head:'Archivo',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  section[id], #top{scroll-margin-top:80px;}
+  body{
+    background:var(--navy);
+    color:var(--white);
+    font-family:var(--display);
+    font-size:18px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    z-index:999;
+    pointer-events:none;
+    opacity:.07;
+    mix-blend-mode:overlay;
+    background-image:url(background-4.webp);
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:calc(50% + var(--grain-x, 0px)) calc(50% + var(--grain-y, 0px));
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 48px;}
+  @media(max-width:1024px){ .wrap{padding:0 32px;} }
+  @media(max-width:640px){ .wrap{padding:0 20px;} }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--redline);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:'';width:16px;height:1px;background:var(--redline);}
+  h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-0.02em;line-height:1.08;transition:color .35s ease, letter-spacing .35s ease;cursor:default;}
+  .muted{color:var(--slate);}
+
+  .btn{
+    position:relative;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;
+    font-family:var(--mono);font-size:14px;font-weight:600;
+    letter-spacing:.06em;text-transform:uppercase;
+    border-radius:var(--radius);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer;
+  }
+  .btn-primary{background:var(--white);color:var(--on-accent);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(23,19,16,.28);}
+  .btn-ghost{border:1px dashed var(--line-strong);color:var(--white);}
+  .btn-ghost:hover{border-color:var(--redline);color:var(--redline);}
+  .brk{position:relative;}
+
+  /* PROJECT IMAGES: keep files in images/ beside index.html.
+     Each project image and destination can be edited in its card below. */
+  .projects-showcase{--work-ink:#29241f;--work-accent:#b94825;--work-line:#d9d1c7;background:#f4f1eb;color:var(--work-ink);padding:100px clamp(20px,4vw,72px);position:relative;}
+  .work-layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2.6fr);gap:24px;align-items:stretch;}
+  .work-intro{position:static;z-index:auto;background:none;border:0;backdrop-filter:none;padding:36px 26px 36px 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+  .work-kicker,.work-category,.work-number,.work-link,.work-all{font-family:var(--mono);text-transform:uppercase;}
+  .work-kicker{display:flex;align-items:center;gap:10px;font-size:10px;line-height:1.7;letter-spacing:.15em;color:#746d64;margin-bottom:30px;}
+  .work-kicker::before{content:'';flex:0 0 6px;height:6px;border-radius:50%;background:var(--work-accent);}
+  .projects-showcase .work-title{font:400 clamp(64px,6.5vw,104px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.065em;color:var(--work-ink);margin:0 0 28px;}
+  .work-intro p{max-width:280px;color:#746d64;font-size:14px;line-height:1.9;}
+  .work-all{display:inline-flex;align-items:center;gap:15px;margin-top:38px;font-size:10px;letter-spacing:.1em;color:var(--work-ink);cursor:pointer;border:0;padding:0;background:none;text-align:left;}
+  .work-all-icon{width:48px;height:48px;flex-shrink:0;border:1px solid #b6ab9d;border-radius:50%;display:grid;place-items:center;font:24px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .25s;}
+  .work-all:hover .work-all-icon{background:var(--work-accent);border-color:var(--work-accent);color:#fff;transform:rotate(-35deg);}
+  .work-card{display:grid;grid-template-columns:38% 62%;position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#e8e0d5;color:var(--work-ink);min-width:0;text-decoration:none;border:1px solid #34251b0a;transition:transform .3s,box-shadow .3s;}
+  .work-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #4a38251a;}
+  .work-card--featured{min-height:500px;background:#302e2a;color:#faf7ef;}
+  .work-copy{position:relative;grid-column:1;grid-row:1;padding:clamp(26px,3vw,44px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+  .work-number{display:inline-flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.12em;line-height:1.5;margin-bottom:32px;opacity:.65;}
+  .work-number::after{content:'';display:block;background:currentColor;width:32px;height:1px;}
+  .projects-showcase .work-name{font:400 clamp(32px,3.5vw,54px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 18px;color:inherit;overflow-wrap:normal;}
+  .work-category{font-size:9px;letter-spacing:.1em;line-height:1.6;margin-bottom:22px;color:#74634f;}
+  .work-card--featured .work-category{color:#d8c4a8;}
+  .work-description{font-size:13px;line-height:1.85;max-width:280px;color:#655d54;}
+  .work-card--featured .work-description{color:#d5d0c7;}
+  .work-link{display:inline-flex;align-items:center;gap:13px;margin-top:30px;font-size:10px;letter-spacing:.06em;line-height:1.5;white-space:nowrap;}
+  .work-link > span{width:31px;height:31px;border:1px solid #a4947d70;border-radius:50%;display:grid;place-items:center;font:16px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s;}
+  .work-card:hover .work-link > span{background:var(--work-accent);border-color:var(--work-accent);color:#fff;}
+  .work-art{position:relative;grid-column:2;grid-row:1;min-width:0;min-height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:34px 26px 34px 12px;background:radial-gradient(ellipse at 60% 45%,#fff6 0,transparent 70%);}
+  .work-card--featured .work-art{background:radial-gradient(ellipse at 65% 45%,#86786370 0,transparent 72%);}
+  .work-art img{display:block;width:100%;height:100%;max-height:480px;object-fit:contain;object-position:center;filter:drop-shadow(0 20px 18px #1f1a1520);transition:transform .45s cubic-bezier(.2,.7,.3,1);}
+  .work-card:hover .work-art img{transform:scale(1.035);}
+  .work-image-placeholder{position:absolute;inset:32px 24px 32px 12px;border:1px solid #84766450;border-radius:12px;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:16px;padding:24px;font:400 clamp(28px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-.03em;background:linear-gradient(145deg,#ffffff30,#ffffff08);box-shadow:0 20px 40px #1d171510;}
+  .work-image-placeholder::before{content:'● ● ●';position:absolute;left:17px;top:13px;font:8px var(--mono);letter-spacing:4px;opacity:.4;}
+  .work-image-placeholder span{font:10px/1.8 var(--mono);letter-spacing:0;opacity:.65;}
+  .work-art.image-missing .work-image-placeholder{display:flex;}
+  .work-art.image-missing img{visibility:hidden;}
+  .work-bottom{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .work-bottom .work-card{min-height:420px;grid-template-columns:40% 60%;}
+  .work-bottom .work-copy{padding:32px;}
+  .work-bottom .work-name{font-size:36px;}
+  .work-bottom .work-description{font-size:12px;}
+  .work-bottom .work-category{font-size:9px;}
+  .work-card--pkj{background:#e1d0b6;}
+  .work-more{max-width:1440px;margin:64px auto 0;padding-top:36px;border-top:1px solid var(--work-line);}
+  .work-more[hidden]{display:none;}
+  .work-more-title{font:400 clamp(32px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-.04em;margin-bottom:28px;}
+  .work-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;}
+  .more-project-card{display:block;min-width:0;overflow:hidden;border:1px solid #d9d1c7;border-radius:16px;background:#faf8f4;color:var(--work-ink);transition:transform .3s,box-shadow .3s;}
+  .more-project-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px #43322215;}
+  .more-project-image{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f9f4eb,#ded4c5);border-bottom:1px solid #d9d1c7;}
+  .more-project-image img{display:block;width:100%;height:100%;padding:18px;object-fit:contain;object-position:center;transition:transform .4s;}
+  .more-project-card:hover img{transform:scale(1.045);}
+  .more-project-placeholder{position:absolute;inset:22px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:22px;text-align:center;border:1px solid #b9ad9c90;border-radius:10px;font:400 27px/1.15 Georgia,serif;background:#ffffff35;box-shadow:0 10px 22px #45322008;}
+  .more-project-placeholder::before{content:'● ● ●';position:absolute;left:13px;top:10px;font:7px var(--mono);letter-spacing:3px;color:#a69a88;}
+  .more-project-placeholder span{font:10px/1.7 var(--mono);color:#746c60;}
+  .more-project-image.image-missing .more-project-placeholder{display:flex;}
+  .more-project-image.image-missing img{visibility:hidden;}
+  .more-project-caption{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 22px;}
+  .more-project-caption h4{font:400 24px/1.2 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere;}
+  .more-project-cta{flex-shrink:0;font:9px/1.6 var(--mono);letter-spacing:.03em;text-transform:uppercase;}
+  .more-project-cta > span{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #d1c7b9;border-radius:50%;margin-left:7px;font:15px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s;}
+  .more-project-card:hover .more-project-cta > span{background:var(--work-accent);border-color:var(--work-accent);color:white;}
+  .projects-showcase a:focus-visible,.work-all:focus-visible{outline:3px solid var(--work-accent);outline-offset:5px;}
+  @media(min-width:761px) and (max-width:1100px){
+    .projects-showcase{padding-top:72px;padding-bottom:72px;}.work-layout{grid-template-columns:1fr 2fr;gap:20px;}.work-intro{padding-right:10px;}.projects-showcase .work-title{font-size:68px;}
+    .work-card--featured{grid-template-columns:45% 55%;min-height:470px;}.work-copy{padding:26px;}.projects-showcase .work-name{font-size:36px;}.work-art{padding:24px 16px 24px 0;}
+    .work-bottom{gap:20px;}.work-bottom .work-card{display:flex;flex-direction:column;}.work-bottom .work-art{order:0;min-height:0;height:270px;padding:24px;}.work-bottom .work-copy{order:1;padding:28px;}.work-bottom .work-description{max-width:100%;}.work-bottom .work-number{margin-bottom:20px;}
+    .work-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+  }
+  @media(max-width:760px){
+    .projects-showcase{padding:56px 20px;}.work-layout{display:flex;flex-direction:column;gap:20px;}.work-intro{padding:0 0 20px;}.work-kicker{margin-bottom:24px;}.projects-showcase .work-title{font-size:76px;}.work-intro p{max-width:340px;font-size:14px;}.work-all{margin-top:28px;}
+    .work-bottom{display:grid;grid-template-columns:1fr;gap:20px;}.work-card,.work-card--featured,.work-bottom .work-card{min-height:0;display:flex;flex-direction:column;border-radius:16px;}
+    .work-art{order:0;width:100%;height:280px;min-height:0;padding:24px;}.work-art img{height:100%;max-height:none;}.work-image-placeholder{inset:24px;font-size:34px;}.work-copy,.work-bottom .work-copy{order:1;padding:28px;}
+    .work-number{margin-bottom:22px;}.projects-showcase .work-name,.work-bottom .work-name{font-size:40px;margin-bottom:16px;}.work-category,.work-bottom .work-category{font-size:10px;margin-bottom:16px;}.work-description,.work-bottom .work-description{font-size:14px;max-width:100%;}.work-link{margin-top:24px;}
+    .work-more{margin-top:40px;padding-top:28px;}.work-more-grid{grid-template-columns:1fr;gap:20px;}.more-project-caption{padding:22px;}.more-project-caption h4{font-size:25px;}
+  }
+  /* Larger type and images, with compact card spacing. */
+  .projects-showcase{padding:64px clamp(16px,3vw,48px);}
+  .work-layout,.work-bottom{gap:18px;}
+  .work-intro{padding:24px 20px 24px 0;}
+  .work-kicker{font-size:12px;}
+  .work-intro p{font-size:17px;line-height:1.75;}
+  .work-all{font-size:12px;gap:12px;}
+  .work-card--featured{grid-template-columns:36% 64%;min-height:560px;}
+  .work-copy{padding:26px;}
+  .projects-showcase .work-name{font-size:clamp(42px,3.8vw,60px);}
+  .work-number{font-size:12px;margin-bottom:22px;}
+  .work-category,.work-bottom .work-category{font-size:12px;line-height:1.6;margin-bottom:16px;}
+  .work-description,.work-bottom .work-description{font-size:16px;line-height:1.75;max-width:100%;}
+  .work-link{font-size:13px;margin-top:22px;}
+  .work-art{padding:0;}
+  .work-art img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center top;filter:none;}
+  .work-bottom .work-card{display:flex;flex-direction:column;min-height:0;}
+  .work-bottom .work-art{order:0;min-height:0;height:auto;aspect-ratio:16/10;flex-shrink:0;padding:0;}
+  .work-bottom .work-copy{order:1;padding:24px;}
+  .work-bottom .work-name{font-size:44px;}
+  .work-bottom .work-number{margin-bottom:18px;}
+  .work-more-grid{gap:18px;}
+  .more-project-image{aspect-ratio:4/3;}
+  .more-project-image img{padding:0;object-fit:cover;object-position:center top;}
+  .more-project-caption{padding:18px;gap:12px;align-items:flex-start;flex-wrap:wrap;}
+  .more-project-caption h4{font-size:30px;}
+  .more-project-cta{font-size:12px;}
+  .work-image-placeholder,.more-project-placeholder{inset:10px;gap:0;padding:0;border:0;background:transparent;box-shadow:none;color:currentColor;opacity:.35;}
+  .work-image-placeholder::before,.more-project-placeholder::before{content:none;}
+  @media(min-width:761px) and (max-width:1100px){
+    .work-layout{grid-template-columns:1fr 2.3fr;}
+    .work-card--featured{display:flex;flex-direction:column;min-height:0;}
+    .work-card--featured .work-art{order:0;height:360px;min-height:0;}
+    .work-card--featured .work-copy{order:1;padding:24px;}
+    .work-bottom .work-copy{padding:22px;}
+    .projects-showcase .work-name,.work-bottom .work-name{font-size:42px;}
+  }
+  @media(max-width:760px){
+    .projects-showcase{padding:44px 16px;}
+    .work-intro{padding:0 0 16px;}
+    .work-card--featured{display:flex;min-height:0;}
+    .work-art,.work-card--featured .work-art{height:340px;min-height:0;order:0;padding:0;}
+    .work-bottom .work-art{height:auto;aspect-ratio:4/3;}
+    .work-copy,.work-bottom .work-copy{padding:22px;order:1;}
+    .projects-showcase .work-name,.work-bottom .work-name{font-size:44px;}
+    .work-description,.work-bottom .work-description{font-size:16px;}
+    .more-project-caption{padding:18px;}
+    .more-project-caption h4{font-size:30px;}
+  }
+  @media(prefers-reduced-motion:reduce){.projects-showcase *{transition:none!important;}.work-card:hover,.more-project-card:hover,.work-card:hover img,.more-project-card:hover img,.work-all:hover .work-all-icon{transform:none;}}
+
+  .cursor-glow{
+    position:fixed;top:0;left:0;
+    width:420px;height:420px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:40;
+    background:radial-gradient(circle, rgba(10,91,255,.10), transparent 70%);
+    transform:translate3d(-50%,-50%,0);
+    opacity:0;
+    transition:opacity .4s ease;
+    will-change:transform;
+  }
+  .magnetic{will-change:transform;}
+  .tilt-card{will-change:transform;perspective:800px;}
+  .nav-underline{
+    position:absolute;bottom:-4px;height:2px;background:var(--redline);
+    border-radius:2px;opacity:0;transition:opacity .25s ease;
+    will-change:transform,width;pointer-events:none;
+  }
+  @media(prefers-reduced-motion: reduce){ .cursor-glow{display:none;} }
+
+  body > header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(224,218,214,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .logo{font-family:var(--mono);font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:7px;height:7px;background:var(--redline);border-radius:50%;}
+  .navlinks{display:flex;gap:36px;font-size:15px;font-family:var(--mono);color:var(--slate);position:relative;}
+  .navlinks a:hover{color:var(--white);}
+  .navcta{display:flex;align-items:center;gap:18px;}
+
+  .menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;border:none;cursor:pointer;
+    padding:8px;
+    min-width:44px;min-height:44px;
+    align-items:center;justify-content:center;
+  }
+  .menu-toggle span{
+    width:22px;height:2px;background:var(--white);
+    border-radius:2px;transition:transform .3s ease, opacity .3s ease;
+  }
+  .menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-toggle.open span:nth-child(2){opacity:0;}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  @media(max-width:860px){
+    .navlinks{
+      display:flex;
+      flex-direction:column;
+      gap:0;
+      position:fixed;
+      top:65px;left:0;right:0;
+      background:var(--navy);
+      border-bottom:1px solid var(--line-strong);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .35s ease;
+      z-index:49;
+    }
+    .navlinks.open{max-height:400px;}
+    .navlinks a{ padding:16px 24px; border-top:1px solid var(--line); }
+    .nav-underline{display:none;}
+    .menu-toggle{display:flex;}
+    .navcta .btn{padding:12px 20px;font-size:13px;}
+  }
+
+  @media(max-width:480px){ .navcta .btn{display:none;} }
+
+  .blueprint{position:relative;}
+  .blueprint::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+    url(background-4.webp),
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-position:center top;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .blueprint > *{position:relative;z-index:1;}
+
+  .hero{
+    position:relative;
+    z-index:2;
+    overflow:visible;
+    padding:90px 0 0;
+    text-align:center;
+    background-color:var(--navy);
+    background-image:
+    url(background-4.webp),
+      radial-gradient(ellipse 60% 50% at 18% 8%, rgba(10,91,255,.10), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 86% 18%, rgba(193,66,26,.12), transparent 60%);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .hero h1{font-size:clamp(56px,8vw,104px);line-height:1.02;margin:18px auto 22px;max-width:1080px;}
+  .hero h1 em{font-style:italic;font-weight:900;color:var(--redline);}
+  .hero p{font-size:19px;color:var(--slate);max-width:560px;margin:0 auto 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  @media(max-width:640px){
+    .hero{padding:60px 0 0;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;justify-content:center;}
+  }
+
+  .hero-shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1;}
+  /* ---- Certificate badge ----------------------------------------------
+     Replaces the old dashed placeholder circle. Outer wrapper carries the
+     mouse-parallax transform (set by the JS engine via data-parallax);
+     the inner .h-cert carries its own independent CSS float animation —
+     kept on separate elements so the two transforms never fight each
+     other. Drop your certificate/badge image in as cert-badge.png (or
+     change the src below) — a square image works best since it's
+     cropped into a circle. ---- */
+  .h-cert-wrap{
+    position:absolute;
+    top:4%;left:2%;
+    width:240px;height:240px;
+    will-change:transform;
+  }
+  .h-cert{
+    width:100%;height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    border:1.5px solid var(--line-strong);
+    background:var(--navy-2);
+    box-shadow:0 20px 45px rgba(23,19,16,.20);
+    animation:certFloat 5s ease-in-out infinite;
+  }
+  .h-cert img{width:100%;height:100%;object-fit:cover;display:block;}
+  @keyframes certFloat{
+    0%,100%{ transform:translateY(0px); }
+    50%{ transform:translateY(-16px); }
+  }
+
+  /* ---- Second floating badge, replaces the old small dashed circle (c2) ---- */
+  .h-cert-wrap.c2{
+    top:auto;left:auto;
+    bottom:6%;right:4%;
+    width:150px;height:150px;
+  }
+  .h-cert.c2-badge{ animation-duration:4.2s; animation-delay:.6s; }
+
+  .h-tag{
+    position:absolute;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    border:1px solid var(--line-strong);border-radius:999px;padding:9px 18px;
+    background:var(--navy-2);color:var(--redline);
+    will-change:transform;
+  }
+  .h-tag.t1{top:12%;right:8%;}
+  .h-tag.t2{top:56%;left:2%;color:var(--sky);}
+  .h-tag.t3{top:8%;right:22%;}
+  .h-dim{
+    position:absolute;font-family:var(--mono);font-size:11px;color:var(--slate);
+    display:flex;align-items:center;gap:6px;will-change:transform;
+  }
+  .h-dim::before,.h-dim::after{content:'';width:26px;height:1px;background:var(--line-strong);}
+  .h-dim.d1{top:16%;right:1%;}
+  @media(max-width:900px){.h-tag,.h-dim,.h-cert-wrap{display:none;}}
+  @media(prefers-reduced-motion: reduce){ .h-cert{animation:none;} }
+
+  .hero-mock-wrap{ position:relative;z-index:3; max-width:1000px;margin:60px auto 70px; }
+  .hero-mock-wrap .mock{box-shadow:0 40px 90px rgba(23,19,16,.20);}
+  @media(max-width:760px){.hero-mock-wrap{margin-bottom:40px;}}
+
+  .mock{
+    position:relative;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    background-color:var(--navy-2);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    padding:20px;
+  }
+  .mock-bar{
+    display:flex;align-items:center;gap:6px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--slate);
+  }
+  .mock-bar span{width:8px;height:8px;border-radius:50%;background:var(--line-strong);}
+  .mock-url{margin-left:8px;color:var(--slate);}
+  .mock-body{padding:32px;display:flex;flex-direction:column;gap:16px;min-height:420px;}
+  @media(max-width:640px){ .mock-body{padding:18px;gap:10px;min-height:260px;} }
+  .mock-block{background:var(--navy-3);border:1px solid var(--line);border-radius:6px;height:18px;}
+  .mock-block.w60{width:60%;}
+  .mock-block.w40{width:40%;}
+  .mock-block.tall{height:170px;}
+  .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+  .mock-body.has-shot{padding:0;gap:0;min-height:0;overflow:hidden;}
+  .mock-shot{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:top center;}
+  @media(max-width:640px){.mock-shot{max-height:340px;}}
+
+  .section{
+    padding:90px 0;border-top:1px solid var(--line);position:relative;
+    background-color:var(--navy);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    background-image: url(background-3.webp);
+  }
+  .section1{
+    padding:90px 0;border-top:1px solid var(--line);position:relative;
+    background-color:var(--navy);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+  }
+  @media(max-width:640px){ .section{padding:56px 0;} }
+  .section-tag{
+    font-family:var(--mono);font-size:12px;color:var(--slate);
+    position:absolute;top:-1px;right:32px;
+    background:var(--navy);padding:6px 10px;
+    border:1px solid var(--line);border-top:none;
+    border-radius:0 0 var(--radius) var(--radius);
+  }
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(40px,5.4vw,68px);margin-top:14px;}
+  .section-head h2 em{font-style:italic;font-weight:900;color:var(--redline);}
+  .section-head p{color:var(--slate);margin-top:14px;font-size:18px;}
+
+  .ledger{display:flex;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;}
+  .ledger-item{flex:1;padding:26px 24px;border-right:1px dashed var(--line-strong);border-radius:0;}
+  .ledger-item:last-child{border-right:none;}
+  .ledger-item .tag{font-family:var(--mono);font-size:11px;color:var(--redline);letter-spacing:.08em;text-transform:uppercase;}
+  .ledger-item .num{font-family:var(--head);font-size:clamp(24px,2.6vw,34px);font-weight:700;margin:8px 0 4px;}
+  .ledger-item .label{color:var(--slate);font-size:14px;}
+  @media(max-width:760px){ .ledger{flex-wrap:wrap;border-radius:var(--radius);} .ledger-item{flex:0 0 50%;border-bottom:1px dashed var(--line-strong);} }
+
+  .about{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:start;}
+  @media(max-width:860px){
+    .about{grid-template-columns:1fr;gap:32px;}
+    .portrait{max-width:340px;margin:0 auto;}
+  }
+  .portrait{
+    border-radius:var(--radius);
+    background-color:var(--navy-2);
+    background-image:linear-gradient(160deg,var(--navy-3),var(--navy-2));
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);color:var(--slate);font-size:13px;text-align:center;
+    width: 400px;
+    height: 340px;
+    margin: 0 auto;
+  }
+  .caps{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+  .cap{
+    font-family:var(--mono);font-size:16px;color:var(--sky);
+    padding:2px 6px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .cap-icon{width:50px;height:50px;object-fit:contain;flex-shrink:0;}
+  .timeline{margin-top:34px;border-left:1px dashed var(--line-strong);padding-left:10px;display:flex;flex-direction:column;gap:22px;}
+  .tl-item .yr{font-family:var(--mono);font-size:14px;color:var(--redline);}
+  .tl-item h4{font-family:var(--head);font-size:20px;margin:4px 0 2px;}
+  .tl-item p{color:var(--slate);font-size:16px;}
+
+  .services-grid{ display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:auto; gap:20px; }
+  .service{ background:var(--navy-2);border:1px solid var(--line-strong);border-radius:var(--radius); padding:34px; }
+  .service:nth-child(1){grid-column:1/5;}
+  .service:nth-child(2){grid-column:5/7;}
+  .service:nth-child(3){grid-column:1/3;}
+  .service:nth-child(4){grid-column:3/7;}
+  .service .idx{font-family:var(--mono);color:var(--redline);font-size:14px;}
+  .service h3{font-family:var(--head);font-size:26px;margin:14px 0 14px;}
+  .service li{color:var(--slate);font-size:16px;padding:5px 0;display:flex;gap:8px;}
+  .service li::before{content:'▸';color:var(--sky);}
+  @media(max-width:860px){
+    .services-grid{grid-template-columns:1fr;}
+    .service:nth-child(1),.service:nth-child(2),.service:nth-child(3),.service:nth-child(4){grid-column:auto;}
+  }
+
+  .process{display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:var(--radius);overflow:hidden;}
+  .p-row{display:grid;grid-template-columns:110px 1fr;border-top:1px dashed var(--line);}
+  .p-row:first-child{border-top:none;}
+  .p-day{font-family:var(--mono);font-size:14px;color:var(--redline);padding:24px 20px;background:var(--navy-2);border-right:1px solid var(--line);}
+  .p-content{padding:24px 26px;background:var(--navy-2);}
+  .p-content h4{font-family:var(--head);font-size:20px;margin-bottom:6px;}
+  .p-content p{color:var(--slate);font-size:16px;}
+  @media(max-width:640px){.p-row{grid-template-columns:1fr;}.p-day{border-right:none;border-bottom:1px solid var(--line);padding:14px 20px;}}
+
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .lane{ border:1px solid var(--line-strong);border-radius:var(--radius); padding:34px;background:var(--navy-2);display:flex;flex-direction:column; }
+  .lane .btn{align-self:flex-start;}
+  .lane.highlight{border-color:var(--redline);}
+  .lane .tag{font-family:var(--mono);font-size:13px;color:var(--redline);letter-spacing:.06em;}
+  .lane h3{font-family:var(--head);font-size:30px;margin:10px 0 8px;}
+  .lane p.desc{color:var(--slate);font-size:16px;margin-bottom:22px;}
+  .lane ul{display:flex;flex-direction:column;gap:10px;margin-bottom:26px;flex:1;}
+  .lane li{font-size:16px;color:var(--white);display:flex;gap:8px;}
+  .lane li::before{content:'✓';color:var(--redline);}
+  @media(max-width:760px){
+    .lanes{grid-template-columns:1fr;}
+    .lane .btn{width:100%;justify-content:center;}
+  }
+
+  .faq-item{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;padding:0 22px;background:var(--navy-2);}
+  .faq-item:last-child{margin-bottom:0;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;color:var(--white);
+    font-family:var(--head);font-size:19px;font-weight:600;
+    padding:22px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  }
+  .faq-q .plus{font-family:var(--mono);color:var(--redline);font-size:20px;transition:transform .25s ease;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--slate);font-size:16px;}
+  .faq-a p{padding-bottom:22px;max-width:640px;}
+  .faq-item.open .faq-a{max-height:260px;}
+
+  .testi-note{
+    font-family:var(--mono);font-size:12px;color:var(--slate);
+    border:1px dashed var(--line-strong);border-radius:var(--radius);padding:12px 16px;margin-bottom:40px;
+  }
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .testi{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--navy-2);}
+  .testi:nth-child(2){transform:translateY(28px);}
+  .testi p.quote{font-size:16px;color:var(--white);margin-bottom:18px;}
+  .testi .who{display:flex;align-items:center;gap:10px;}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--navy-3);border:1px solid var(--line-strong);}
+  .who .name{font-size:15px;font-weight:600;}
+  .who .role{font-size:14px;color:var(--slate);}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr;} .testi:nth-child(2){transform:none;}}
+
+  .contact{
+    border:1px solid var(--line-strong);border-radius:var(--radius);
+    padding:56px;text-align:center;position:relative;overflow:hidden;
+    background-color:var(--navy-2);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+  }
+  @media(max-width:640px){
+    .contact{padding:32px 22px;}
+    .contact-form{flex-direction:column;}
+    .contact-form input, .contact-form select, .contact-form button{width:100%;flex:none;}
+  }
+  .stamp{
+    display:inline-flex;align-items:center;gap:8px;
+    border:2px solid var(--redline);border-radius:999px;
+    color:var(--redline);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 18px;transform:rotate(-3deg);margin-bottom:22px;
+  }
+  .contact h2{font-family:var(--head);font-size:clamp(40px,5.6vw,68px);margin-bottom:14px;}
+  .contact p{color:var(--slate);margin-bottom:30px;}
+  .contact-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:520px;margin:0 auto;}
+  .contact-form input, .contact-form select{
+    flex:1;min-width:200px;padding:14px 16px;border-radius:4px;
+    border:1px solid var(--line-strong);background:var(--navy-3);color:var(--white);font-family:var(--display);font-size:16px;border-radius:var(--radius);
+  }
+
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-links{display:flex;gap:24px;font-size:15px;font-family:var(--mono);color:var(--slate);}
+  .foot-links a:hover{color:var(--white);}
+  .copyright{font-family:var(--mono);font-size:12px;color:var(--slate);}
+
+  .testi, .cap, .mock, .portrait, .avatar, .logo .dot{will-change:transform;}
+
+  .marquee-section{
+    position:relative;
+    z-index:1;
+    background-color:var(--white);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    overflow:hidden;
+    padding:22px 0;
+    border-top:1px solid var(--line-strong);
+    border-bottom:1px solid var(--line-strong);
+  }
+  .marquee-track{ display:flex; width:max-content; animation:marquee 24s linear infinite; }
+  .marquee-track .set{display:flex;align-items:center;}
+  .marquee-track span{
+    font-family:var(--mono);font-size:15px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--navy);padding:0 26px;white-space:nowrap;
+    display:flex;align-items:center;gap:26px;
+  }
+  .marquee-track span::after{content:'✦';color:var(--redline);font-size:12px;}
+  .manifesto{
+    background-color:var(--redline);
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-blend-mode:overlay;
+    color:#fff;
+    padding:110px 0;
+  }
+  @media(max-width:640px){ .manifesto{padding:64px 0;} }
+  .manifesto .eyebrow{color:rgba(255,255,255,.85);}
+  .manifesto .eyebrow::before{background:rgba(255,255,255,.6);}
+  .manifesto h2{ font-size:clamp(42px,6.2vw,78px); line-height:1.08; margin:22px 0 44px; max-width:1000px; }
+  .manifesto h2 em{
+    font-style:italic;
+    font-weight:900;
+    text-decoration:underline;
+    text-decoration-thickness:3px;
+    text-underline-offset:6px;
+  }
+  .manifesto-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:820px;}
+  .manifesto-cols p{color:rgba(255,255,255,.85);font-size:17px;line-height:1.6;}
+  @media(max-width:700px){.manifesto-cols{grid-template-columns:1fr;}}
+
+  @keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media(prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+    .testi, .cap, .mock, .portrait, .avatar, .logo .dot{ animation:none; }
+    .testi:nth-child(2){transform:translateY(28px);}
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" id="navLogo"><span class="dot"></span>JAMES PANTON</a>
+      <div class="navlinks" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#about">About</a>
+        <span class="nav-underline" id="navUnderline"></span>
+      </div>
+      <div class="navcta">
+        <a class="btn btn-primary magnetic" href="#contact">Start a project</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-shapes" aria-hidden="true">
+    <!-- Certificate badge: swap the src below for your certificate/
+         badge image. It floats gently and still drifts a little with
+         the mouse, like the other hero decorations. -->
+    <div class="h-cert-wrap" data-parallax="0.02">
+      <div class="h-cert">
+        <img src="754247931_1470740988420487_7158866063106337500_n.png" alt="James Panton — Duda certification badge">
+      </div>
+    </div>
+    <div class="h-cert-wrap c2" data-parallax="0.035">
+      <div class="h-cert c2-badge">
+        <img src="756524102_1076071724748347_8276237523653431996_n.png" alt="James Panton — second certification badge">
+      </div>
+    </div>
+    <span class="h-tag t1" data-parallax="0.05">Duda Certified</span>
+    <span class="h-tag t2" data-parallax="0.07" style="color:var(--sky);">Mobile-First</span>
+    <span class="h-tag t3" data-parallax="0.045">SEO Structured</span>
+    <span class="h-dim d1" data-parallax="0.03">// 240px grid</span>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">DUDA WEBSITE DESIGNER &amp; DEVELOPER</div>
+    <h1 data-parallax="0.015">Duda websites,<br><em>engineered.</em></h1>
+    <p>I design and build Duda websites for white-label agencies, direct clients, home service businesses, and SaaS startups — structured to convert, and built so your team can run it without me.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary magnetic" href="#contact">Start a project ↗</a>
+      <a class="btn btn-ghost magnetic" href="#services">See services →</a>
+    </div>
+
+    <div class="hero-mock-wrap" data-parallax="0.02">
+      <div class="mock brk">
+        <div class="mock-bar"><span></span><span></span><span></span><span class="mock-url">yourbusiness.com</span></div>
+        <div class="mock-body has-shot">
+          <img class="mock-shot" src="ChatGPT Image Jul 28, 2026, 11_57_06 AM.png" alt="Screenshot of a live Duda website project" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="set">
+      <span>Duda Certified</span>
+      <span>White-Label Ready</span>
+      <span>SEO Structured</span>
+      <span>Mobile First</span>
+      <span>48H Turnaround</span>
+      <span>Owner-Editable Handoff</span>
+    </div>
+    <div class="set" aria-hidden="true">
+      <span>Duda Certified</span>
+      <span>White-Label Ready</span>
+      <span>SEO Structured</span>
+      <span>Mobile First</span>
+      <span>48H Turnaround</span>
+      <span>Owner-Editable Handoff</span>
+    </div>
+  </div>
+</div>
+
+<section id="stats">
+  <div class="wrap">
+    <div class="ledger">
+      <div class="ledger-item"><div class="tag">Fig. 01</div><div class="num">Duda</div><div class="label">Certified platform specialist</div></div>
+      <div class="ledger-item"><div class="tag">Fig. 02</div><div class="num">2–4wk</div><div class="label">Kickoff to live, typical</div></div>
+      <div class="ledger-item"><div class="tag">Fig. 03</div><div class="num">48h</div><div class="label">Revision turnaround, agency work</div></div>
+      <div class="ledger-item"><div class="tag">Fig. 04</div><div class="num">100%</div><div class="label">Mobile-first, SEO-structured</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section blueprint" id="about">
+  <div class="section-tag">// 01 ABOUT</div>
+  <div class="wrap">
+    <div class="about">
+       <div class="portrait brk" data-parallax="0.025">
+  <img src="profile1.png" alt="Portrait">
+</div>
+      <div>
+        <div class="eyebrow">HELLO</div>
+        <h2 style="margin-top:14px;font-size:clamp(38px,4.4vw,56px);">I'm James Panton, <em style="color:var(--redline);font-style:italic;font-weight:900;">Duda Specialist</em></h2>
+        <p class="muted" style="margin-top:16px;max-width:520px;">I build Duda websites for agencies, direct clients, and founders who need more than a template — service-area structure for home services, and conversion-focused landing pages for SaaS and startups. Every build ships with the custom motion and interaction craft most Duda sites skip.</p>
+        <div class="caps">
+          <span class="cap"><img class="cap-icon" src="images.png" alt=""></span>
+          <span class="cap"><img class="cap-icon" src="HTML5_logo_and_wordmark.svg.webp" alt=""></span>
+          <span class="cap"><img class="cap-icon" src="CSS3_logo_and_wordmark.svg.webp" alt=""></span>
+          <span class="cap"><img class="cap-icon" src="360_F_229953897_LSgbwEhERu7DswZ23ClsFMuZjfJ9KZ6V.jpg" alt=""></span>
+          <span class="cap"><img class="cap-icon" src="claude-logo-png_seeklogo-554534.png" alt=""></span>
+          <span class="cap"><img class="cap-icon" src="JavaScript-logo.png" alt=""></span>
+             <span class="cap"><img class="cap-icon" src="WordPress_blue_logo.svg.webp" alt=""></span>
+                <span class="cap"><img class="cap-icon" src="Lovable_Logo_2025_icon-s1280.png" alt=""></span>
+                 <span class="cap"><img class="cap-icon" src="Figma-logo.svg.webp" alt=""></span>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="yr">2024 — Present</div>
+            <h4>Duda Website Designer &amp; Developer</h4>
+            <p>Direct clients, agency white-label production, and SaaS landing pages.</p>
+          </div>
+          <div class="tl-item">
+            <div class="yr">Earlier</div>
+            <h4>Frontend &amp; Interaction Design</h4>
+            <p>Custom motion, scroll storytelling, and premium UI across independent projects.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto">
+  <div class="wrap">
+    <div class="eyebrow">SINCE 2024</div>
+    <h2>Great websites aren't built on templates — they're <em>engineered.</em></h2>
+    <div class="manifesto-cols">
+      <p>Every build is mobile-first, SEO-structured, and handed off clean — no bloated page builders, no guesswork.</p>
+      <p>From white-label agency pipelines to direct client launches, nothing ships until it's tested across devices.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-tag">// 02 SERVICES</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">WHAT I DO</div>
+      <h2>Four ways to <em>work together</em></h2>
+      <p>Every build is mobile-first, SEO-structured, and handed off clean — whether you're an agency, a founder, or a local business.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 01</div>
+        <h3>White-Label Production</h3>
+        <ul>
+          <li>Agency-branded Duda builds</li>
+          <li>Templated systems &amp; widget libraries</li>
+          <li>Clean handoff documentation</li>
+        </ul>
+      </div>
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 02</div>
+        <h3>Direct Client Websites</h3>
+        <ul>
+          <li>Design + build, end to end</li>
+          <li>Owner-editable content</li>
+          <li>SEO-ready launch checklist</li>
+        </ul>
+      </div>
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 03</div>
+        <h3>Home Services</h3>
+        <ul>
+          <li>Click-to-call &amp; quote forms</li>
+          <li>Service-area pages</li>
+          <li>Local schema &amp; reviews</li>
+        </ul>
+      </div>
+      <div class="service brk tilt-card">
+        <div class="idx">DTL. 04</div>
+        <h3>SaaS &amp; Startup Landing Pages</h3>
+        <ul>
+          <li>Conversion-first structure</li>
+          <li>Pricing &amp; feature sections</li>
+          <li>Waitlist &amp; signup routing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-showcase" id="projects" aria-labelledby="selected-work-title">
+  <div class="work-layout">
+    <div class="work-intro">
+      <div class="work-kicker">Selected work / Case studies</div>
+      <h2 class="work-title" id="selected-work-title">Selected<br>work</h2>
+      <p>Real websites for real businesses. Thoughtful design, strategic structure and seamless Duda development.</p>
+      <button class="work-all" type="button" aria-expanded="false" aria-controls="all-projects">
+        <span class="work-all-icon" aria-hidden="true">→</span><span class="work-all-label">View all projects</span>
+      </button>
+    </div>
+    <a class="work-card work-card--featured" href="https://www.terranovus.net.au/" target="_blank" rel="noopener noreferrer" aria-label="View TerraNovus website (opens in a new tab)">
+      <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="images/terranovus.jpg" alt="TerraNovus website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+      <div class="work-copy">
+        <span class="work-number">01</span>
+        <h3 class="work-name">TerraNovus</h3>
+        <p class="work-category">Construction &amp; earthworks</p>
+        <p class="work-description">A modern, high-performance website for an excavation and earthworks contractor, designed to generate inquiries and showcase their capabilities.</p>
+        <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+    <div class="work-bottom">
+      <a class="work-card work-card--metal" href="https://www.metaltrendz.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Metaltrendz website (opens in a new tab)">
+        <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="images/metaltrendz.jpg" alt="Metaltrendz website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="work-copy">
+          <span class="work-number">02</span>
+          <h3 class="work-name">Metaltrendz</h3>
+          <p class="work-category">Custom metal fabrication</p>
+          <p class="work-description">A sleek, professional website showcasing custom metal fabrication services on the Sunshine Coast, built to highlight their craftsmanship and drive new business.</p>
+          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="work-card work-card--pkj" href="https://www.pkjdesigns.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View PKJ Designs website (opens in a new tab)">
+        <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="images/pkj-designs.jpg" alt="PKJ Designs website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="work-copy">
+          <span class="work-number">03</span>
+          <h3 class="work-name">PKJ Designs</h3>
+          <p class="work-category">Joinery &amp; interiors</p>
+          <p class="work-description">A clean, elegant website for a bespoke joinery business, designed to showcase their work and attract high-end residential clients.</p>
+          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="work-more" id="all-projects" hidden>
+    <h3 class="work-more-title">More projects</h3>
+    <div class="work-more-grid">
+      <!-- Project image: images/doright.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dorightelectrical.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Do Right Electrical website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/doright.jpg" alt="Do Right Electrical website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Do Right Electrical</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/whitsunday-blinds.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.whitsundayblinds.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Whitsunday Blinds website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/whitsunday-blinds.jpg" alt="Whitsunday Blinds website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Whitsunday Blinds</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/golden-city.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.goldencitynurseryandlandscapesupplies.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Golden City website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/golden-city.jpg" alt="Golden City website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Golden City</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/chaffey-power.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.chaffeypower.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Chaffey Power website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/chaffey-power.jpg" alt="Chaffey Power website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Chaffey Power</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/decadence-gifts.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.decadencegifts.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Decadence Gifts website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/decadence-gifts.jpg" alt="Decadence Gifts website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Decadence Gifts</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/dunnrite.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dunnriteplumbing.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dunnrite website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/dunnrite.jpg" alt="Dunnrite website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Dunnrite</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/wrights-welding.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.wrightsweldingoperations.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Wright’s Welding website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/wrights-welding.jpg" alt="Wright’s Welding website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Wright’s Welding</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/dynamic-4x4.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dynamic4x4.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic 4x4 website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/dynamic-4x4.jpg" alt="Dynamic 4x4 website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Dynamic 4x4</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/priority-painters.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.prioritypainters.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Priority Painters website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="images/priority-painters.jpg" alt="Priority Painters website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Priority Painters</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section1 blueprint" id="process">
+  <div class="section-tag">// 03 PROCESS</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">THE PROCESS</div>
+      <h2>From brief to live. <em>No mystery.</em></h2>
+    </div>
+    <div class="process">
+      <div class="p-row">
+        <div class="p-day">DAY 1</div>
+        <div class="p-content"><h4>Kickoff</h4><p>Brief received, scope confirmed, goals and content reviewed on a kickoff call.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 2–3</div>
+        <div class="p-content"><h4>Design direction</h4><p>Homepage direction drafted directly in Duda — real layout and type, not moodboards.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 4–9</div>
+        <div class="p-content"><h4>Build</h4><p>Full site build-out, content placement, and interaction polish.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 10–12</div>
+        <div class="p-content"><h4>Review &amp; revise</h4><p>Structured revision rounds, SEO checklist, and QA across devices.</p></div>
+      </div>
+      <div class="p-row">
+        <div class="p-day">DAY 13–14</div>
+        <div class="p-content"><h4>Launch &amp; handoff</h4><p>Site goes live, with a walkthrough so your team can run it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-tag">// 04 PRICING</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">PICK YOUR LANE</div>
+      <h2>Two ways to <em>get started</em></h2>
+    </div>
+    <div class="lanes">
+      <div class="lane brk tilt-card">
+        <div class="tag">JP · PROJECT</div>
+        <h3>Project Build</h3>
+        <p class="desc">One website, done right — for businesses with a launch in mind.</p>
+        <ul>
+          <li>Design + Duda build from one person</li>
+          <li>2–4 weeks, kickoff to live URL</li>
+          <li>SEO-ready structure &amp; local schema</li>
+          <li>Two structured rounds of revisions</li>
+          <li>Owner-editable handoff &amp; walkthrough</li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact">Book a call</a>
+      </div>
+      <div class="lane highlight brk tilt-card">
+        <div class="tag">JP · RETAINER</div>
+        <h3>White-Label Retainer</h3>
+        <p class="desc">A Duda production partner for agencies that ship every month.</p>
+        <ul>
+          <li>New client sites under your agency's brand</li>
+          <li>Templated systems &amp; widget libraries</li>
+          <li>48-hour turnaround on revisions</li>
+          <li>Documented handoff your team can run</li>
+          <li>Month-to-month, no long contracts</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book a call</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section1 blueprint" id="faq">
+  <div class="section-tag">// 05 FAQ</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Frequently asked <em>questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Why hire a Duda specialist instead of a generalist? <span class="plus">+</span></button>
+        <div class="faq-a"><p>I build exclusively on Duda, so your site launches faster, converts better, and hands off cleanly to your team — no time spent learning the platform on your project.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you work with agencies on a white-label basis? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes — I build under your agency's brand with templated systems and documented handoff, so your clients never know I exist.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does a Duda website take to build? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Most standard sites launch in 2–4 weeks from kickoff. Larger builds with custom interactions or multi-location structure typically run 4–8 weeks.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you redesign an existing Duda site? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Yes. I take over existing Duda sites for redesigns, conversion improvements, and SEO restructuring, and can audit what's holding your site back.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What does a project cost? <span class="plus">+</span></button>
+        <div class="faq-a"><p>Pricing depends on scope. Send a short brief through the form below and I'll reply within one business day with a quote and timeline.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section1" id="testimonials">
+  <div class="section-tag">// 06 TESTIMONIALS</div>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">TESTIMONIALS</div>
+      <h2>What clients say about <em>working together</em></h2>
+    </div>
+    <div class="testi-note">Placeholder content — swap in real client names, roles, and quotes once your first projects are live.</div>
+    <div class="testi-grid">
+      <div class="testi tilt-card">
+        <p class="quote">"[Add a short quote about the build process, communication, or turnaround here.]"</p>
+        <div class="who"><div class="avatar"></div><div><div class="name">[Client Name]</div><div class="role">[Company / Role]</div></div></div>
+      </div>
+      <div class="testi tilt-card">
+        <p class="quote">"[Add a short quote about results — rankings, inquiries, or conversions here.]"</p>
+        <div class="who"><div class="avatar"></div><div><div class="name">[Client Name]</div><div class="role">[Company / Role]</div></div></div>
+      </div>
+      <div class="testi tilt-card">
+        <p class="quote">"[Add a short quote from an agency partner about handoff or reliability here.]"</p>
+        <div class="who"><div class="avatar"></div><div><div class="name">[Client Name]</div><div class="role">[Agency / Role]</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact blueprint brk">
+      <div class="stamp">Now booking new projects</div><br>
+      <h2>Let's build a website that <em style="color:var(--redline);">works</em> as hard as you do.</h2>
+      <p>Tell me about your project — I'll reply within one business day with next steps and a realistic timeline.</p>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="email" placeholder="Your email" required>
+        <select>
+          <option>White-Label Production</option>
+          <option>Direct Client Website</option>
+          <option>Home Services Website</option>
+          <option>SaaS / Startup Landing Page</option>
+          <option>Something else</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <a class="logo" href="#top"><span class="dot"></span>JAMES PANTON</a>
+      <div class="foot-links">
+        <a href="#services">Services</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@jamespanton.com">Email</a>
+      </div>
+      <div class="copyright">© 2026 James Panton</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    if(!toggle || !links) return;
+
+    function closeMenu(){
+      links.classList.remove('open');
+      toggle.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    toggle.addEventListener('click', () => {
+      const isOpen = links.classList.toggle('open');
+      toggle.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  })();
+
+  document.querySelectorAll('.faq-q').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+(function initMotionEngine(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReduced) return;
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+  let rawX = 0, rawY = 0;
+  let smoothX = 0, smoothY = 0;
+  let mousePageX = window.innerWidth / 2;
+  let mousePageY = window.innerHeight / 2;
+  const CURSOR_LERP = 0.08;
+
+  window.addEventListener('mousemove', (e) => {
+    mousePageX = e.clientX;
+    mousePageY = e.clientY;
+    rawX = e.clientX - window.innerWidth / 2;
+    rawY = e.clientY - window.innerHeight / 2;
+  }, { passive: true });
+
+  const glow = document.getElementById('cursorGlow');
+  let glowVisible = false;
+  window.addEventListener('mousemove', () => {
+    if(!glowVisible && glow){ glow.style.opacity = '1'; glowVisible = true; }
+  }, { passive: true, once: true });
+
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]')).map(el => ({
+    el,
+    depth: parseFloat(el.dataset.parallax) || 0.02
+  }));
+
+  const magneticEls = Array.from(document.querySelectorAll('.magnetic')).map(el => ({
+    el,
+    rect: el.getBoundingClientRect(),
+    curX: 0, curY: 0
+  }));
+  const MAGNETIC_RADIUS = 90;
+  const MAGNETIC_STRENGTH = 0.35;
+
+  function refreshMagneticRects(){
+    magneticEls.forEach(m => { m.rect = m.el.getBoundingClientRect(); });
+  }
+  const activeTiltRefreshers = new Set();
+  let magneticRefreshQueued = false;
+  function scheduleMagneticRefresh(){
+    if(magneticRefreshQueued) return;
+    magneticRefreshQueued = true;
+    requestAnimationFrame(() => {
+      refreshMagneticRects();
+      activeTiltRefreshers.forEach(fn => fn());
+      magneticRefreshQueued = false;
+    });
+  }
+  window.addEventListener('resize', scheduleMagneticRefresh, { passive: true });
+  window.addEventListener('scroll', scheduleMagneticRefresh, { passive: true });
+
+  const navLogo = document.getElementById('navLogo');
+
+  function tick(){
+    smoothX = lerp(smoothX, rawX, CURSOR_LERP);
+    smoothY = lerp(smoothY, rawY, CURSOR_LERP);
+
+    if(glow){
+      glow.style.transform = `translate3d(${mousePageX}px, ${mousePageY}px, 0)`;
+    }
+
+    document.documentElement.style.setProperty('--grain-x', (smoothX * -0.04) + 'px');
+    document.documentElement.style.setProperty('--grain-y', (smoothY * -0.04) + 'px');
+
+    parallaxEls.forEach(({ el, depth }) => {
+      const x = clamp(smoothX * depth, -40, 40);
+      const y = clamp(smoothY * depth, -40, 40);
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+
+    magneticEls.forEach((m) => {
+      const cx = m.rect.left + m.rect.width / 2;
+      const cy = m.rect.top + m.rect.height / 2;
+      const dx = mousePageX - cx;
+      const dy = mousePageY - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      let targetX = 0, targetY = 0;
+      if(dist < MAGNETIC_RADIUS){
+        targetX = dx * MAGNETIC_STRENGTH;
+        targetY = dy * MAGNETIC_STRENGTH;
+      }
+      m.curX = lerp(m.curX, targetX, 0.15);
+      m.curY = lerp(m.curY, targetY, 0.15);
+      m.el.style.transform = `translate3d(${m.curX}px, ${m.curY}px, 0)`;
+    });
+
+    if(navLogo){
+      const rot = clamp((smoothX / (window.innerWidth / 2)) * 6, -6, 6);
+      navLogo.style.transform = `rotate(${rot}deg)`;
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  const navLinksWrap = document.getElementById('navLinks');
+  const underline = document.getElementById('navUnderline');
+  if(navLinksWrap && underline){
+    const links = navLinksWrap.querySelectorAll('a');
+    links.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        const linkRect = link.getBoundingClientRect();
+        const wrapRect = navLinksWrap.getBoundingClientRect();
+        underline.style.width = linkRect.width + 'px';
+        underline.style.transform = `translateX(${linkRect.left - wrapRect.left}px)`;
+        underline.style.transition = 'transform .3s cubic-bezier(0.22,1,0.36,1), width .3s cubic-bezier(0.22,1,0.36,1), opacity .25s ease';
+        underline.style.opacity = '1';
+      }, { passive: true });
+    });
+    navLinksWrap.addEventListener('mouseleave', () => {
+      underline.style.opacity = '0';
+    }, { passive: true });
+  }
+
+  const TILT_MAX = 8;
+  const TILT_LERP = 0.15;
+
+  document.querySelectorAll('.tilt-card').forEach((card) => {
+    let targetRX = 0, targetRY = 0, curRX = 0, curRY = 0;
+    let hovering = false;
+    let raf = null;
+    let rect = null;
+    const bgTarget = card.querySelector(':scope > .project-shot') || card;
+    const originalBg = bgTarget.style.backgroundImage || '';
+
+    function refreshRect(){ rect = card.getBoundingClientRect(); }
+
+    function frame(){
+      curRX = lerp(curRX, targetRX, TILT_LERP);
+      curRY = lerp(curRY, targetRY, TILT_LERP);
+      card.style.transform = `perspective(800px) rotateX(${curRX}deg) rotateY(${curRY}deg) scale(${hovering ? 1.02 : 1})`;
+
+      const settled = Math.abs(curRX - targetRX) < 0.01 && Math.abs(curRY - targetRY) < 0.01;
+      if(hovering || !settled){
+        raf = requestAnimationFrame(frame);
+      } else {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+        bgTarget.style.backgroundImage = originalBg;
+        raf = null;
+      }
+    }
+
+    card.addEventListener('mouseenter', () => {
+      hovering = true;
+      refreshRect();
+      activeTiltRefreshers.add(refreshRect);
+      if(!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+
+    card.addEventListener('mousemove', (e) => {
+      if(!rect) rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const nx = px * 2 - 1;
+      const ny = py * 2 - 1;
+
+      targetRY = nx * TILT_MAX;
+      targetRX = -ny * TILT_MAX;
+
+      card.style.boxShadow = `${(-nx * 14)}px ${(-ny * 14) + 20}px 50px rgba(0,0,0,.35)`;
+
+      const reflection = `radial-gradient(480px circle at ${px * 100}% ${py * 100}%, rgba(255,255,255,.08), transparent 45%)`;
+      bgTarget.style.backgroundImage = originalBg ? `${reflection}, ${originalBg}` : reflection;
+    }, { passive: true });
+
+    card.addEventListener('mouseleave', () => {
+      hovering = false;
+      rect = null;
+      activeTiltRefreshers.delete(refreshRect);
+      targetRX = 0;
+      targetRY = 0;
+      if(!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+  });
+})();
+
+// Standard project image files; no image is tied to the page scroll position.
+document.querySelectorAll('.work-art img, .more-project-image img').forEach((image) => {
+  const update = () => image.parentElement.classList.toggle('image-missing', !image.naturalWidth);
+  image.addEventListener('error', update);
+  image.addEventListener('load', update);
+  if (image.complete) update();
+});
+
+// Expand the original project collection without leaving the page.
+const workToggle = document.querySelector('.work-all');
+const moreProjects = document.getElementById('all-projects');
+if (workToggle && moreProjects) {
+  workToggle.addEventListener('click', () => {
+    const expanded = workToggle.getAttribute('aria-expanded') === 'true';
+    workToggle.setAttribute('aria-expanded', String(!expanded));
+    moreProjects.hidden = expanded;
+    workToggle.querySelector('.work-all-label').textContent = expanded ? 'View all projects' : 'Show fewer projects';
+  });
+}
+</script>
+
+</body>
+</html>
