@@ -27,7 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/svg+xml" href="favicon1.png">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800;1,900&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --navy:#E0DAD6;
@@ -1089,7 +1090,7 @@
 @media(max-width:380px){.tool-grid{grid-template-columns:minmax(0,1fr);}}
 
 
-  body.jp-loader-lock{overflow:hidden;}
+  html.jp-loader-first,body.jp-loader-lock{overflow:hidden;}
   .jp-loader{
     position:fixed;inset:0;z-index:1200;display:grid;place-items:center;
     background:linear-gradient(180deg,var(--navy),var(--navy-2));
@@ -1105,8 +1106,6 @@
   .jp-loader.is-hidden{opacity:0;visibility:hidden;transform:translateY(-4%);pointer-events:none;}
   .jp-loader__inner{position:relative;z-index:1;width:min(92vw,700px);display:grid;justify-items:center;gap:18px;text-align:center;padding:28px 0;}
   .jp-loader__eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);}
-  .jp-loader__headline{font-family:var(--head);font-size:clamp(40px,6vw,68px);line-height:.92;letter-spacing:-.05em;color:var(--white);font-weight:800;max-width:10ch;}
-  .jp-loader__headline em{font-style:italic;color:var(--redline);font-weight:900;}
   .jp-loader__stack{position:relative;width:min(86vw,560px);height:min(42vh,290px);min-height:220px;}
   .jp-loader__logo-layer{
     --stackY:0px;--rotate:0deg;--stackScale:1;--accentAlpha:.16;
@@ -1142,7 +1141,6 @@
   @keyframes jpLoaderPulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.45);}100%{box-shadow:0 0 0 13px rgba(var(--accent-rgb),0);}}
   @media(max-width:640px){
     .jp-loader__inner{gap:14px;padding:12px 0;}
-    .jp-loader__headline{font-size:clamp(32px,10vw,46px);}
     .jp-loader__stack{width:min(92vw,360px);height:min(38vh,220px);min-height:180px;}
     .jp-loader__logo-word--top{font-size:clamp(46px,13vw,72px);}
     .jp-loader__logo-word--bottom{font-size:clamp(38px,11vw,62px);}
@@ -1220,7 +1218,6 @@ html.jp-case-lock{overflow:hidden!important;}body.jp-case-lock{overflow:hidden!i
 @media(max-height:520px){
  .jp-loader__inner{gap:8px;padding:8px 0;}
  .jp-loader__eyebrow{font-size:10px;}
- .jp-loader__headline{font-size:clamp(25px,7vh,38px);}
  .jp-loader__stack{height:clamp(105px,37vh,180px);min-height:0;}
  .jp-loader__logo-word--top{font-size:clamp(32px,13vh,65px);}
  .jp-loader__logo-word--bottom{font-size:clamp(28px,11vh,55px);}
@@ -1286,11 +1283,79 @@ html.jp-case-lock{overflow:hidden!important;}body.jp-case-lock{overflow:hidden!i
 <div class="jp-loader" id="jpLoader" aria-hidden="true">
   <div class="jp-loader__inner">
     <div class="jp-loader__eyebrow">Loading portfolio</div>
-    <div class="jp-loader__headline">Logo <em>stack.</em></div>
+
     <div class="jp-loader__stack" id="jpLoaderStack"></div>
     <div class="jp-loader__status"><span class="jp-loader__pulse" aria-hidden="true"></span><span id="jpLoaderStatus">Building wordmark</span></div>
   </div>
 </div>
+<script>
+/* First-paint logo intro. Runs before the rest of the page is parsed. */
+(function(){
+'use strict';
+const loader=document.getElementById('jpLoader');
+const stack=document.getElementById('jpLoaderStack');
+const status=document.getElementById('jpLoaderStatus');
+if(!loader||!stack)return;
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+if(motion.matches||location.hash){loader.remove();return;}
+let released=false,hardTimeout=0,animationTimeout=0,statusTimeout=0,frame=0;
+function release(immediate=false){
+ if(released)return; released=true;
+ clearTimeout(hardTimeout);clearTimeout(animationTimeout);clearTimeout(statusTimeout);cancelAnimationFrame(frame);
+ window.removeEventListener('keydown',skip);window.removeEventListener('pagehide',leave);
+ motion.removeEventListener?.('change',onMotion);
+ loader.classList.add('is-hidden');
+ document.body.classList.remove('jp-loader-lock');
+ document.documentElement.classList.remove('jp-loader-first');
+ if(immediate||motion.matches)loader.remove();else setTimeout(()=>loader.remove(),760);
+}
+function skip(e){if(e.key==='Escape'||e.key==='Tab')release();}
+function leave(){release(true);loader.remove();}
+function onMotion(){if(motion.matches)release(true);}
+// Install safety exit before building any animation elements.
+hardTimeout=setTimeout(()=>release(),3400);
+try{
+ document.documentElement.classList.add('jp-loader-first');
+ document.body.classList.add('jp-loader-lock');
+ loader.classList.add('is-active');
+ window.addEventListener('keydown',skip);
+ window.addEventListener('pagehide',leave,{once:true});
+ motion.addEventListener?.('change',onMotion);
+const layers=[
+  {mode:'is-outline', top:'JAMES', bottom:'PANTON', y:'30px', rotate:'-7deg', scale:1},
+  {mode:'is-outline', top:'JAMES', bottom:'PANTON', y:'21px', rotate:'4deg', scale:.988},
+  {mode:'is-accent', top:'JAMES', bottom:'PANTON', y:'13px', rotate:'-3deg', scale:.977, alpha:.14},
+  {mode:'is-accent', top:'JAMES', bottom:'PANTON', y:'6px', rotate:'2deg', scale:.968, alpha:.18},
+  {mode:'is-solid', top:'JAMES', bottom:'PANTON.', y:'0px', rotate:'0deg', scale:1}
+];
+stack.innerHTML='';
+layers.forEach((item,index)=>{
+  const layer=document.createElement('div');
+  layer.className='jp-loader__logo-layer '+item.mode;
+  layer.style.setProperty('--order',String(index));
+  layer.style.setProperty('--stackY',item.y);
+  layer.style.setProperty('--rotate',item.rotate);
+  layer.style.setProperty('--stackScale',String(item.scale));
+  if(item.alpha!=null)layer.style.setProperty('--accentAlpha',String(item.alpha));
+  layer.innerHTML=`<span class="jp-loader__logo-word jp-loader__logo-word--top">${item.top}</span><span class="jp-loader__logo-word jp-loader__logo-word--bottom">${item.bottom}</span>`;
+  stack.append(layer);
+});
+
+ // Do not start the exit countdown until a frame can be painted.
+ frame=requestAnimationFrame(()=>{
+  frame=requestAnimationFrame(()=>{
+   if(released)return;
+   loader.classList.add('is-playing');
+   statusTimeout=setTimeout(()=>{if(status)status.textContent='Launching portfolio';},720);
+   animationTimeout=setTimeout(()=>{
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>release(),{once:true});
+    else release();
+   },1650);
+  });
+ });
+}catch(error){release(true);}
+})();
+</script>
 
 <!-- MAINTENANCE: optional sections can be removed/reordered. Keep the three
      hero-curtain wrappers together if retaining the hero curtain. Add
@@ -2569,60 +2634,7 @@ for(const init of [initProgress,initJourney,initFooter,initTrail,initGhost,initP
 </script>
 
 
-<script>
-(function(){
-'use strict';
-const loader=document.getElementById('jpLoader');
-const stack=document.getElementById('jpLoaderStack');
-const status=document.getElementById('jpLoaderStatus');
-if(!loader||!stack)return;
-const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-const SESSION_KEY='jp-logo-stack-loader-played';
-const safeSession={
-  get(){try{return sessionStorage.getItem(SESSION_KEY);}catch(error){return '1';}},
-  set(){try{sessionStorage.setItem(SESSION_KEY,'1');}catch(error){}}
-};
-function cleanup(){document.body.classList.remove('jp-loader-lock');loader.remove();}
-if(motion.matches||location.hash||safeSession.get()==='1'){cleanup();return;}
-document.body.classList.add('jp-loader-lock');
-loader.classList.add('is-active');
-const layers=[
-  {mode:'is-outline', top:'JAMES', bottom:'PANTON', y:'30px', rotate:'-7deg', scale:1},
-  {mode:'is-outline', top:'JAMES', bottom:'PANTON', y:'21px', rotate:'4deg', scale:.988},
-  {mode:'is-accent', top:'JAMES', bottom:'PANTON', y:'13px', rotate:'-3deg', scale:.977, alpha:.14},
-  {mode:'is-accent', top:'JAMES', bottom:'PANTON', y:'6px', rotate:'2deg', scale:.968, alpha:.18},
-  {mode:'is-solid', top:'JAMES', bottom:'PANTON.', y:'0px', rotate:'0deg', scale:1}
-];
-stack.innerHTML='';
-layers.forEach((item,index)=>{
-  const layer=document.createElement('div');
-  layer.className='jp-loader__logo-layer '+item.mode;
-  layer.style.setProperty('--order',String(index));
-  layer.style.setProperty('--stackY',item.y);
-  layer.style.setProperty('--rotate',item.rotate);
-  layer.style.setProperty('--stackScale',String(item.scale));
-  if(item.alpha!=null)layer.style.setProperty('--accentAlpha',String(item.alpha));
-  layer.innerHTML=`<span class="jp-loader__logo-word jp-loader__logo-word--top">${item.top}</span><span class="jp-loader__logo-word jp-loader__logo-word--bottom">${item.bottom}</span>`;
-  stack.append(layer);
-});
-let released=false;
-function release(){
-  if(released)return; released=true; safeSession.set();
-  loader.classList.add('is-hidden');
-  document.body.classList.remove('jp-loader-lock');
-  window.setTimeout(()=>loader.remove(),760);
-}
-const failSafe=window.setTimeout(release,3400);
-window.addEventListener('pagehide',()=>{window.clearTimeout(failSafe);release();loader.remove();},{once:true});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')release();},{once:true});
-motion.addEventListener?.('change',()=>{if(motion.matches)release();});
-window.requestAnimationFrame(()=>{
-  loader.classList.add('is-playing');
-  window.setTimeout(()=>{if(status)status.textContent='Launching portfolio';},720);
-  window.setTimeout(()=>{window.clearTimeout(failSafe);release();},1650);
-});
-})();
-</script>
+
 
 <script>
 /* Standalone appearance toggle; safe when navbar is removed. */
