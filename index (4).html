@@ -98,7 +98,7 @@
   .work-kicker,.work-category,.work-number,.work-link,.work-all{font-family:var(--mono);text-transform:uppercase;}
   .work-kicker{display:flex;align-items:center;gap:10px;font-size:10px;line-height:1.7;letter-spacing:.15em;color:#746d64;margin-bottom:30px;}
   .work-kicker::before{content:'';flex:0 0 6px;height:6px;border-radius:50%;background:var(--work-accent);}
-  .projects-showcase .work-title{font:400 clamp(64px,6.5vw,104px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.065em;color:var(--work-ink);margin:0 0 28px;}
+  .projects-showcase .work-title{font:400 clamp(64px,6.5vw,104px)/.94 Archivo,'Times New Roman',serif;letter-spacing:-.065em;color:var(--work-ink);margin:0 0 28px;}
   .work-intro p{max-width:280px;color:#746d64;font-size:14px;line-height:1.9;}
   .work-all{display:inline-flex;align-items:center;gap:15px;margin-top:38px;font-size:10px;letter-spacing:.1em;color:var(--work-ink);cursor:pointer;border:0;padding:0;background:none;text-align:left;}
   .work-all-icon{width:48px;height:48px;flex-shrink:0;border:1px solid #b6ab9d;border-radius:50%;display:grid;place-items:center;font:24px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .25s;}
@@ -109,7 +109,7 @@
   .work-copy{position:relative;grid-column:1;grid-row:1;padding:clamp(26px,3vw,44px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
   .work-number{display:inline-flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.12em;line-height:1.5;margin-bottom:32px;opacity:.65;}
   .work-number::after{content:'';display:block;background:currentColor;width:32px;height:1px;}
-  .projects-showcase .work-name{font:400 clamp(32px,3.5vw,54px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 18px;color:inherit;overflow-wrap:normal;}
+  .projects-showcase .work-name{font:400 clamp(32px,3.5vw,54px)/1.05 Archivo,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 18px;color:inherit;overflow-wrap:normal;}
   .work-category{font-size:9px;letter-spacing:.1em;line-height:1.6;margin-bottom:22px;color:#74634f;}
   .work-card--featured .work-category{color:#d8c4a8;}
   .work-description{font-size:13px;line-height:1.85;max-width:280px;color:#655d54;}
@@ -121,7 +121,7 @@
   .work-card--featured .work-art{background:radial-gradient(ellipse at 65% 45%,#86786370 0,transparent 72%);}
   .work-art img{display:block;width:100%;height:100%;max-height:480px;object-fit:contain;object-position:center;filter:drop-shadow(0 20px 18px #1f1a1520);transition:transform .45s cubic-bezier(.2,.7,.3,1);}
   .work-card:hover .work-art img{transform:scale(1.035);}
-  .work-image-placeholder{position:absolute;inset:32px 24px 32px 12px;border:1px solid #84766450;border-radius:12px;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:16px;padding:24px;font:400 clamp(28px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-.03em;background:linear-gradient(145deg,#ffffff30,#ffffff08);box-shadow:0 20px 40px #1d171510;}
+  .work-image-placeholder{position:absolute;inset:32px 24px 32px 12px;border:1px solid #84766450;border-radius:12px;display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:16px;padding:24px;font:400 clamp(28px,3vw,44px)/1.1 Archivo,sans-serif;letter-spacing:-.03em;background:linear-gradient(145deg,#ffffff30,#ffffff08);box-shadow:0 20px 40px #1d171510;}
   .work-image-placeholder::before{content:'● ● ●';position:absolute;left:17px;top:13px;font:8px var(--mono);letter-spacing:4px;opacity:.4;}
   .work-image-placeholder span{font:10px/1.8 var(--mono);letter-spacing:0;opacity:.65;}
   .work-art.image-missing .work-image-placeholder{display:flex;}
@@ -135,20 +135,20 @@
   .work-card--pkj{background:#e1d0b6;}
   .work-more{max-width:1440px;margin:64px auto 0;padding-top:36px;border-top:1px solid var(--work-line);}
   .work-more[hidden]{display:none;}
-  .work-more-title{font:400 clamp(32px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-.04em;margin-bottom:28px;}
+  .work-more-title{font:400 clamp(32px,3vw,44px)/1.1 Archivo,sans-serif;letter-spacing:-.04em;margin-bottom:28px;}
   .work-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;}
   .more-project-card{display:block;min-width:0;overflow:hidden;border:1px solid #d9d1c7;border-radius:16px;background:#faf8f4;color:var(--work-ink);transition:transform .3s,box-shadow .3s;}
   .more-project-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px #43322215;}
   .more-project-image{position:relative;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#f9f4eb,#ded4c5);border-bottom:1px solid #d9d1c7;}
   .more-project-image img{display:block;width:100%;height:100%;padding:18px;object-fit:contain;object-position:center;transition:transform .4s;}
   .more-project-card:hover img{transform:scale(1.045);}
-  .more-project-placeholder{position:absolute;inset:22px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:22px;text-align:center;border:1px solid #b9ad9c90;border-radius:10px;font:400 27px/1.15 Georgia,serif;background:#ffffff35;box-shadow:0 10px 22px #45322008;}
+  .more-project-placeholder{position:absolute;inset:22px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:15px;padding:22px;text-align:center;border:1px solid #b9ad9c90;border-radius:10px;font:400 27px/1.15 Archivo,sans-serif;background:#ffffff35;box-shadow:0 10px 22px #45322008;}
   .more-project-placeholder::before{content:'● ● ●';position:absolute;left:13px;top:10px;font:7px var(--mono);letter-spacing:3px;color:#a69a88;}
   .more-project-placeholder span{font:10px/1.7 var(--mono);color:#746c60;}
   .more-project-image.image-missing .more-project-placeholder{display:flex;}
   .more-project-image.image-missing img{visibility:hidden;}
   .more-project-caption{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 22px;}
-  .more-project-caption h4{font:400 24px/1.2 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere;}
+  .more-project-caption h4{font:400 24px/1.2 Archivo,sans-serif;letter-spacing:-.03em;overflow-wrap:anywhere;}
   .more-project-cta{flex-shrink:0;font:9px/1.6 var(--mono);letter-spacing:.03em;text-transform:uppercase;}
   .more-project-cta > span{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid #d1c7b9;border-radius:50%;margin-left:7px;font:15px Arial,sans-serif;transition:background .25s,color .25s,border-color .25s;}
   .more-project-card:hover .more-project-cta > span{background:var(--work-accent);border-color:var(--work-accent);color:white;}
@@ -172,7 +172,7 @@
   .work-intro{padding:24px 20px 24px 0;}
   .work-kicker{font-size:12px;}
   .work-intro p{font-size:17px;line-height:1.75;}
-  .work-all{font-size:12px;gap:12px;}
+  .work-all{font-size:14px;gap:12px;}
   .work-card--featured{grid-template-columns:36% 64%;min-height:560px;}
   .work-copy{padding:26px;}
   .projects-showcase .work-name{font-size:clamp(42px,3.8vw,60px);}
@@ -799,6 +799,168 @@
   </div>
 </section>
 
+<section class="projects-showcase" id="projects" aria-labelledby="selected-work-title">
+  <div class="work-layout">
+    <div class="work-intro">
+      <div class="work-kicker">Selected work / Case studies</div>
+      <h2 class="work-title" id="selected-work-title">Selected<br>work</h2>
+      <p>Real websites for real businesses. Thoughtful design, strategic structure and seamless Duda development.</p>
+      <button class="work-all" type="button" aria-expanded="false" aria-controls="all-projects">
+        <span class="work-all-icon" aria-hidden="true">→</span><span class="work-all-label">View all projects</span>
+      </button>
+    </div>
+    <a class="work-card work-card--featured" href="https://www.ezcontractors.ca/" target="_blank" rel="noopener noreferrer" aria-label="View TerraNovus website (opens in a new tab)">
+      <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="ezcontractor.jpg" alt="TerraNovus website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+      <div class="work-copy">
+        <span class="work-number">01</span>
+        <h3 class="work-name">EZ Contractors</h3>
+        <p class="work-category">Construction &amp; Renovation</p>
+        <p class="work-description">A modern, user-focused website for a residential and commercial renovation contractor, designed to showcase their services, highlight quality craftsmanship, and generate client inquiries.</p>
+        <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+    <div class="work-bottom">
+      <a class="work-card work-card--metal" href="https://www.ironcityrodsandcustoms.com/" target="_blank" rel="noopener noreferrer" aria-label="View Metaltrendz website (opens in a new tab)">
+        <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="ironcity.jpg" alt="IronCity website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="work-copy">
+          <span class="work-number">02</span>
+          <h3 class="work-name">Iron City Rods &amp; Customs</h3>
+          <p class="work-category">Custom Auto Shop</p>
+          <p class="work-description">
+Iron City Rods and Customs is a custom car shop specializing in classic car restoration, hot rod builds, and automotive customization.</p>
+          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="work-card work-card--pkj" href="https://www.allseasoncomfortheatingandac.com/" target="_blank" rel="noopener noreferrer" aria-label="View PKJ Designs website (opens in a new tab)">
+        <div class="work-art">
+          <!-- Replace this image file with your own project screenshot or device mockup. -->
+          <img src="hvac.jpg" alt="PKJ Designs website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="work-copy">
+          <span class="work-number">03</span>
+          <h3 class="work-name">All Season Comfort Heating &amp; AC</h3>
+          <p class="work-category">HVAC Contractor</p>
+          <p class="work-description">All Season Comfort Heating & AC is an HVAC company providing heating and air conditioning services</p>
+          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div> 
+  <div class="work-more" id="all-projects" hidden>
+    <h3 class="work-more-title">More projects</h3>
+    <div class="work-more-grid">
+      <!-- Project image: images/doright.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.mybridalbliss.ca/" target="_blank" rel="noopener noreferrer" aria-label="View Do Right Electrical website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="wedding.jpg" alt="Bridal Bliss Wedding Planning & Event Design" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Bridal Bliss Wedding</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/whitsunday-blinds.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.abquickpaintingsevices.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Whitsunday Blinds website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="abquick.jpg" alt="abquickpaintingseviceswebsite project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>AB Quick</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/golden-city.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.triggerpointprotection.com/" target="_blank" rel="noopener noreferrer" aria-label="View Golden City website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="triggerpoint.jpg" alt="Trigger point website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Trigger Point</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/chaffey-power.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.thatprintedvinylplace.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Chaffey Power website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="merchant.jpg" alt="thatprintedvinylplace website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>That Printedvinyl</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/decadence-gifts.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.metaltrendz.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Decadence Gifts website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="metal.jpg" alt="metaltrendz website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Metal Trendz</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/dunnrite.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dunnriteplumbing.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dunnrite website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="plumbing.jpg" alt="Dunnrite website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Dunnrite</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/wrights-welding.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.pkjdesigns.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Wright’s Welding website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="pkj.jpg" alt="https://www.pkjdesigns.com.au/ website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>PKJ Design's</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/dynamic-4x4.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="https://www.dynamic4x4.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic 4x4 website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="mecha.jpg" alt="Dynamic 4x4 website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Dynamic 4x4</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <!-- Project image: images/priority-painters.jpg. Edit src below if your filename differs. -->
+      <a class="more-project-card" href="http://terranovus.net.au/" target="_blank" rel="noopener noreferrer" aria-label="View Priority Painters website (opens in a new tab)">
+        <div class="more-project-image">
+          <img src="cons.jpg" alt="terranovus website project" loading="lazy" decoding="async" width="900" height="650">
+          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
+        </div>
+        <div class="more-project-caption">
+          <h4>Terranvous</h4>
+          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="services">
   <div class="section-tag">// 02 SERVICES</div>
   <div class="wrap">
@@ -848,166 +1010,7 @@
   </div>
 </section>
 
-<section class="projects-showcase" id="projects" aria-labelledby="selected-work-title">
-  <div class="work-layout">
-    <div class="work-intro">
-      <div class="work-kicker">Selected work / Case studies</div>
-      <h2 class="work-title" id="selected-work-title">Selected<br>work</h2>
-      <p>Real websites for real businesses. Thoughtful design, strategic structure and seamless Duda development.</p>
-      <button class="work-all" type="button" aria-expanded="false" aria-controls="all-projects">
-        <span class="work-all-icon" aria-hidden="true">→</span><span class="work-all-label">View all projects</span>
-      </button>
-    </div>
-    <a class="work-card work-card--featured" href="https://www.terranovus.net.au/" target="_blank" rel="noopener noreferrer" aria-label="View TerraNovus website (opens in a new tab)">
-      <div class="work-art">
-          <!-- Replace this image file with your own project screenshot or device mockup. -->
-          <img src="images/terranovus.jpg" alt="TerraNovus website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-      <div class="work-copy">
-        <span class="work-number">01</span>
-        <h3 class="work-name">TerraNovus</h3>
-        <p class="work-category">Construction &amp; earthworks</p>
-        <p class="work-description">A modern, high-performance website for an excavation and earthworks contractor, designed to generate inquiries and showcase their capabilities.</p>
-        <span class="work-link">View project <span aria-hidden="true">↗</span></span>
-      </div>
-    </a>
-    <div class="work-bottom">
-      <a class="work-card work-card--metal" href="https://www.metaltrendz.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Metaltrendz website (opens in a new tab)">
-        <div class="work-art">
-          <!-- Replace this image file with your own project screenshot or device mockup. -->
-          <img src="images/metaltrendz.jpg" alt="Metaltrendz website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="work-copy">
-          <span class="work-number">02</span>
-          <h3 class="work-name">Metaltrendz</h3>
-          <p class="work-category">Custom metal fabrication</p>
-          <p class="work-description">A sleek, professional website showcasing custom metal fabrication services on the Sunshine Coast, built to highlight their craftsmanship and drive new business.</p>
-          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <a class="work-card work-card--pkj" href="https://www.pkjdesigns.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View PKJ Designs website (opens in a new tab)">
-        <div class="work-art">
-          <!-- Replace this image file with your own project screenshot or device mockup. -->
-          <img src="images/pkj-designs.jpg" alt="PKJ Designs website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="work-copy">
-          <span class="work-number">03</span>
-          <h3 class="work-name">PKJ Designs</h3>
-          <p class="work-category">Joinery &amp; interiors</p>
-          <p class="work-description">A clean, elegant website for a bespoke joinery business, designed to showcase their work and attract high-end residential clients.</p>
-          <span class="work-link">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-    </div>
-  </div>
-  <div class="work-more" id="all-projects" hidden>
-    <h3 class="work-more-title">More projects</h3>
-    <div class="work-more-grid">
-      <!-- Project image: images/doright.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.dorightelectrical.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Do Right Electrical website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/doright.jpg" alt="Do Right Electrical website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Do Right Electrical</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/whitsunday-blinds.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.whitsundayblinds.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Whitsunday Blinds website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/whitsunday-blinds.jpg" alt="Whitsunday Blinds website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Whitsunday Blinds</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/golden-city.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.goldencitynurseryandlandscapesupplies.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Golden City website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/golden-city.jpg" alt="Golden City website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Golden City</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/chaffey-power.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.chaffeypower.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Chaffey Power website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/chaffey-power.jpg" alt="Chaffey Power website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Chaffey Power</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/decadence-gifts.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.decadencegifts.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Decadence Gifts website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/decadence-gifts.jpg" alt="Decadence Gifts website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Decadence Gifts</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/dunnrite.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.dunnriteplumbing.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dunnrite website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/dunnrite.jpg" alt="Dunnrite website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Dunnrite</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/wrights-welding.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.wrightsweldingoperations.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Wright’s Welding website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/wrights-welding.jpg" alt="Wright’s Welding website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Wright’s Welding</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/dynamic-4x4.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.dynamic4x4.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic 4x4 website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/dynamic-4x4.jpg" alt="Dynamic 4x4 website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Dynamic 4x4</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <!-- Project image: images/priority-painters.jpg. Edit src below if your filename differs. -->
-      <a class="more-project-card" href="https://www.prioritypainters.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Priority Painters website (opens in a new tab)">
-        <div class="more-project-image">
-          <img src="images/priority-painters.jpg" alt="Priority Painters website project" loading="lazy" decoding="async" width="900" height="650">
-          <div class="more-project-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
-        </div>
-        <div class="more-project-caption">
-          <h4>Priority Painters</h4>
-          <span class="more-project-cta">View project <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
+
 
 <section class="section1 blueprint" id="process">
   <div class="section-tag">// 03 PROCESS</div>
@@ -1111,7 +1114,7 @@
   </div>
 </section>
 
-<section class="section1" id="testimonials">
+<!-- <section class="section1" id="testimonials">
   <div class="section-tag">// 06 TESTIMONIALS</div>
   <div class="wrap">
     <div class="section-head">
@@ -1134,7 +1137,7 @@
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <section class="section" id="contact">
   <div class="wrap">
@@ -1163,7 +1166,7 @@
       <a class="logo" href="#top"><span class="dot"></span>JAMES PANTON</a>
       <div class="foot-links">
         <a href="#services">Services</a>
-        <a href="#testimonials">Testimonials</a>
+        <!-- <a href="#testimonials">Testimonials</a> -->
         <a href="#about">About</a>
         <a href="mailto:hello@jamespanton.com">Email</a>
       </div>
