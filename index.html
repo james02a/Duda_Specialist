@@ -2945,6 +2945,30 @@ for(const init of [initProgress,initFooter,initTrail,initGhost,initParticles]){t
  if(!heroImage||heroImage.complete)warm();else{heroImage.addEventListener('load',warm,{once:true});heroImage.addEventListener('error',warm,{once:true});}
 })();
 </script>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function (e) {
+    const id = this.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+
+    if (!target) return;
+
+    e.preventDefault();
+
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+
+    history.replaceState(
+      history.state,
+      '',
+      window.location.pathname + window.location.search
+    );
+  });
+});
+</script>
+
 
 </body>
 </html>
