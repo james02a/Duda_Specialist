@@ -2785,7 +2785,9 @@ for(const init of [initProgress,initFooter,initTrail,initGhost,initParticles]){t
 </script>
 
 <script>
-/* Independent assembly module: scroll position, not a timed animation. */
+/* Independent assembly module: scroll-scrubbed, with time-based damping.
+   A short settling tail smooths wheel/touchpad jumps without a separate timeline.
+   Remove #process or use data-no-assembly for the static finished mockup. */
 (function initWebsiteAssembly(){
  const section=document.getElementById('process');
  if(!section?.classList.contains('jp-assembly')||section.hasAttribute('data-no-assembly'))return;
@@ -2797,55 +2799,79 @@ for(const init of [initProgress,initFooter,initTrail,initGhost,initParticles]){t
  const groups=[...stage.querySelectorAll('.jpa-art')].map(art=>({art,frame:art.querySelector('.jpa-frame'),parts:[...art.querySelectorAll('.jpa-fragment')].map(el=>({el,x:+el.dataset.x,y:+el.dataset.y,r:+el.dataset.r,s:+el.dataset.s,cx:+el.dataset.cx,cy:+el.dataset.cy,delay:+el.dataset.delay||0}))}));
  const clamp=n=>Math.max(0,Math.min(1,n));
  const ease=n=>n*n*(3-2*n);
+ const TAU=82, EPS=.0007;
  let top=0,height=0,travel=1,raf=0,last=-1,lastGroup=-1,enabled=false;
+ let target=1,shown=1,previousTime=0,dirty=true,inView=false;
+ const styleCache=new Map();
+ function setVar(name,value){if(styleCache.get(name)!==value){section.style.setProperty(name,value);styleCache.set(name,value);}}
  function paint(progress){
    const idx=mobile.matches?1:0;
-   if(Math.abs(progress-last)<.00015&&idx===lastGroup)return;
+   if(progress===last&&idx===lastGroup)return;
    last=progress;lastGroup=idx;
    const g=groups[idx];if(!g)return;
-   // Slightly offset each piece's arrival while keeping the movement reversible.
-   g.parts.forEach((p,i)=>{
-     const start=.015+p.delay*.24,end=.73+p.delay*.25;
+   // Broad, overlapping movement windows keep every piece in motion together.
+   g.parts.forEach(p=>{
+     const start=p.delay*.13,end=.86+p.delay*.14;
      const k=1-ease(clamp((progress-start)/(end-start)));
      const scale=1-(1-p.s)*k;
-     const transform=`translate(${(p.x*k).toFixed(3)} ${(p.y*k).toFixed(3)}) translate(${p.cx} ${p.cy}) rotate(${(p.r*k).toFixed(3)}) scale(${scale.toFixed(5)}) translate(${-p.cx} ${-p.cy})`;
+     const angle=p.r*k*Math.PI/180, a=Math.cos(angle)*scale,b=Math.sin(angle)*scale;
+     const x=p.x*k+p.cx-a*p.cx+b*p.cy,y=p.y*k+p.cy-b*p.cx-a*p.cy;
+     const transform=k===0?'matrix(1 0 0 1 0 0)':`matrix(${a.toFixed(6)} ${b.toFixed(6)} ${(-b).toFixed(6)} ${a.toFixed(6)} ${x.toFixed(3)} ${y.toFixed(3)})`;
      if(p.lastTransform!==transform){p.el.setAttribute('transform',transform);p.lastTransform=transform;}
    });
-   // Zoom the actual browser mockup only after the fragments have gathered.
-   // The SVG keeps its aspect ratio; no stretching or clipping on short screens.
-   const camera=ease(clamp((progress-.78)/.22));
+   // The zoom overlaps the gathering phase instead of starting abruptly afterward.
+   const camera=ease(clamp((progress-.57)/.43));
    const from=idx===0?[0,0,1440,650]:[30,45,540,765];
    const to=idx===0?[84,40,1272,576]:[80,83,442,692];
-   const view=from.map((v,i)=>(v+(to[i]-v)*camera).toFixed(3)).join(' ');if(g.lastView!==view){g.art.setAttribute('viewBox',view);g.lastView=view;}
-   g.frame?.setAttribute('opacity',String(ease(clamp((progress-.66)/.28))));
-   section.style.setProperty('--jpa-edge',(1-ease(clamp((progress-.60)/.38))).toFixed(3));
-   section.style.setProperty('--jpa-progress',progress.toFixed(4));
-   section.style.setProperty('--jpa-finished',progress>=.9999?'1':'0');
-   const label=Math.round(progress*100)+'%',state=progress<.08?'Fragments':progress<.93?'Assembling':'Assembled';
+   const view=from.map((v,i)=>(v+(to[i]-v)*camera).toFixed(3)).join(' ');
+   if(g.lastView!==view){g.art.setAttribute('viewBox',view);g.lastView=view;}
+   const frame=ease(clamp((progress-.60)/.40)).toFixed(4);
+   if(g.frame&&g.lastFrame!==frame){g.frame.setAttribute('opacity',frame);g.lastFrame=frame;}
+   setVar('--jpa-edge',(1-ease(clamp((progress-.54)/.44))).toFixed(4));
+   setVar('--jpa-progress',progress.toFixed(5));
+   setVar('--jpa-finished',ease(clamp((progress-.985)/.015)).toFixed(4));
+   const label=(progress===1?100:Math.floor(progress*100))+'%',state=progress<.08?'Fragments':progress<.999?'Assembling':'Assembled';
    if(percent&&percent.textContent!==label)percent.textContent=label;
    if(phase&&phase.textContent!==state)phase.textContent=state;
  }
- function render(){
-   raf=0;if(!section.isConnected)return;
-   if(!enabled){paint(1);return;}
+ function readTarget(){
+   dirty=false;
+   if(!enabled){target=1;inView=false;return;}
    const rect=section.getBoundingClientRect();
-   paint(clamp((top-rect.top)/travel));
+   target=clamp((top-rect.top)/travel);
+   // Round sub-pixel scroll offsets at either end to exact endpoints.
+   if(target<.0005)target=0;else if(target>.9995)target=1;
+   inView=rect.bottom>top&&rect.top<window.innerHeight;
  }
- function schedule(){if(!raf)raf=requestAnimationFrame(render);}
+ function render(now){
+   raf=0;if(!section.isConnected)return;
+   if(dirty)readTarget();
+   if(!enabled||!inView||document.hidden){shown=target;previousTime=0;paint(shown);return;}
+   // Frame-rate independent exponential interpolation; no queued animations.
+   const dt=previousTime?Math.max(0,now-previousTime):1000/60;
+   previousTime=now;
+   shown+=(target-shown)*(-Math.expm1(-dt/TAU));
+   if(Math.abs(target-shown)<=EPS)shown=target;
+   paint(shown);
+   if(shown!==target)raf=requestAnimationFrame(render);else previousTime=0;
+ }
+ function schedule(){dirty=true;if(!raf&&!document.hidden)raf=requestAnimationFrame(render);}
  function measure(){
    if(!section.isConnected)return;
+   if(raf){cancelAnimationFrame(raf);raf=0;}previousTime=0;
    top=header?.offsetHeight||0;
    height=Math.max(0,document.documentElement.clientHeight-top);
    enabled=!motion.matches&&height>=280&&CSS.supports('overflow','clip');
    section.classList.toggle('jpa-active',enabled);
    if(enabled){
      travel=Math.round(Math.max(960,height*2.25));
-     section.style.setProperty('--jpa-top',top+'px');section.style.setProperty('--jpa-height',height+'px');section.style.setProperty('--jpa-travel',travel+'px');
+     setVar('--jpa-top',top+'px');setVar('--jpa-height',height+'px');setVar('--jpa-travel',travel+'px');
    }
-   last=-1;render();
+   readTarget();shown=target;last=-1;paint(shown);
  }
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure,{passive:true});
  window.addEventListener('load',measure,{once:true});motion.addEventListener?.('change',measure);mobile.addEventListener?.('change',measure);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;previousTime=0;}else measure();});
  if(header&&'ResizeObserver'in window)new ResizeObserver(measure).observe(header);
  measure();
 })();
