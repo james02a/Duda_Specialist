@@ -23,7 +23,8 @@
 <meta name="twitter:description" content="James Panton designs and builds Duda websites for white-label agencies, direct clients, home service businesses, and SaaS startups.">
 <meta name="twitter:image" content="https://jamespanton.vercel.app/portfolio-social-preview.jpg">
 <meta name="twitter:image:alt" content="James Panton — Duda websites, engineered.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "James Panton", "url": "https://jamespanton.vercel.app/", "jobTitle": "Duda Website Designer & Developer", "sameAs": ["https://ph.linkedin.com/in/james-melvin-panton-6798a426b", "https://github.com/james02a"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "James Panton", "url": "https://jamespanton.vercel.app/", "jobTitle": "Duda Website Designer & Developer", "sameAs": ["https://ph.linkedin.com/in/james-melvin-panton-6798a426b"]}</script>
+<link rel="preload" as="image" href="ChatGPT Image Jul 28, 2026, 11_57_06 AM.png" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/svg+xml" href="favicon1.png">
@@ -68,8 +69,8 @@
     inset:0;
     z-index:999;
     pointer-events:none;
-    opacity:.07;
-    mix-blend-mode:overlay;
+    opacity:.035;
+    mix-blend-mode:normal;
     background-image:url(background-4.webp);
     background-repeat:no-repeat;
     background-size:cover;
@@ -1041,14 +1042,6 @@
 .jp2-progress{position:absolute;inset:auto 0 0;height:3px;pointer-events:none;background:transparent;z-index:51;overflow:hidden;}
 .jp2-progress>i{display:block;width:100%;height:100%;background:var(--redline);transform:scaleX(var(--jp2-progress,0));transform-origin:left center;}
 .navlinks a.jp2-current{color:var(--redline);font-weight:600;}
-.jp2-journey-frame{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:stretch;}
-.jp2-journey-frame>.process{min-width:0;}
-.jp2-journey{width:100%;height:100%;overflow:visible;display:block;pointer-events:none;}
-.jp2-journey-base{stroke:var(--line-strong);stroke-width:2;fill:none;}
-.jp2-journey-fill{stroke:var(--redline);stroke-width:2.5;fill:none;stroke-linecap:round;}
-.jp2-journey-node{fill:var(--navy);stroke:var(--redline);stroke-width:1.5;}
-.jp2-journey-node.is-reached{fill:var(--redline);}
-@media(max-width:640px){.jp2-journey-frame{grid-template-columns:16px minmax(0,1fr);gap:7px;}}
 .jp2-footer-stage{position:relative;isolation:isolate;}
 .jp2-footer-stage.jp2-footer-enabled>#contact{position:relative;z-index:2;background-color:var(--navy);}
 .jp2-footer-stage.jp2-footer-enabled>footer{position:sticky;bottom:0;z-index:1;background:var(--navy-2);}
@@ -1105,7 +1098,7 @@
   .jp-loader:not(.is-active){display:none;}
   .jp-loader.is-hidden{opacity:0;visibility:hidden;transform:translateY(-4%);pointer-events:none;}
   .jp-loader__inner{position:relative;z-index:1;width:min(92vw,700px);display:grid;justify-items:center;gap:18px;text-align:center;padding:28px 0;}
-  .jp-loader__eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);}
+
   .jp-loader__stack{position:relative;width:min(86vw,560px);height:min(42vh,290px);min-height:220px;}
   .jp-loader__logo-layer{
     --stackY:0px;--rotate:0deg;--stackScale:1;--accentAlpha:.16;
@@ -1217,7 +1210,7 @@ html.jp-case-lock{overflow:hidden!important;}body.jp-case-lock{overflow:hidden!i
 .jp-loader__inner{max-height:100%;}
 @media(max-height:520px){
  .jp-loader__inner{gap:8px;padding:8px 0;}
- .jp-loader__eyebrow{font-size:10px;}
+
  .jp-loader__stack{height:clamp(105px,37vh,180px);min-height:0;}
  .jp-loader__logo-word--top{font-size:clamp(32px,13vh,65px);}
  .jp-loader__logo-word--bottom{font-size:clamp(28px,11vh,55px);}
@@ -1230,6 +1223,109 @@ html.jp-case-lock{overflow:hidden!important;}body.jp-case-lock{overflow:hidden!i
 .jp-case__close{min-height:44px;flex-shrink:0;}
 @media(max-height:450px){.theme-panel{max-height:calc(100dvh - var(--header-height,80px) - 20px);}}
 @media(prefers-reduced-motion:reduce){.jp-loader{display:none!important;}}
+
+/* Minimal contact module: remove #contact and this block to disable. */
+#contact .jp-contact-minimal{background:var(--accent-fill);color:var(--accent-ink);border:0;border-radius:var(--radius);padding:clamp(24px,5vw,72px);text-align:left;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,5vw,76px);align-items:start;overflow:hidden;}
+#contact .jp-contact-minimal .jp-contact-copy{min-width:0;display:grid;align-content:start;gap:22px;}
+#contact .jp-contact-minimal .jp-contact-kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;}
+#contact .jp-contact-minimal h2{font:900 clamp(52px,8vw,126px)/.88 var(--head);letter-spacing:-.065em;margin:0;color:inherit;overflow-wrap:normal;}
+#contact .jp-contact-minimal h2 em{color:inherit;font-style:italic;}
+#contact .jp-contact-minimal .jp-contact-copy p{color:inherit;font-size:clamp(15px,1.4vw,18px);line-height:1.6;max-width:34ch;margin:0;}
+#contact .jp-contact-links{display:flex;flex-wrap:wrap;gap:12px 24px;padding-top:20px;border-top:1px solid currentColor;}
+#contact .jp-contact-links a{color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;}
+#contact .jp-contact-minimal .contact-form{width:100%;max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-self:center;}
+#contact .jp-contact-field{display:grid;min-width:0;gap:7px;font-size:13px;font-weight:600;}
+#contact .jp-contact-minimal input,#contact .jp-contact-minimal textarea{display:block;width:100%;min-width:0;max-width:100%;font:400 16px/1.5 var(--display);padding:12px 0;border:0;border-bottom:1px solid currentColor;border-radius:0;background:transparent;color:inherit;outline:none;box-shadow:none;}
+#contact .jp-contact-minimal textarea{min-height:110px;resize:vertical;}
+#contact .jp-contact-minimal input::placeholder,#contact .jp-contact-minimal textarea::placeholder{color:inherit;opacity:.8;}
+#contact .jp-contact-minimal input:focus-visible,#contact .jp-contact-minimal textarea:focus-visible,#contact .jp-contact-minimal a:focus-visible,#contact .jp-contact-minimal button:focus-visible{outline:2px solid var(--accent-ink);outline-offset:4px;}
+#contact .jp-contact-minimal .jp-contact-send{display:flex;width:100%;min-height:52px;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;font:700 14px/1.4 var(--display);border:1px solid var(--accent-ink);border-radius:var(--radius);background:var(--accent-ink);color:var(--accent-fill);cursor:pointer;transition:transform .2s ease;}
+#contact .jp-contact-minimal .jp-contact-send:hover{transform:translateY(-2px);}
+#contact .jp-contact-minimal .contact-note{font-size:12px;line-height:1.5;margin:0;color:inherit;}
+@media(max-width:900px){#contact .jp-contact-minimal{grid-template-columns:minmax(0,1fr);gap:36px;}#contact .jp-contact-minimal h2{font-size:clamp(48px,12vw,100px);}}
+@media(max-width:380px){#contact .jp-contact-minimal{padding:22px 18px;}#contact .jp-contact-minimal h2{font-size:clamp(40px,12vw,50px);}}
+@media(prefers-reduced-motion:reduce){#contact .jp-contact-minimal .jp-contact-send{transition:none;}#contact .jp-contact-minimal .jp-contact-send:hover{transform:none;}}
+
+/* Website assembly — standalone scroll-scrubbed module. Keep #process for navigation.
+   Remove the section or add data-no-assembly for a static finished preview. */
+#process.jp-assembly{background:var(--navy);border-top:1px solid var(--line);padding:clamp(48px,7vw,90px) 0;position:relative;}
+#process .jpa-panel{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2vh,24px);width:100%;}
+#process .jpa-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;}
+#process .jpa-heading h2{font:900 clamp(34px,5.1vw,70px)/.96 var(--head);letter-spacing:-.055em;margin:0;color:var(--white);}
+#process .jpa-heading h2 em{color:var(--redline);font-style:italic;}
+#process .jpa-kicker{display:block;font:600 11px/1.4 var(--display);letter-spacing:.15em;text-transform:uppercase;color:var(--slate);margin-bottom:9px;}
+#process .jpa-heading p{font-size:clamp(13px,1.3vw,16px);line-height:1.5;color:var(--slate);max-width:31ch;margin:0;}
+#process .jpa-stage{min-height:0;position:relative;display:grid;place-items:center;background-color:var(--navy-2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;isolation:isolate;}
+#process .jpa-stage::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,var(--navy-2) 100%);pointer-events:none;z-index:-1;}
+#process .jpa-art{width:100%;height:auto;max-height:100%;display:block;overflow:hidden;}
+#process .jpa-mobile{display:none;}
+#process .jpa-fragment{transform-box:view-box;transform-origin:0 0;}
+#process .jpa-progress{display:flex;align-items:center;gap:12px;font:600 11px/1.4 var(--display);letter-spacing:.10em;text-transform:uppercase;color:var(--slate);}
+#process .jpa-progress-track{height:2px;flex:1;background:var(--line-strong);overflow:hidden;}
+#process .jpa-progress-track i{display:block;width:100%;height:100%;background:var(--redline);transform:scaleX(var(--jpa-progress,1));transform-origin:left;}
+#process .jpa-percent{font-variant-numeric:tabular-nums;min-width:4ch;text-align:right;color:var(--white);}
+#process .jpa-phase{min-width:12ch;}
+#process.jpa-active{padding:0;min-height:calc(var(--jpa-height,700px) + var(--jpa-travel,1000px));}
+#process.jpa-active .jpa-panel{position:sticky;top:var(--jpa-top,80px);height:var(--jpa-height,700px);padding-top:clamp(12px,2.8vh,28px);padding-bottom:clamp(12px,2.8vh,28px);}
+#process.jpa-active .jpa-stage{flex:1;}
+#process.jpa-active .jpa-art{width:100%;height:100%;max-height:100%;position:absolute;inset:0;}
+#process .jpa-fragment-bg{stroke:#211e1920;stroke-width:1;}
+#process .jpa-screen-frame{fill:#f8f5ee;stroke:#34372c;stroke-width:1.4;}
+#process .jpa-ink{fill:#252a21;}#process .jpa-muted{fill:#666c5d;}#process .jpa-accent{fill:var(--accent-fill,#c1421a);}
+#process .jpa-mock{font-family:var(--display);font-weight:500;}
+#process .jpa-display{font-family:var(--head);font-weight:800;letter-spacing:-1.8px;}
+@media(max-width:640px){#process .jpa-heading{display:grid;gap:8px;}#process .jpa-heading h2{font-size:clamp(31px,8.6vw,47px);}#process .jpa-heading p{max-width:none;font-size:13px;}#process .jpa-kicker{margin-bottom:6px;font-size:10px;}#process .jpa-panel{gap:12px;}#process .jpa-desktop{display:none;}#process .jpa-mobile{display:block;}#process .jpa-stage{background-size:25px 25px;}#process .jpa-progress{font-size:10px;gap:8px;}}
+@media(max-height:560px) and (min-width:641px){#process .jpa-heading h2{font-size:clamp(26px,5vh,40px);}#process .jpa-kicker{margin-bottom:4px;}#process .jpa-panel{gap:8px;}}
+@media(prefers-reduced-motion:reduce){#process.jpa-active{min-height:0;padding:48px 0;}#process.jpa-active .jpa-panel{position:static;height:auto;}#process.jpa-active .jpa-stage{flex:none;}#process.jpa-active .jpa-art{position:static;height:auto;}}
+
+
+/* Wide assembly revision: the stage uses the viewport rather than the global content cap. */
+#process .jpa-panel.wrap{max-width:none;padding-inline:clamp(12px,2vw,40px);}
+#process .jpa-heading{padding-inline:clamp(2px,1vw,16px);}
+#process .jpa-heading h2{font-size:clamp(32px,3.65vw,68px);}
+#process .jpa-heading h2 br{display:none;}
+#process .jpa-heading h2 em::before{content:' ';white-space:pre;}
+#process .jpa-stage{border-radius:12px;}
+#process .jpa-finished{opacity:var(--jpa-finished,1);}
+#process .jpa-tile-edge{opacity:var(--jpa-edge,0);pointer-events:none;}
+#process .jpa-progress{padding-inline:clamp(2px,1vw,16px);}
+@media(max-width:760px){#process .jpa-heading h2{font-size:clamp(29px,7.8vw,45px);}#process .jpa-heading h2 br{display:block;}#process .jpa-heading h2 em::before{content:none;}#process .jpa-panel.wrap{padding-inline:10px;}}
+@media(max-height:560px) and (min-width:641px){#process .jpa-heading h2{font-size:clamp(25px,5vh,38px);}#process .jpa-heading h2 br{display:none;}#process .jpa-heading h2 em::before{content:' ';}#process.jpa-active .jpa-panel{padding-block:8px;}}
+
+/* Full-canvas assembly and quick exit from the selected-work stack. */
+#process .jpa-panel.wrap{padding-inline:clamp(5px,.7vw,14px);}
+#process .jpa-stage{border-radius:8px;}
+#process .jpa-heading,#process .jpa-progress{padding-inline:clamp(8px,1.5vw,24px);}
+@media(min-width:761px){
+ #process.jpa-active .jpa-panel{padding-block:8px;gap:10px;}
+ #process .jpa-heading h2{font-size:clamp(30px,3.15vw,57px);}
+ #process .jpa-kicker{margin-bottom:4px;}
+ #process .jpa-heading p{font-size:13px;}
+}
+@media(min-width:641px) and (max-height:560px){
+ #process .jpa-heading h2{font-size:clamp(23px,4.6vh,34px);}
+ #process.jpa-active .jpa-panel{gap:6px;padding-block:5px;}
+}
+#projects .jp-skip-projects,.jp-project-nav .jp-skip-projects{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+ padding:9px 14px;border:1px solid var(--line-strong);border-radius:8px;
+ background:var(--navy-3);color:var(--white);font:600 13px/1.25 var(--display);text-decoration:none;
+ transition:border-color .2s,color .2s;}
+#projects .jp-skip-projects{margin-top:18px;align-self:flex-start;}
+.jp-project-nav .jp-skip-projects{grid-column:1/-1;width:100%;min-height:38px;}
+.jp-project-nav:has(.jp-skip-projects:not([hidden])){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;}
+.jp-project-nav[hidden],.jp-skip-projects[hidden]{display:none!important;}
+#projects .jp-skip-projects:hover,.jp-project-nav .jp-skip-projects:hover{color:var(--redline);border-color:var(--redline);}
+.jp-skip-projects:focus-visible{outline:2px solid var(--redline);outline-offset:3px;}
+@media(max-width:600px){.jp-project-nav .jp-skip-projects{min-height:44px;}.jp-project-nav:has(.jp-skip-projects:not([hidden])){gap:5px 8px;}}
+
+
+/* Performance module: retain real images and existing layout. */
+.work-art.jp-image-pending:not(.image-missing){background-color:var(--navy-2);}
+.work-art.jp-image-pending:not(.image-missing) .work-image-placeholder{display:flex;opacity:.65;font-size:clamp(13px,1.5vw,20px);}
+.work-art.jp-image-pending img{visibility:hidden;}
+@media(prefers-reduced-motion:no-preference){.work-art.jp-image-ready img{animation:jp-image-in .22s ease-out both;}@keyframes jp-image-in{from{opacity:0}to{opacity:1}}}
+
 </style>
 <script>
 /* Restore the selected accent before the first paint. */
@@ -1282,7 +1378,6 @@ html.jp-case-lock{overflow:hidden!important;}body.jp-case-lock{overflow:hidden!i
 
 <div class="jp-loader" id="jpLoader" aria-hidden="true">
   <div class="jp-loader__inner">
-    <div class="jp-loader__eyebrow">Loading portfolio</div>
 
     <div class="jp-loader__stack" id="jpLoaderStack"></div>
     <div class="jp-loader__status"><span class="jp-loader__pulse" aria-hidden="true"></span><span id="jpLoaderStatus">Building wordmark</span></div>
@@ -1424,12 +1519,12 @@ layers.forEach((item,index)=>{
          the mouse, like the other hero decorations. -->
     <div class="h-cert-wrap" data-parallax="0.02">
       <div class="h-cert">
-        <img src="754247931_1470740988420487_7158866063106337500_n.png" alt="James Panton — Duda certification badge">
+        <img src="754247931_1470740988420487_7158866063106337500_n.png" alt="James Panton — Duda certification badge" loading="lazy" decoding="async" fetchpriority="low">
       </div>
     </div>
     <div class="h-cert-wrap c2" data-parallax="0.035">
       <div class="h-cert c2-badge">
-        <img src="756524102_1076071724748347_8276237523653431996_n.png" alt="James Panton — second certification badge">
+        <img src="756524102_1076071724748347_8276237523653431996_n.png" alt="James Panton — second certification badge" loading="lazy" decoding="async" fetchpriority="low">
       </div>
     </div>
     <span class="h-tag t1" data-parallax="0.05">Duda Certified</span>
@@ -1447,13 +1542,13 @@ layers.forEach((item,index)=>{
     </div>
 
     
-    <!-- Owner: change data-status to open, limited, closed or inquiry; update the text below and contact stamp. -->
+    <!-- Owner: change data-status to open, limited, closed or inquiry; update the status text below. -->
     <div class="jp-availability" data-status="open" data-no-reveal><span class="jp-availability__status"><i class="jp-availability__dot" aria-hidden="true"></i><span>Now booking new projects</span></span><span>Philippines · <time id="jpManilaTime">UTC+8</time> PHT</span></div>
     <div class="hero-mock-wrap" data-parallax="0.02">
       <div class="mock brk">
         <div class="mock-bar"><span></span><span></span><span></span><span class="mock-url">yourbusiness.com</span></div>
         <div class="mock-body has-shot">
-          <img class="mock-shot" src="ChatGPT Image Jul 28, 2026, 11_57_06 AM.png" alt="Screenshot of a live Duda website project" loading="lazy">
+          <img class="mock-shot" src="ChatGPT Image Jul 28, 2026, 11_57_06 AM.png" alt="Screenshot of a live Duda website project" loading="eager" fetchpriority="high" decoding="async">
         </div>
       </div>
     </div>
@@ -1509,12 +1604,13 @@ layers.forEach((item,index)=>{
 
       <h2 class="work-title" id="selected-work-title">Selected<br> work</h2>
       <p>Real websites for real businesses. Thoughtful design, strategic structure and seamless Duda development.</p>
+      <a class="jp-skip-projects" href="#about">Skip projects <span aria-hidden="true">↓</span></a>
     </div>
     <div class="work-stack">
     <a class="work-card work-card--featured" href="https://www.ezcontractors.ca/" target="_blank" rel="noopener noreferrer" aria-label="View EZ Contractors website (opens in a new tab)">
       <div class="work-art">
           <!-- Replace this image file with your own project screenshot or device mockup. -->
-          <img src="ezcontractor.jpg" alt="EZ Contractors website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="ezcontractor.jpg" alt="EZ Contractors website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
       <div class="work-copy">
@@ -1529,7 +1625,7 @@ layers.forEach((item,index)=>{
       <a class="work-card work-card--metal" href="https://www.ironcityrodsandcustoms.com/" target="_blank" rel="noopener noreferrer" aria-label="View Iron City Rods &amp; Customs website (opens in a new tab)">
         <div class="work-art">
           <!-- Replace this image file with your own project screenshot or device mockup. -->
-          <img src="ironcity.jpg" alt="IronCity website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="ironcity.jpg" alt="IronCity website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1544,7 +1640,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       <a class="work-card work-card--pkj" href="https://www.allseasoncomfortheatingandac.com/" target="_blank" rel="noopener noreferrer" aria-label="View All Season Comfort Heating &amp; AC website (opens in a new tab)">
         <div class="work-art">
           <!-- Replace this image file with your own project screenshot or device mockup. -->
-          <img src="hvac.jpg" alt="All Season Comfort Heating &amp; AC website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="hvac.jpg" alt="All Season Comfort Heating &amp; AC website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1558,7 +1654,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
 
       <a class="work-card work-card--additional" href="https://www.mybridalbliss.ca/" target="_blank" rel="noopener noreferrer" aria-label="View Bridal Bliss Wedding website (opens in a new tab)">
         <div class="work-art">
-          <img src="wedding.jpg" alt="Bridal Bliss Wedding Planning & Event Design" loading="lazy" decoding="async" width="900" height="650">
+          <img src="wedding.jpg" alt="Bridal Bliss Wedding Planning & Event Design" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1568,7 +1664,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.abquickpaintingsevices.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View AB Quick website (opens in a new tab)">
         <div class="work-art">
-          <img src="abquick.jpg" alt="abquickpaintingseviceswebsite project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="abquick.jpg" alt="abquickpaintingseviceswebsite project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1578,7 +1674,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.triggerpointprotection.com/" target="_blank" rel="noopener noreferrer" aria-label="View Trigger Point website (opens in a new tab)">
         <div class="work-art">
-          <img src="triggerpoint.jpg" alt="Trigger point website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="triggerpoint.jpg" alt="Trigger point website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1588,7 +1684,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.thatprintedvinylplace.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View That Printedvinyl website (opens in a new tab)">
         <div class="work-art">
-          <img src="merchant.jpg" alt="thatprintedvinylplace website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="merchant.jpg" alt="thatprintedvinylplace website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1598,7 +1694,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.metaltrendz.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Metal Trendz website (opens in a new tab)">
         <div class="work-art">
-          <img src="metal.jpg" alt="metaltrendz website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="metal.jpg" alt="metaltrendz website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1608,7 +1704,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.dunnriteplumbing.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dunnrite website (opens in a new tab)">
         <div class="work-art">
-          <img src="plumbing.jpg" alt="Dunnrite website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="plumbing.jpg" alt="Dunnrite website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1618,7 +1714,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.pkjdesigns.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View PKJ Design&#x27;s website (opens in a new tab)">
         <div class="work-art">
-          <img src="pkj.jpg" alt="https://www.pkjdesigns.com.au/ website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="pkj.jpg" alt="https://www.pkjdesigns.com.au/ website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1628,7 +1724,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="https://www.dynamic4x4.com.au/" target="_blank" rel="noopener noreferrer" aria-label="View Dynamic 4x4 website (opens in a new tab)">
         <div class="work-art">
-          <img src="mecha.jpg" alt="Dynamic 4x4 website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="mecha.jpg" alt="Dynamic 4x4 website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1638,7 +1734,7 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
       </a>
       <a class="work-card work-card--additional" href="http://terranovus.net.au/" target="_blank" rel="noopener noreferrer" aria-label="View Terranvous website (opens in a new tab)">
         <div class="work-art">
-          <img src="cons.jpg" alt="terranovus website project" loading="lazy" decoding="async" width="900" height="650">
+          <img src="cons.jpg" alt="terranovus website project" loading="lazy" decoding="async" width="900" height="650" fetchpriority="low">
           <div class="work-image-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="19" r="3" stroke="currentColor" stroke-width="1.5"/><path d="m8 33 10-9 8 7 6-6 9 10" stroke="currentColor" stroke-width="1.5"/></svg></div>
         </div>
         <div class="work-copy">
@@ -1658,14 +1754,14 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
   <div class="wrap">
     <div class="about">
        <div class="portrait brk" data-parallax="0.025">
-  <img src="profile1.png" alt="Portrait">
+  <img src="profile1.png" alt="Portrait" loading="lazy" decoding="async" fetchpriority="low">
 </div>
       <div>
 
         <h2 style="margin-top:14px;font-size:clamp(38px,4.4vw,56px);">I'm James Panton, <em style="color:var(--redline);font-style:italic;font-weight:900;">Duda Specialist</em></h2>
         <p class="muted" style="margin-top:16px;max-width:520px;">I build Duda websites for agencies, direct clients, and founders who need more than a template — service-area structure for home services, and conversion-focused landing pages for SaaS and startups. Every build ships with the custom motion and interaction craft most Duda sites skip.</p>
         
-        <div class="jp-professional-links" data-no-reveal><a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjA0MTMxMDI4KzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjA0MTMxMDI4KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEphbWVzIFBhbnRvbiB8IFdlYiBEZXZlbG9wZXIgQ1YpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE1NjAKPj4Kc3RyZWFtCkdhdG07PyEjYz8mOk5fQ2JZdWkqMl0sY2hrTV83JTZVTzRLRVNCaV1AdUVhVy8+XVlDUFdlcz4qUV1JJSQ/VmNuXmNCPmxYZFI7ZDQqU1tjXEc1QlheSTg9cUQ/OzElKmRAZjdwWWJrLSYhSVUkUDlcK0I+Vj9FIkU/ZF47bjA8YSFpZSpbP1IxZl1vVE1QNDlwJSlraWV1akVDVSxbL1AzL00nQV8vRUNmZjRiSEBsMC1UOCUrYyFFU3JHKlZqNTQ7OSJYXC5eWD0rQTdZUl82LkppSz4zbTkuOHNWPiE/ZTBcaEVbU0EnWElvTVtmXlxQO1BOIlJ1Ry0zKF9NYCU1NWNkU0s0KU5wXzFLKVQyMSRDMCE1TFM/NFE5a2dUXC8uYG49aDsiS19cRyFQW1YwWFZcTl1VaTtXISdwTGZVQFVUSD9fLG03RklFYmtNRGw2PlJXdFhPNS0rV1FmUko5QkktSG1KV1xzcF9UalwkcVxdMyoqXlBmMSsuX1EhSnNqKmo8VyI+YjRyZlotPkVeUmJzW1FVZW1xcE9ZI0IiW1YnLCJTKC11MytUZFVjcWImMlxsUE5tREQkWz1lNSI/XSc6NUJASVJKYmY1PXNrMFZkRGg4Ti11KF0zZWBfTC5AMUZCQCJpXytxQWg0LCdhO1E8UzA4WUFiZzwzYCM6TXUyTUFnPzlVPTVQZ1stZHIuImBJJzROMV9cZ1taJFBkPE9BUFpSZ0hhL2ZNKEI5X2g1LmUpK05JQFZkLEkyXVE8L0xLZTFySFE2NkAkW3E0RUtjVmclO1FqSikpKVQ8U0ovQTo7ITonV0tHSGA9I01CPFY4XUNOSWRpI0taNUI8U0hhKSFIVCknY1g+Vl4lS0xTNj49YDlITDguVWgzMFsiSXAmMXQybWpIX14qWG8/VSM/VV5WY08uVyw5Yi9sL1hNUDRnOGlgXyVqTGhUNjZyJ2EwZSpVQnVaQ101Q1QkPjUwNU1cV2BGYGE2WjZnJW9kZy89WVhQSChDOiFObzgpWSlmSlFZJWY2RVQ0YE4wazRZRy1wMS01YkRLb2psSUY+bCwyTV5PQVlnXTxHMkBZLSc1OWRdW0hHOFhqOCJdclplYkBtJ0NHbUhYK21SJlQvdS1LMjRyLnRUblE3RHBcPHJOcVgnQ3AucFJ0cFFRdGJdLlk3LWRAWWg/TTJeM2onSlxsTl9YbDVfUElhVU08Rz5NJTZDRm5hJ0pfXmJBaCZWTFZkb1whPSEoXGVkQy86SF9GTSQ4O24tOzY+IT4mW1lCVGJBbjg4bipGcC9tNTwlbFBwQ09AU09mQltbYUUxa191TWZfYFtBTiFtPytmWiFGU01PImNaX1NuSmhtUDY1N1smQ00pNV9rIjFrYyUvJXVfYkpNcTNaT0BnP0BOcFtObjBASEZYYHJzVVM/WEw9dVVUVW4uTWRtMVhWU1BaOiRkRCkoST5ZS1BtQlw+LzpQVTdyTjZjPT1GKG1HY2dMMm42MWE2bCwhKk49M1s2JC8qIjshJFxcUlxMdT5TRClbWFxfJi0zNlkrZmsoUFQmIyZIcW0rW3FYRGlnUWNcbHBTPSVxImdWNzMzdWtkcDs8PGVcITU7aCFKaXFCVCwrVCQsWGIwYUtBVj5jTjArQjgnWGcvI3FtPE41RlxHbzAiJDhfJDg4X1tmXW1DIW5RST8/UUtzYWhxSUIkTUFrS0tKdFVvI0xMIXRNU2oxOjMpaEE8Qm0kXy5KUjxzaGBrPCxCWjoqSWxiZXU7UjEiJTxbXFlYSDZPYW44aU5jY0diVWRCZXRHWW9SNF9xU1xnYmwxckI5ZmpxVmk6QG5LVmonIiltbWtQXmVVW2hTMD9wXWReT0JnJ1ByYVciX141OzBwPylzLFVuY1plNjJTaUZmb0xaYEVfY1NCblFTTU5pJDZPdC5gaiQ3I1M6K2tlbGUmQjNFcGBeY29zNCpHNzI7KyFIS2AyOFRoWyskJ04jO0htITo4JyFoKS4iX1pLUXVWPFxcLVdHIWYuQzFcXikhTDEuR01DQ3NzRSQnInIqO15PMkdXVE90cT9NPnNwOFN+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDU5MiAwMDAwMCBuIAowMDAwMDAwODc2IDAwMDAwIG4gCjAwMDAwMDA5MzUgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MGY4MjIxNWUyNThkNTcxNzU3ODU4YjI1NmM0NzdjYjg+PDBmODIyMTVlMjU4ZDU3MTc1Nzg1OGIyNTZjNDc3Y2I4Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoyNTg2CiUlRU9GCg==" download="James-Panton-CV.pdf">Download CV ↓</a><a href="https://ph.linkedin.com/in/james-melvin-panton-6798a426b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/james02a" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div class="jp-professional-links" data-no-reveal><a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQ29udGVudHMgOCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA3IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago1IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgNyAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0F1dGhvciAoYW5vbnltb3VzKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjA0MTMxMDI4KzAwJzAwJykgL0NyZWF0b3IgKGFub255bW91cykgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjA0MTMxMDI4KzAwJzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKHVuc3BlY2lmaWVkKSAvVGl0bGUgKEphbWVzIFBhbnRvbiB8IFdlYiBEZXZlbG9wZXIgQ1YpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKNyAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDQgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE1NjAKPj4Kc3RyZWFtCkdhdG07PyEjYz8mOk5fQ2JZdWkqMl0sY2hrTV83JTZVTzRLRVNCaV1AdUVhVy8+XVlDUFdlcz4qUV1JJSQ/VmNuXmNCPmxYZFI7ZDQqU1tjXEc1QlheSTg9cUQ/OzElKmRAZjdwWWJrLSYhSVUkUDlcK0I+Vj9FIkU/ZF47bjA8YSFpZSpbP1IxZl1vVE1QNDlwJSlraWV1akVDVSxbL1AzL00nQV8vRUNmZjRiSEBsMC1UOCUrYyFFU3JHKlZqNTQ7OSJYXC5eWD0rQTdZUl82LkppSz4zbTkuOHNWPiE/ZTBcaEVbU0EnWElvTVtmXlxQO1BOIlJ1Ry0zKF9NYCU1NWNkU0s0KU5wXzFLKVQyMSRDMCE1TFM/NFE5a2dUXC8uYG49aDsiS19cRyFQW1YwWFZcTl1VaTtXISdwTGZVQFVUSD9fLG03RklFYmtNRGw2PlJXdFhPNS0rV1FmUko5QkktSG1KV1xzcF9UalwkcVxdMyoqXlBmMSsuX1EhSnNqKmo8VyI+YjRyZlotPkVeUmJzW1FVZW1xcE9ZI0IiW1YnLCJTKC11MytUZFVjcWImMlxsUE5tREQkWz1lNSI/XSc6NUJASVJKYmY1PXNrMFZkRGg4Ti11KF0zZWBfTC5AMUZCQCJpXytxQWg0LCdhO1E8UzA4WUFiZzwzYCM6TXUyTUFnPzlVPTVQZ1stZHIuImBJJzROMV9cZ1taJFBkPE9BUFpSZ0hhL2ZNKEI5X2g1LmUpK05JQFZkLEkyXVE8L0xLZTFySFE2NkAkW3E0RUtjVmclO1FqSikpKVQ8U0ovQTo7ITonV0tHSGA9I01CPFY4XUNOSWRpI0taNUI8U0hhKSFIVCknY1g+Vl4lS0xTNj49YDlITDguVWgzMFsiSXAmMXQybWpIX14qWG8/VSM/VV5WY08uVyw5Yi9sL1hNUDRnOGlgXyVqTGhUNjZyJ2EwZSpVQnVaQ101Q1QkPjUwNU1cV2BGYGE2WjZnJW9kZy89WVhQSChDOiFObzgpWSlmSlFZJWY2RVQ0YE4wazRZRy1wMS01YkRLb2psSUY+bCwyTV5PQVlnXTxHMkBZLSc1OWRdW0hHOFhqOCJdclplYkBtJ0NHbUhYK21SJlQvdS1LMjRyLnRUblE3RHBcPHJOcVgnQ3AucFJ0cFFRdGJdLlk3LWRAWWg/TTJeM2onSlxsTl9YbDVfUElhVU08Rz5NJTZDRm5hJ0pfXmJBaCZWTFZkb1whPSEoXGVkQy86SF9GTSQ4O24tOzY+IT4mW1lCVGJBbjg4bipGcC9tNTwlbFBwQ09AU09mQltbYUUxa191TWZfYFtBTiFtPytmWiFGU01PImNaX1NuSmhtUDY1N1smQ00pNV9rIjFrYyUvJXVfYkpNcTNaT0BnP0BOcFtObjBASEZYYHJzVVM/WEw9dVVUVW4uTWRtMVhWU1BaOiRkRCkoST5ZS1BtQlw+LzpQVTdyTjZjPT1GKG1HY2dMMm42MWE2bCwhKk49M1s2JC8qIjshJFxcUlxMdT5TRClbWFxfJi0zNlkrZmsoUFQmIyZIcW0rW3FYRGlnUWNcbHBTPSVxImdWNzMzdWtkcDs8PGVcITU7aCFKaXFCVCwrVCQsWGIwYUtBVj5jTjArQjgnWGcvI3FtPE41RlxHbzAiJDhfJDg4X1tmXW1DIW5RST8/UUtzYWhxSUIkTUFrS0tKdFVvI0xMIXRNU2oxOjMpaEE8Qm0kXy5KUjxzaGBrPCxCWjoqSWxiZXU7UjEiJTxbXFlYSDZPYW44aU5jY0diVWRCZXRHWW9SNF9xU1xnYmwxckI5ZmpxVmk6QG5LVmonIiltbWtQXmVVW2hTMD9wXWReT0JnJ1ByYVciX141OzBwPylzLFVuY1plNjJTaUZmb0xaYEVfY1NCblFTTU5pJDZPdC5gaiQ3I1M6K2tlbGUmQjNFcGBeY29zNCpHNzI7KyFIS2AyOFRoWyskJ04jO0htITo4JyFoKS4iX1pLUXVWPFxcLVdHIWYuQzFcXikhTDEuR01DQ3NzRSQnInIqO15PMkdXVE90cT9NPnNwOFN+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDYxIDAwMDAwIG4gCjAwMDAwMDAxMDIgMDAwMDAgbiAKMDAwMDAwMDIwOSAwMDAwMCBuIAowMDAwMDAwMzIxIDAwMDAwIG4gCjAwMDAwMDA1MjQgMDAwMDAgbiAKMDAwMDAwMDU5MiAwMDAwMCBuIAowMDAwMDAwODc2IDAwMDAwIG4gCjAwMDAwMDA5MzUgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MGY4MjIxNWUyNThkNTcxNzU3ODU4YjI1NmM0NzdjYjg+PDBmODIyMTVlMjU4ZDU3MTc1Nzg1OGIyNTZjNDc3Y2I4Pl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA2IDAgUgovUm9vdCA1IDAgUgovU2l6ZSA5Cj4+CnN0YXJ0eHJlZgoyNTg2CiUlRU9GCg==" download="James-Panton-CV.pdf">Download CV ↓</a><a href="https://ph.linkedin.com/in/james-melvin-panton-6798a426b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
         <div class="timeline">
           <div class="tl-item">
             <div class="yr">2024 — Present</div>
@@ -1696,17 +1792,17 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
 <section class="section" id="toolbox" aria-labelledby="toolbox-title">
   <div class="wrap">
     <div class="section-head"><h2 id="toolbox-title">My digital <em>toolbox.</em></h2><p>The platforms, languages and tools I use to turn ideas into working websites.</p></div>
-    <div class="tool-grid"><details class="tool-card" data-no-reveal><summary>Duda<span aria-hidden="true">+</span></summary><p>Responsive website builds, migrations and custom widgets.</p></details><details class="tool-card" data-no-reveal><summary>WordPress<span aria-hidden="true">+</span></summary><p>Content-managed sites and Elementor development.</p></details><details class="tool-card" data-no-reveal><summary>HTML &amp; CSS<span aria-hidden="true">+</span></summary><p>Semantic structure, responsive layouts and styling.</p></details><details class="tool-card" data-no-reveal><summary>JavaScript<span aria-hidden="true">+</span></summary><p>Custom components, interactions and browser behavior.</p></details><details class="tool-card" data-no-reveal><summary>GSAP<span aria-hidden="true">+</span></summary><p>Scroll-driven motion and creative animation.</p></details><details class="tool-card" data-no-reveal><summary>Figma<span aria-hidden="true">+</span></summary><p>Wireframes, interface design and visual exploration.</p></details><details class="tool-card" data-no-reveal><summary>Webflow<span aria-hidden="true">+</span></summary><p>Visual development and responsive website production.</p></details><details class="tool-card" data-no-reveal><summary>Git &amp; GitHub<span aria-hidden="true">+</span></summary><p>Version control and project collaboration.</p></details></div>
+    <div class="tool-grid"><details class="tool-card" data-no-reveal><summary>Duda<span aria-hidden="true">+</span></summary><p>Responsive website builds, migrations and custom widgets.</p></details><details class="tool-card" data-no-reveal><summary>WordPress<span aria-hidden="true">+</span></summary><p>Content-managed sites and Elementor development.</p></details><details class="tool-card" data-no-reveal><summary>HTML &amp; CSS<span aria-hidden="true">+</span></summary><p>Semantic structure, responsive layouts and styling.</p></details><details class="tool-card" data-no-reveal><summary>JavaScript<span aria-hidden="true">+</span></summary><p>Custom components, interactions and browser behavior.</p></details><details class="tool-card" data-no-reveal><summary>GSAP<span aria-hidden="true">+</span></summary><p>Scroll-driven motion and creative animation.</p></details><details class="tool-card" data-no-reveal><summary>Figma<span aria-hidden="true">+</span></summary><p>Wireframes, interface design and visual exploration.</p></details><details class="tool-card" data-no-reveal><summary>Webflow<span aria-hidden="true">+</span></summary><p>Visual development and responsive website production.</p></details><details class="tool-card" data-no-reveal><summary>Git<span aria-hidden="true">+</span></summary><p>Version control and project collaboration.</p></details></div>
     <div class="tool-icons" aria-hidden="true"><div class="caps">
-          <span class="cap"><img class="cap-icon" src="images.png" alt=""></span>
-          <span class="cap"><img class="cap-icon" src="HTML5_logo_and_wordmark.svg.webp" alt=""></span>
-          <span class="cap"><img class="cap-icon" src="CSS3_logo_and_wordmark.svg.webp" alt=""></span>
-          <span class="cap"><img class="cap-icon" src="360_F_229953897_LSgbwEhERu7DswZ23ClsFMuZjfJ9KZ6V.jpg" alt=""></span>
-          <span class="cap"><img class="cap-icon" src="claude-logo-png_seeklogo-554534.png" alt=""></span>
-          <span class="cap"><img class="cap-icon" src="JavaScript-logo.png" alt=""></span>
-             <span class="cap"><img class="cap-icon" src="WordPress_blue_logo.svg.webp" alt=""></span>
-                <span class="cap"><img class="cap-icon" src="Lovable_Logo_2025_icon-s1280.png" alt=""></span>
-                 <span class="cap"><img class="cap-icon" src="Figma-logo.svg.webp" alt=""></span>
+          <span class="cap"><img class="cap-icon" src="images.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+          <span class="cap"><img class="cap-icon" src="HTML5_logo_and_wordmark.svg.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+          <span class="cap"><img class="cap-icon" src="CSS3_logo_and_wordmark.svg.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+          <span class="cap"><img class="cap-icon" src="360_F_229953897_LSgbwEhERu7DswZ23ClsFMuZjfJ9KZ6V.jpg" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+          <span class="cap"><img class="cap-icon" src="claude-logo-png_seeklogo-554534.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+          <span class="cap"><img class="cap-icon" src="JavaScript-logo.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+             <span class="cap"><img class="cap-icon" src="WordPress_blue_logo.svg.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+                <span class="cap"><img class="cap-icon" src="Lovable_Logo_2025_icon-s1280.png" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
+                 <span class="cap"><img class="cap-icon" src="Figma-logo.svg.webp" alt="" loading="lazy" decoding="async" fetchpriority="low"></span>
         </div></div>
   </div>
 </section>
@@ -1762,35 +1858,16 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
 
 
 
-<section class="section1 blueprint" id="process">
-
-  <div class="wrap">
-    <div class="section-head">
-
-      <h2>From brief to live. <em>No mystery.</em></h2>
+<section class="jp-assembly" id="process" aria-labelledby="jpa-title" data-no-reveal>
+  <div class="wrap jpa-panel">
+    <div class="jpa-heading">
+      <div><span class="jpa-kicker">From concept to creation / 01</span><h2 id="jpa-title">Piece by piece.<br><em>Built to belong.</em></h2></div>
+      <p>Scroll to bring dozens of separate design fragments together into one complete website.</p>
     </div>
-    <div class="process">
-      <div class="p-row">
-        <div class="p-day">DAY 1</div>
-        <div class="p-content"><h4>Kickoff</h4><p>Brief received, scope confirmed, goals and content reviewed on a kickoff call.</p></div>
-      </div>
-      <div class="p-row">
-        <div class="p-day">DAY 2–3</div>
-        <div class="p-content"><h4>Design direction</h4><p>Homepage direction drafted directly in Duda — real layout and type, not moodboards.</p></div>
-      </div>
-      <div class="p-row">
-        <div class="p-day">DAY 4–9</div>
-        <div class="p-content"><h4>Build</h4><p>Full site build-out, content placement, and interaction polish.</p></div>
-      </div>
-      <div class="p-row">
-        <div class="p-day">DAY 10–12</div>
-        <div class="p-content"><h4>Review &amp; revise</h4><p>Structured revision rounds, SEO checklist, and QA across devices.</p></div>
-      </div>
-      <div class="p-row">
-        <div class="p-day">DAY 13–14</div>
-        <div class="p-content"><h4>Launch &amp; handoff</h4><p>Site goes live, with a walkthrough so your team can run it.</p></div>
-      </div>
+    <div class="jpa-stage" role="img" aria-label="Illustrative fictional studio website: dozens of fragments of navigation, headlines, architecture artwork, content cards and footer assemble into one wide mockup as you scroll.">
+<svg class="jpa-art jpa-desktop" viewBox="0 0 1440 650" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="jpa-bg-d" x2="1" y2="1"><stop stop-color="#d5c7a7"/><stop offset="1" stop-color="#7c8267"/></linearGradient><clipPath id="jpa-wide-photo"><rect x="705" y="120" width="640" height="270"/></clipPath><g id="jpa-wide-desktop-art" class="jpa-mock"><rect x="95" y="51" width="1250" height="548" fill="#f7f4eb" /><rect x="95" y="51" width="1250" height="24" fill="#e9e6dc" /><circle cx="109" cy="63" r="3.5" fill="#c98a70"/><circle cx="122" cy="63" r="3.5" fill="#dfbe82"/><circle cx="135" cy="63" r="3.5" fill="#8a9877"/><rect x="546" y="57" width="348" height="12" fill="#f7f4eb" rx="6"/><text x="720" y="66" font-size="8" class="jpa-muted" text-anchor="middle">form &amp; field / concept</text><text x="121" y="106" font-size="18" class="jpa-ink" font-weight="800">FORM / FIELD</text><text x="1000" y="104" font-size="11" class="jpa-muted" letter-spacing="1.4">STUDIO</text><text x="1100" y="104" font-size="11" class="jpa-muted" letter-spacing="1.4">WORK</text><text x="1190" y="104" font-size="11" class="jpa-muted" letter-spacing="1.4">ABOUT</text><rect x="1265" y="88" width="55" height="22" fill="#30392d" rx="2"/><text x="1292" y="103" font-size="10" class="" text-anchor="middle" fill="#fff">HELLO</text><path d="M95 120H1345" stroke="#d8d5ca"/><text x="129" y="155" font-size="12" class="jpa-muted" letter-spacing="2">INDEPENDENT DESIGN STUDIO</text><text x="125" y="223" font-size="65" class="jpa-display jpa-ink" >Space to</text><text x="125" y="284" font-size="65" class="jpa-display jpa-ink" >think differently.</text><text x="129" y="319" font-size="15" class="jpa-muted" >Thoughtful spaces. Everyday beauty.</text><rect x="129" y="336" width="163" height="34" fill="#30392d" rx="2"/><text x="143" y="358" font-size="12" class="" fill="#fff">Explore our work  ↗</text><text x="604" y="367" font-size="10" class="jpa-muted" text-anchor="end" letter-spacing="1">01 / DESIGN WITH INTENTION</text><g clip-path="url(#jpa-wide-photo)"><g transform="translate(705 72) scale(1.524)"><rect width="420" height="248" fill="url(#jpa-bg-d)"/><path d="M0 193.44 L256.2 37.199999999999996 L420 86.8 V248 H0Z" fill="#b9ad91"/><path d="M58.800000000000004 248 V119.03999999999999 A79.8 79.8 0 0 1 218.4 119.03999999999999 V248Z" fill="#e8ddc2"/><path d="M94.5 248 V121.52 A44.1 44.1 0 0 1 182.7 121.52 V248Z" fill="#666e53"/><path d="M105.0 248 V126.48 A33.6 33.6 0 0 1 172.2 126.48 V248Z" fill="#414a37"/><path d="M260.4 0H420V248H260.4Z" fill="#b2a182"/><path d="M298.2 248 V94.24 A79.8 79.8 0 0 1 457.8 94.24 V248Z" fill="#f2e7d0"/><path d="M327.6 248 V99.2 A50.4 50.4 0 0 1 428.40000000000003 99.2 V248Z" fill="#97866a"/><path d="M0 0H210.0L0 148.79999999999998Z" fill="#ffffff" opacity=".18"/><path d="M0 210.79999999999998L420 143.84V248H0Z" fill="#201d15" opacity=".16"/></g></g><rect x="1234" y="358" width="92" height="18" fill="#f7f4eb" rx="2" opacity=".9"/><text x="1242" y="370" font-size="10" class="jpa-ink" >STUDY NO. 01</text><rect x="95" y="390" width="417" height="154" fill="#e5e2d5" /><text x="117" y="413" font-size="11" class="jpa-muted" >01 /</text><text x="117" y="490" font-size="27" class="jpa-ink" font-weight="800" letter-spacing="-.7">Considered</text><text x="117" y="514" font-size="13" class="jpa-muted" >Intentional design</text><g transform="translate(445 414) scale(1.22)"><path d="M0 31V13A13 13 0 0 1 26 13V31Z M7 31V14A6 6 0 0 1 19 14V31" fill="none" stroke="#59624d" stroke-width="1.7"/></g><rect x="512" y="390" width="417" height="154" fill="#d8ddcc" /><text x="534" y="413" font-size="11" class="jpa-muted" >02 /</text><text x="534" y="490" font-size="27" class="jpa-ink" font-weight="800" letter-spacing="-.7">Built to last</text><text x="534" y="514" font-size="13" class="jpa-muted" >Honest materials</text><g transform="translate(862 414) scale(1.22)"><path d="M0 9L16 0L32 9L16 18Z M0 9V24L16 33L32 24V9 M16 18V33" fill="none" stroke="#59624d" stroke-width="1.7"/></g><rect x="929" y="390" width="416" height="154" fill="#eee4d3" /><text x="951" y="413" font-size="11" class="jpa-muted" >03 /</text><text x="951" y="490" font-size="27" class="jpa-ink" font-weight="800" letter-spacing="-.7">Made for life</text><text x="951" y="514" font-size="13" class="jpa-muted" >Human spaces</text><g transform="translate(1278 414) scale(1.22)"><circle cx="16" cy="16" r="14" fill="none" stroke="#59624d" stroke-width="1.7"/><path d="M0 16H32 M16 0V32 M5 5L27 27" stroke="#59624d" stroke-width="1.2"/></g><rect x="95" y="544" width="1250" height="55" fill="#30392d" /><text x="119" y="577" font-size="17" class="" fill="#f7f4eb" font-weight="800">FORM / FIELD</text><text x="1320" y="577" font-size="13" class="" fill="#f7f4eb" text-anchor="end">Design with intention.  ↗</text></g><clipPath id="jpa-wide-desktop-tile-0" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="50.88" width="240.24" height="24.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-1" clipPathUnits="userSpaceOnUse"><rect x="334.88" y="50.88" width="635.24" height="24.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-2" clipPathUnits="userSpaceOnUse"><rect x="969.88" y="50.88" width="375.24" height="24.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-3" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="74.88" width="450.24" height="45.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-4" clipPathUnits="userSpaceOnUse"><rect x="544.88" y="74.88" width="350.24" height="45.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-5" clipPathUnits="userSpaceOnUse"><rect x="894.88" y="74.88" width="200.24" height="45.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-6" clipPathUnits="userSpaceOnUse"><rect x="1094.88" y="74.88" width="250.24" height="45.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-7" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="119.88" width="610.24" height="54.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-8" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="173.88" width="610.24" height="64.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-9" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="237.88" width="610.24" height="66.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-10" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="303.88" width="610.24" height="28.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-11" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="331.88" width="610.24" height="58.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-12" clipPathUnits="userSpaceOnUse"><rect x="704.88" y="119.88" width="205.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-13" clipPathUnits="userSpaceOnUse"><rect x="909.88" y="119.88" width="220.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-14" clipPathUnits="userSpaceOnUse"><rect x="1129.88" y="119.88" width="215.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-15" clipPathUnits="userSpaceOnUse"><rect x="704.88" y="209.88" width="205.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-16" clipPathUnits="userSpaceOnUse"><rect x="909.88" y="209.88" width="220.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-17" clipPathUnits="userSpaceOnUse"><rect x="1129.88" y="209.88" width="215.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-18" clipPathUnits="userSpaceOnUse"><rect x="704.88" y="299.88" width="205.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-19" clipPathUnits="userSpaceOnUse"><rect x="909.88" y="299.88" width="220.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-20" clipPathUnits="userSpaceOnUse"><rect x="1129.88" y="299.88" width="215.24" height="90.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-21" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="389.88" width="417.24" height="70.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-22" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="459.88" width="417.24" height="84.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-23" clipPathUnits="userSpaceOnUse"><rect x="511.88" y="389.88" width="417.24" height="70.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-24" clipPathUnits="userSpaceOnUse"><rect x="511.88" y="459.88" width="417.24" height="84.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-25" clipPathUnits="userSpaceOnUse"><rect x="928.88" y="389.88" width="416.24" height="70.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-26" clipPathUnits="userSpaceOnUse"><rect x="928.88" y="459.88" width="416.24" height="84.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-27" clipPathUnits="userSpaceOnUse"><rect x="94.88" y="543.88" width="350.24" height="55.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-28" clipPathUnits="userSpaceOnUse"><rect x="444.88" y="543.88" width="450.24" height="55.24"/></clipPath><clipPath id="jpa-wide-desktop-tile-29" clipPathUnits="userSpaceOnUse"><rect x="894.88" y="543.88" width="450.24" height="55.24"/></clipPath></defs><g class="jpa-frame"><rect x="99" y="59" width="1250" height="548" rx="6" fill="#17130f" opacity=".15"/><rect class="jpa-screen-frame" x="94" y="50" width="1252" height="550" rx="3"/></g><g class="jpa-fragment" data-x="484.27" data-y="255.17" data-r="-11.97" data-s="0.790" data-cx="215.0" data-cy="63.0" data-delay="0.000"><g clip-path="url(#jpa-wide-desktop-tile-0)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="51" width="240" height="24" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-394.86" data-y="407.08" data-r="11.68" data-s="0.726" data-cx="652.5" data-cy="63.0" data-delay="0.379"><g clip-path="url(#jpa-wide-desktop-tile-1)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="335" y="51" width="635" height="24" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="101.20" data-y="308.25" data-r="13.84" data-s="0.745" data-cx="1157.5" data-cy="63.0" data-delay="0.759"><g clip-path="url(#jpa-wide-desktop-tile-2)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="970" y="51" width="375" height="24" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="623.80" data-y="176.96" data-r="-12.79" data-s="0.790" data-cx="320.0" data-cy="97.5" data-delay="0.103"><g clip-path="url(#jpa-wide-desktop-tile-3)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="75" width="450" height="45" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="158.46" data-y="-42.82" data-r="7.25" data-s="0.845" data-cx="720.0" data-cy="97.5" data-delay="0.483"><g clip-path="url(#jpa-wide-desktop-tile-4)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="545" y="75" width="350" height="45" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="163.42" data-y="101.01" data-r="-6.32" data-s="0.732" data-cx="995.0" data-cy="97.5" data-delay="0.862"><g clip-path="url(#jpa-wide-desktop-tile-5)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="895" y="75" width="200" height="45" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-1086.13" data-y="-37.78" data-r="-8.19" data-s="0.877" data-cx="1220.0" data-cy="97.5" data-delay="0.207"><g clip-path="url(#jpa-wide-desktop-tile-6)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="1095" y="75" width="250" height="45" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="258.82" data-y="393.20" data-r="-13.51" data-s="0.854" data-cx="400.0" data-cy="147.0" data-delay="0.586"><g clip-path="url(#jpa-wide-desktop-tile-7)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="120" width="610" height="54" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="781.06" data-y="224.27" data-r="10.01" data-s="0.794" data-cx="400.0" data-cy="206.0" data-delay="0.966"><g clip-path="url(#jpa-wide-desktop-tile-8)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="174" width="610" height="64" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="758.91" data-y="309.61" data-r="-7.44" data-s="0.738" data-cx="400.0" data-cy="271.0" data-delay="0.310"><g clip-path="url(#jpa-wide-desktop-tile-9)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="238" width="610" height="66" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="529.38" data-y="250.27" data-r="-11.39" data-s="0.849" data-cx="400.0" data-cy="318.0" data-delay="0.690"><g clip-path="url(#jpa-wide-desktop-tile-10)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="304" width="610" height="28" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="679.58" data-y="-252.26" data-r="-13.69" data-s="0.849" data-cx="400.0" data-cy="361.0" data-delay="0.034"><g clip-path="url(#jpa-wide-desktop-tile-11)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="332" width="610" height="58" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-363.54" data-y="8.67" data-r="-6.26" data-s="0.805" data-cx="807.5" data-cy="165.0" data-delay="0.414"><g clip-path="url(#jpa-wide-desktop-tile-12)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="705" y="120" width="205" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-823.37" data-y="-95.18" data-r="-6.87" data-s="0.844" data-cx="1020.0" data-cy="165.0" data-delay="0.793"><g clip-path="url(#jpa-wide-desktop-tile-13)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="910" y="120" width="220" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-767.14" data-y="216.72" data-r="6.09" data-s="0.787" data-cx="1237.5" data-cy="165.0" data-delay="0.138"><g clip-path="url(#jpa-wide-desktop-tile-14)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="1130" y="120" width="215" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="505.02" data-y="284.86" data-r="-9.85" data-s="0.883" data-cx="807.5" data-cy="255.0" data-delay="0.517"><g clip-path="url(#jpa-wide-desktop-tile-15)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="705" y="210" width="205" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="306.48" data-y="7.07" data-r="-13.75" data-s="0.832" data-cx="1020.0" data-cy="255.0" data-delay="0.897"><g clip-path="url(#jpa-wide-desktop-tile-16)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="910" y="210" width="220" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-277.35" data-y="135.30" data-r="-10.38" data-s="0.843" data-cx="1237.5" data-cy="255.0" data-delay="0.241"><g clip-path="url(#jpa-wide-desktop-tile-17)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="1130" y="210" width="215" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="500.94" data-y="-285.96" data-r="-7.35" data-s="0.741" data-cx="807.5" data-cy="345.0" data-delay="0.621"><g clip-path="url(#jpa-wide-desktop-tile-18)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="705" y="300" width="205" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-643.02" data-y="-279.93" data-r="-5.08" data-s="0.858" data-cx="1020.0" data-cy="345.0" data-delay="1.000"><g clip-path="url(#jpa-wide-desktop-tile-19)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="910" y="300" width="220" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="84.36" data-y="-188.26" data-r="12.85" data-s="0.760" data-cx="1237.5" data-cy="345.0" data-delay="0.345"><g clip-path="url(#jpa-wide-desktop-tile-20)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="1130" y="300" width="215" height="90" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="888.29" data-y="-142.25" data-r="10.74" data-s="0.722" data-cx="303.5" data-cy="425.0" data-delay="0.724"><g clip-path="url(#jpa-wide-desktop-tile-21)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="390" width="417" height="70" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="287.88" data-y="-396.81" data-r="12.81" data-s="0.835" data-cx="303.5" data-cy="502.0" data-delay="0.069"><g clip-path="url(#jpa-wide-desktop-tile-22)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="460" width="417" height="84" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-129.59" data-y="-168.19" data-r="-13.70" data-s="0.789" data-cx="720.5" data-cy="425.0" data-delay="0.448"><g clip-path="url(#jpa-wide-desktop-tile-23)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="512" y="390" width="417" height="70" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-523.77" data-y="-339.23" data-r="-8.73" data-s="0.740" data-cx="720.5" data-cy="502.0" data-delay="0.828"><g clip-path="url(#jpa-wide-desktop-tile-24)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="512" y="460" width="417" height="84" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-913.41" data-y="-147.40" data-r="5.76" data-s="0.870" data-cx="1137.0" data-cy="425.0" data-delay="0.172"><g clip-path="url(#jpa-wide-desktop-tile-25)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="929" y="390" width="416" height="70" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-924.76" data-y="-92.57" data-r="9.49" data-s="0.846" data-cx="1137.0" data-cy="502.0" data-delay="0.552"><g clip-path="url(#jpa-wide-desktop-tile-26)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="929" y="460" width="416" height="84" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="625.19" data-y="-409.51" data-r="-13.82" data-s="0.814" data-cx="270.0" data-cy="571.5" data-delay="0.931"><g clip-path="url(#jpa-wide-desktop-tile-27)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="95" y="544" width="350" height="55" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="8.38" data-y="-174.20" data-r="-8.70" data-s="0.833" data-cx="670.0" data-cy="571.5" data-delay="0.276"><g clip-path="url(#jpa-wide-desktop-tile-28)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="445" y="544" width="450" height="55" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-903.78" data-y="-12.49" data-r="-13.60" data-s="0.808" data-cx="1120.0" data-cy="571.5" data-delay="0.655"><g clip-path="url(#jpa-wide-desktop-tile-29)"><use href="#jpa-wide-desktop-art"/></g><rect class="jpa-tile-edge" x="895" y="544" width="450" height="55" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><use class="jpa-finished" href="#jpa-wide-desktop-art" pointer-events="none"/></svg><svg class="jpa-art jpa-mobile" viewBox="30 45 540 765" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><linearGradient id="jpa-bg-m" x2="1" y2="1"><stop stop-color="#d5c7a7"/><stop offset="1" stop-color="#7c8267"/></linearGradient><clipPath id="jpa-artclip-m"><rect width="418" height="218"/></clipPath><g id="jpa-wide-mobile-art" class="jpa-mock"><g transform="translate(91 94)" class="jpa-mock"><rect class="jpa-fragment-bg" width="418" height="60" rx="3" fill="#f7f4eb"/><path d="M0 23H418" stroke="#d8d5ca"/><rect x="129.58" y="6" width="158.84" height="11" rx="5" fill="#e7e5db"/><circle cx="11" cy="11" r="3" fill="#c98a70"/><circle cx="21" cy="11" r="3" fill="#dfbe82"/><circle cx="31" cy="11" r="3" fill="#8a9877"/><text x="209.0" y="14" font-size="7" class="jpa-muted" text-anchor="middle">form &amp; field / concept</text><text x="17" y="49" font-size="15" class="jpa-ink" font-weight="800" letter-spacing="-0.5">FORM / FIELD</text><text x="401" y="48" font-size="9" class="jpa-muted" text-anchor="end" letter-spacing="1">STUDIO     WORK     ABOUT</text></g><g transform="translate(91 154)" class="jpa-mock"><rect class="jpa-fragment-bg" width="418" height="185" fill="#f7f4eb"/><text x="22" y="25" font-size="9" class="jpa-muted" letter-spacing="1.5">INDEPENDENT DESIGN STUDIO</text><text x="20" y="55" font-size="36" class="jpa-display jpa-ink">Space to</text><text x="20" y="88.84" font-size="36" class="jpa-display jpa-ink">think differently.</text><text x="22" y="112.84" font-size="11" class="jpa-muted">Thoughtful spaces. Everyday beauty.</text><rect x="22" y="124.84" width="111" height="28" rx="2" fill="#333c2e"/><text x="34" y="142.84" font-size="9" class="" fill="#fff">Explore our work  ↗</text></g><g transform="translate(91 339)" class="jpa-mock"><g clip-path="url(#jpa-artclip-m)"><rect width="418" height="218" fill="url(#jpa-bg-m)"/><path d="M0 170.04 L254.98 32.699999999999996 L418 76.3 V218 H0Z" fill="#b9ad91"/><path d="M58.52 218 V104.64 A79.42 79.42 0 0 1 217.36 104.64 V218Z" fill="#e8ddc2"/><path d="M94.05 218 V106.82 A43.89 43.89 0 0 1 181.83 106.82 V218Z" fill="#666e53"/><path d="M104.5 218 V111.18 A33.44 33.44 0 0 1 171.38 111.18 V218Z" fill="#414a37"/><path d="M259.16 0H418V218H259.16Z" fill="#b2a182"/><path d="M296.78 218 V82.84 A79.42 79.42 0 0 1 455.62000000000006 82.84 V218Z" fill="#f2e7d0"/><path d="M326.04 218 V87.2 A50.16 50.16 0 0 1 426.36 87.2 V218Z" fill="#97866a"/><path d="M0 0H209.0L0 130.79999999999998Z" fill="#ffffff" opacity=".18"/><path d="M0 185.29999999999998L418 126.44V218H0Z" fill="#201d15" opacity=".16"/></g><rect x="342" y="192" width="65" height="15" rx="2" fill="#f7f4eb" opacity=".85"/><text x="349" y="203" font-size="7" class="jpa-ink" letter-spacing=".5">STUDY NO. 01</text></g><g transform="translate(91 557)" class="jpa-mock"><rect class="jpa-fragment-bg" width="140" height="142" fill="#e5e2d5"/><text x="14" y="19" font-size="9" class="jpa-muted">01 /</text><g transform="translate(14 32)"><path d="M0 31V13A13 13 0 0 1 26 13V31Z M7 31V14A6 6 0 0 1 19 14V31" fill="none" stroke="#59624d" stroke-width="1.7"/></g><text x="14" y="101" font-size="13" class="jpa-ink" font-weight="800" letter-spacing="-.5">Considered</text><text x="14" y="118" font-size="9" class="jpa-muted">Intentional design</text></g><g transform="translate(231 557)" class="jpa-mock"><rect class="jpa-fragment-bg" width="139" height="142" fill="#d8ddcc"/><text x="14" y="19" font-size="9" class="jpa-muted">02 /</text><g transform="translate(14 32)"><path d="M0 9L16 0L32 9L16 18Z M0 9V24L16 33L32 24V9 M16 18V33" fill="none" stroke="#59624d" stroke-width="1.7"/></g><text x="14" y="101" font-size="13" class="jpa-ink" font-weight="800" letter-spacing="-.5">Built to last</text><text x="14" y="118" font-size="9" class="jpa-muted">Honest materials</text></g><g transform="translate(370 557)" class="jpa-mock"><rect class="jpa-fragment-bg" width="139" height="142" fill="#eee4d3"/><text x="14" y="19" font-size="9" class="jpa-muted">03 /</text><g transform="translate(14 32)"><circle cx="16" cy="16" r="14" fill="none" stroke="#59624d" stroke-width="1.7"/><path d="M0 16H32 M16 0V32 M5 5L27 27" stroke="#59624d" stroke-width="1.2"/></g><text x="14" y="101" font-size="13" class="jpa-ink" font-weight="800" letter-spacing="-.5">Made for life</text><text x="14" y="118" font-size="9" class="jpa-muted">Human spaces</text></g><g transform="translate(91 699)" class="jpa-mock"><rect class="jpa-fragment-bg" width="418" height="61" fill="#30392d"/><text x="16" y="34.5" font-size="15" class="" fill="#f7f4eb" font-weight="800">FORM / FIELD</text><text x="402" y="34.5" font-size="10" class="" fill="#f7f4eb" text-anchor="end">Design with intention.  ↗</text><circle class="jpa-accent" cx="409" cy="9" r="3"/></g></g><clipPath id="jpa-wide-mobile-tile-0" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="93.88" width="100.24" height="23.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-1" clipPathUnits="userSpaceOnUse"><rect x="190.88" y="93.88" width="218.24" height="23.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-2" clipPathUnits="userSpaceOnUse"><rect x="408.88" y="93.88" width="100.24" height="23.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-3" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="116.88" width="208.24" height="37.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-4" clipPathUnits="userSpaceOnUse"><rect x="298.88" y="116.88" width="210.24" height="37.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-5" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="153.88" width="418.24" height="35.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-6" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="188.88" width="418.24" height="29.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-7" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="217.88" width="418.24" height="37.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-8" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="254.88" width="418.24" height="23.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-9" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="277.88" width="418.24" height="61.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-10" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="338.88" width="139.24" height="109.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-11" clipPathUnits="userSpaceOnUse"><rect x="229.88" y="338.88" width="140.24" height="109.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-12" clipPathUnits="userSpaceOnUse"><rect x="369.88" y="338.88" width="139.24" height="109.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-13" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="447.88" width="139.24" height="109.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-14" clipPathUnits="userSpaceOnUse"><rect x="229.88" y="447.88" width="140.24" height="109.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-15" clipPathUnits="userSpaceOnUse"><rect x="369.88" y="447.88" width="139.24" height="109.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-16" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="556.88" width="140.24" height="76.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-17" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="632.88" width="140.24" height="66.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-18" clipPathUnits="userSpaceOnUse"><rect x="230.88" y="556.88" width="139.24" height="76.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-19" clipPathUnits="userSpaceOnUse"><rect x="230.88" y="632.88" width="139.24" height="66.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-20" clipPathUnits="userSpaceOnUse"><rect x="369.88" y="556.88" width="139.24" height="76.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-21" clipPathUnits="userSpaceOnUse"><rect x="369.88" y="632.88" width="139.24" height="66.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-22" clipPathUnits="userSpaceOnUse"><rect x="90.88" y="698.88" width="208.24" height="61.24"/></clipPath><clipPath id="jpa-wide-mobile-tile-23" clipPathUnits="userSpaceOnUse"><rect x="298.88" y="698.88" width="210.24" height="61.24"/></clipPath></defs><g class="jpa-frame"><rect x="95" y="102" width="418" height="666" rx="6" fill="#17130f" opacity=".15"/><rect class="jpa-screen-frame" x="90" y="93" width="420" height="668" rx="3"/></g><g class="jpa-fragment" data-x="-50.03" data-y="539.60" data-r="-6.01" data-s="0.801" data-cx="141.0" data-cy="105.5" data-delay="0.000"><g clip-path="url(#jpa-wide-mobile-tile-0)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="94" width="100" height="23" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-101.90" data-y="-23.56" data-r="-7.12" data-s="0.769" data-cx="300.0" data-cy="105.5" data-delay="0.478"><g clip-path="url(#jpa-wide-mobile-tile-1)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="191" y="94" width="218" height="23" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-372.65" data-y="579.45" data-r="11.45" data-s="0.779" data-cx="459.0" data-cy="105.5" data-delay="0.957"><g clip-path="url(#jpa-wide-mobile-tile-2)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="409" y="94" width="100" height="23" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="171.76" data-y="33.66" data-r="7.59" data-s="0.764" data-cx="195.0" data-cy="135.5" data-delay="0.391"><g clip-path="url(#jpa-wide-mobile-tile-3)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="117" width="208" height="37" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="65.28" data-y="171.29" data-r="7.33" data-s="0.792" data-cx="404.0" data-cy="135.5" data-delay="0.870"><g clip-path="url(#jpa-wide-mobile-tile-4)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="299" y="117" width="210" height="37" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-64.57" data-y="376.06" data-r="10.64" data-s="0.782" data-cx="300.0" data-cy="171.5" data-delay="0.304"><g clip-path="url(#jpa-wide-mobile-tile-5)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="154" width="418" height="35" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-61.18" data-y="255.95" data-r="-9.10" data-s="0.784" data-cx="300.0" data-cy="203.5" data-delay="0.783"><g clip-path="url(#jpa-wide-mobile-tile-6)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="189" width="418" height="29" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-13.69" data-y="415.69" data-r="-11.08" data-s="0.840" data-cx="300.0" data-cy="236.5" data-delay="0.217"><g clip-path="url(#jpa-wide-mobile-tile-7)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="218" width="418" height="37" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="89.33" data-y="148.91" data-r="5.80" data-s="0.787" data-cx="300.0" data-cy="266.5" data-delay="0.696"><g clip-path="url(#jpa-wide-mobile-tile-8)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="255" width="418" height="23" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-97.65" data-y="443.36" data-r="-6.30" data-s="0.730" data-cx="300.0" data-cy="308.5" data-delay="0.130"><g clip-path="url(#jpa-wide-mobile-tile-9)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="278" width="418" height="61" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="320.69" data-y="113.19" data-r="-12.91" data-s="0.777" data-cx="160.5" data-cy="393.5" data-delay="0.609"><g clip-path="url(#jpa-wide-mobile-tile-10)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="339" width="139" height="109" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-182.46" data-y="-273.39" data-r="7.73" data-s="0.768" data-cx="300.0" data-cy="393.5" data-delay="0.043"><g clip-path="url(#jpa-wide-mobile-tile-11)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="230" y="339" width="140" height="109" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-327.23" data-y="-34.76" data-r="-9.07" data-s="0.746" data-cx="439.5" data-cy="393.5" data-delay="0.522"><g clip-path="url(#jpa-wide-mobile-tile-12)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="370" y="339" width="139" height="109" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="172.34" data-y="-387.90" data-r="12.33" data-s="0.789" data-cx="160.5" data-cy="502.5" data-delay="1.000"><g clip-path="url(#jpa-wide-mobile-tile-13)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="448" width="139" height="109" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="190.11" data-y="-370.54" data-r="9.85" data-s="0.771" data-cx="300.0" data-cy="502.5" data-delay="0.435"><g clip-path="url(#jpa-wide-mobile-tile-14)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="230" y="448" width="140" height="109" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-275.34" data-y="-260.50" data-r="13.01" data-s="0.818" data-cx="439.5" data-cy="502.5" data-delay="0.913"><g clip-path="url(#jpa-wide-mobile-tile-15)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="370" y="448" width="139" height="109" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="82.16" data-y="-244.41" data-r="-13.94" data-s="0.771" data-cx="161.0" data-cy="595.0" data-delay="0.348"><g clip-path="url(#jpa-wide-mobile-tile-16)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="557" width="140" height="76" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="56.21" data-y="-525.01" data-r="11.97" data-s="0.826" data-cx="161.0" data-cy="666.0" data-delay="0.826"><g clip-path="url(#jpa-wide-mobile-tile-17)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="633" width="140" height="66" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="158.12" data-y="161.82" data-r="5.87" data-s="0.794" data-cx="300.5" data-cy="595.0" data-delay="0.261"><g clip-path="url(#jpa-wide-mobile-tile-18)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="231" y="557" width="139" height="76" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="188.51" data-y="11.52" data-r="-7.30" data-s="0.835" data-cx="300.5" data-cy="666.0" data-delay="0.739"><g clip-path="url(#jpa-wide-mobile-tile-19)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="231" y="633" width="139" height="66" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="-147.22" data-y="-349.23" data-r="11.62" data-s="0.734" data-cx="439.5" data-cy="595.0" data-delay="0.174"><g clip-path="url(#jpa-wide-mobile-tile-20)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="370" y="557" width="139" height="76" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="50.15" data-y="-63.61" data-r="5.58" data-s="0.833" data-cx="439.5" data-cy="666.0" data-delay="0.652"><g clip-path="url(#jpa-wide-mobile-tile-21)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="370" y="633" width="139" height="66" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="219.15" data-y="-376.99" data-r="-11.55" data-s="0.804" data-cx="195.0" data-cy="729.5" data-delay="0.087"><g clip-path="url(#jpa-wide-mobile-tile-22)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="91" y="699" width="208" height="61" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><g class="jpa-fragment" data-x="37.44" data-y="-493.61" data-r="-6.64" data-s="0.813" data-cx="404.0" data-cy="729.5" data-delay="0.565"><g clip-path="url(#jpa-wide-mobile-tile-23)"><use href="#jpa-wide-mobile-art"/></g><rect class="jpa-tile-edge" x="299" y="699" width="210" height="61" fill="none" stroke="#252a21" stroke-opacity=".35" stroke-width="1"/></g><use class="jpa-finished" href="#jpa-wide-mobile-art" pointer-events="none"/></svg>
     </div>
+    <div class="jpa-progress" aria-hidden="true"><span class="jpa-phase">Assembled</span><span class="jpa-progress-track"><i></i></span><span class="jpa-percent">100%</span></div>
   </div>
 </section>
 
@@ -1825,21 +1902,22 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
 
 <section class="section" id="contact">
   <div class="wrap">
-    <div class="contact blueprint brk">
-      <div class="stamp">Now booking new projects</div><br>
-      <h2>Let's build a website that <em style="color:var(--redline);">works</em> as hard as you do.</h2>
-      <p>Tell me about your project — I'll reply within one business day with next steps and a realistic timeline.</p>
-      <form class="contact-form" action="mailto:hello@jamespanton.com" method="get">
-        <input type="email" name="email" aria-label="Your email" placeholder="Your email" required>
-        <select name="project" aria-label="Project type">
-          <option>White-Label Production</option>
-          <option>Direct Client Website</option>
-          <option>Home Services Website</option>
-          <option>SaaS / Startup Landing Page</option>
-          <option>Something else</option>
-        </select>
-        <button class="btn btn-primary" type="submit">Open email draft</button>
-        <p class="contact-note">Opens your email app. You can add project details before sending.</p>
+    <div class="contact jp-contact-minimal" aria-labelledby="jp-contact-heading">
+      <div class="jp-contact-copy">
+        <span class="jp-contact-kicker">Have something in mind?</span>
+        <h2 id="jp-contact-heading">Let's<br><em>talk.</em></h2>
+        <p>Have an idea, an opportunity, or just want to say hello? I'd love to hear from you.</p>
+        <div class="jp-contact-links">
+          <a href="mailto:hello@jamespanton.com">Email me ↗</a>
+          <a href="https://ph.linkedin.com/in/james-melvin-panton-6798a426b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <form class="contact-form" action="mailto:hello@jamespanton.com" method="get" aria-label="Contact James">
+        <label class="jp-contact-field" for="jp-contact-name">Your name<input id="jp-contact-name" name="name" type="text" autocomplete="name" placeholder="John Smith" required maxlength="120"></label>
+        <label class="jp-contact-field" for="jp-contact-email">Your email<input id="jp-contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
+        <label class="jp-contact-field" for="jp-contact-message">Your message<textarea id="jp-contact-message" name="message" rows="4" placeholder="What's on your mind?" required maxlength="1500"></textarea></label>
+        <button type="submit" class="jp-contact-send"><span>Send a message</span><span aria-hidden="true">↗</span></button>
+        <p class="contact-note">Opens your email app with your message ready to send.</p>
       </form>
     </div>
   </div>
@@ -1848,13 +1926,13 @@ Iron City Rods and Customs is a custom car shop specializing in classic car rest
 <footer>
   <div class="wrap">
     <div class="foot-row">
-      <a class="logo" href="#top"><span class="dot"></span>JAMES PANTON</a>
+      <a class="logo" href="#top"><span class="dot"></span>BACK TO TOP ↑</a>
       <div class="foot-links">
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="mailto:hello@jamespanton.com">Email</a>
         <a href="https://ph.linkedin.com/in/james-melvin-panton-6798a426b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/james02a" target="_blank" rel="noopener noreferrer">GitHub</a>
+        
       </div>
       <div class="copyright">© 2026 James Panton</div>
     </div>
@@ -2523,17 +2601,21 @@ document.querySelectorAll('.work-art img, .more-project-image img').forEach((ima
 
 <script>
 (function initContactDraft(){
-  const form=document.querySelector('.contact-form');
+  const form=document.querySelector('#contact .contact-form');
   if(!form)return;
   form.addEventListener('submit',event=>{
-    const email=form.querySelector('input[type="email"]'),project=form.querySelector('select');
-    const recipient=form.getAttribute('action');
-    if(!email||!project||!recipient?.startsWith('mailto:'))return;
     event.preventDefault();
-    const subject=encodeURIComponent('Website inquiry — '+project.value);
-    const body=encodeURIComponent('Hi James,\n\nI am interested in '+project.value+'.\n\nProject details: \n\nMy email: '+email.value);
+    const name=form.elements.namedItem('name'),email=form.elements.namedItem('email'),message=form.elements.namedItem('message');
+    const recipient=form.getAttribute('action');
+    if(!name||!email||!message||!recipient?.startsWith('mailto:'))return;
+    for(const field of [name,message]){
+      if(!field.value.trim()){field.setCustomValidity('Please enter a value.');field.reportValidity();return;}
+    }
+    const subject=encodeURIComponent('Portfolio inquiry');
+    const body=encodeURIComponent('Hi James,\n\n'+message.value.trim()+'\n\n'+name.value.trim()+'\n'+email.value.trim());
     location.href=recipient+'?subject='+subject+'&body='+body;
   });
+  form.addEventListener('input',event=>{if(event.target.setCustomValidity)event.target.setCustomValidity('');});
 })();
 </script>
 <script>
@@ -2559,15 +2641,6 @@ function initProgress(){
  links.forEach(a=>{const active=a===current;a.classList.toggle('jp2-current',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});};
  const schedule=scrollModule(render);if('ResizeObserver'in window)new ResizeObserver(schedule).observe(document.body);
 }
-function initJourney(){
- const section=document.getElementById('process'),process=section?.querySelector('.process');if(!process||section.hasAttribute('data-no-journey'))return;
- const rows=[...process.querySelectorAll('.p-row')];if(rows.length<2)return;
- const frame=document.createElement('div');frame.className='jp2-journey-frame';process.before(frame);
- const rail=svg('svg',{class:'jp2-journey','aria-hidden':'true',preserveAspectRatio:'none'});const base=svg('path',{class:'jp2-journey-base'}),fill=svg('path',{class:'jp2-journey-fill',pathLength:'1','stroke-dasharray':'1','stroke-dashoffset':'1'});const dots=rows.map(()=>svg('circle',{class:'jp2-journey-node',r:'4'}));rail.append(base,fill,...dots);frame.append(rail,process);
- let centers=[],first=0,last=1;function measure(){if(!frame.isConnected)return;const r=rail.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);centers=rows.map(row=>{const box=row.getBoundingClientRect();return box.top-r.top+box.height/2;});first=centers[0];last=centers.at(-1);const x=w/2;rail.setAttribute('viewBox',`0 0 ${w} ${h}`);const d=`M ${x} ${first} L ${x} ${last}`;base.setAttribute('d',d);fill.setAttribute('d',d);dots.forEach((dot,i)=>{dot.setAttribute('cx',x);dot.setAttribute('cy',centers[i]);});}
- function render(){if(!frame.isConnected)return;const y=rail.getBoundingClientRect().top;const header=document.querySelector('body > header');const top=header?.getBoundingClientRect().bottom||0;const trigger=top+(innerHeight-top)*.65;const p=motion.matches?1:clamp((trigger-y-first)/Math.max(1,last-first));fill.setAttribute('stroke-dashoffset',String(1-p));dots.forEach((dot,i)=>dot.classList.toggle('is-reached',motion.matches||trigger>=y+centers[i]));}
- const schedule=scrollModule(render);const refresh=()=>{measure();schedule();};measure();window.addEventListener('resize',refresh,{passive:true});window.addEventListener('load',refresh,{once:true});document.fonts?.ready.then(refresh);if('ResizeObserver'in window)new ResizeObserver(refresh).observe(process);
-}
 function initFooter(){
  const footer=document.querySelector('body > footer'),contact=document.getElementById('contact');if(!footer||!contact||footer.hasAttribute('data-no-footer-reveal')||contact.hasAttribute('data-no-footer-reveal')||contact.nextElementSibling!==footer||contact.parentElement!==document.body)return;
  const stage=document.createElement('div');stage.className='jp2-footer-stage';contact.before(stage);stage.append(contact,footer);
@@ -2576,17 +2649,20 @@ function initFooter(){
 }
 function initTrail(){
  const hero=document.querySelector('#top.hero');if(!hero||hero.hasAttribute('data-no-trail'))return;
- const sources=[...new Set([...document.querySelectorAll('#projects .work-card img'),...hero.querySelectorAll('.mock-shot')].map(img=>img.currentSrc||img.getAttribute('src')).filter(Boolean).map(src=>new URL(src,document.baseURI).href))];
- if(!sources.length)return;
+ const sourceImages=[...hero.querySelectorAll('.mock-shot'),...document.querySelectorAll('#projects .work-card img')];
+ if(!sourceImages.length)return;
  const layer=document.createElement('div');layer.className='jp2-trail-layer';layer.setAttribute('aria-hidden','true');hero.prepend(layer);
  const failed=new Set();let index=0,lastX=null,lastY=null,lastAt=-Infinity;
  function reset(){lastX=lastY=null;lastAt=-Infinity;}
  function clear(){layer.replaceChildren();reset();}
- function nextSource(){for(let i=0;i<sources.length;i++){const src=sources[index++%sources.length];if(!failed.has(src))return src;}return null;}
+ function nextSource(){
+  const ready=[...new Set(sourceImages.filter(img=>img.complete&&img.naturalWidth>0).map(img=>img.currentSrc||img.src))].filter(src=>src&&!failed.has(src));
+  return ready.length?ready[index++%ready.length]:null;
+ }
  function emit(x,y){
   const src=nextSource();if(!src)return;
   const r=hero.getBoundingClientRect();if(!r.width||!r.height)return;
-  const img=document.createElement('img');img.className='jp2-trail-image';img.alt='';img.draggable=false;img.decoding='async';
+  const img=document.createElement('img');img.className='jp2-trail-image';img.alt='';img.draggable=false;img.decoding='async';img.fetchPriority='low';
   img.style.left=(x-r.left)+'px';img.style.top=(y-r.top)+'px';img.style.setProperty('--jp2-angle',((index%5-2)*5)+'deg');
   // Start the lifetime only after a real image has loaded. Skip broken assets.
   img.style.animation='none';img.style.opacity='0';
@@ -2594,13 +2670,13 @@ function initTrail(){
   const dispose=()=>{clearTimeout(expire);img.remove();};
   img.addEventListener('load',()=>{if(!img.isConnected||started)return;started=true;img.style.removeProperty('animation');img.style.removeProperty('opacity');img.addEventListener('animationend',dispose,{once:true});setTimeout(dispose,1500);});
   img.addEventListener('error',()=>{failed.add(current);if(!img.isConnected)return;const replacement=nextSource();if(!replacement){dispose();return;}current=replacement;img.src=current;});
-  while(layer.children.length>=7)layer.firstElementChild.remove();layer.append(img);img.src=current;
+  while(layer.children.length>=5)layer.firstElementChild.remove();layer.append(img);img.src=current;
  }
  function move(event){
   if(motion.matches||!fine.matches||event.pointerType!=='mouse'||!hero.isConnected||hero.hasAttribute('data-no-trail'))return;
   if(event.target instanceof Element&&event.target.closest('a,button,input,select,textarea')){reset();return;}
   const now=performance.now(),x=event.clientX,y=event.clientY;
-  if(now-lastAt<85)return;
+  if(now-lastAt<140)return;
   if(lastX!==null&&Math.hypot(x-lastX,y-lastY)<42&&now-lastAt<360)return;
   lastAt=now;lastX=x;lastY=y;emit(x,y);
  }
@@ -2615,7 +2691,7 @@ function initGhost(){
 }
 function initParticles(){
  const footer=document.querySelector('footer'),wrap=footer?.querySelector('.wrap');if(!wrap||footer.hasAttribute('data-no-particles'))return;
- const brand=document.createElement('div');brand.className='jp2-particle-brand';const label=document.createElement('div');label.className='jp2-particle-label';label.textContent='JAMES PANTON';const canvas=document.createElement('canvas');canvas.className='jp2-particle-canvas';canvas.setAttribute('aria-hidden','true');brand.append(label,canvas);wrap.prepend(brand);
+ const brand=document.createElement('div');brand.className='jp2-particle-brand';const label=document.createElement('div');label.className='jp2-particle-label';label.textContent="LET’S BUILD.";const canvas=document.createElement('canvas');canvas.className='jp2-particle-canvas';canvas.setAttribute('aria-hidden','true');brand.append(label,canvas);wrap.prepend(brand);
  const ctx=canvas.getContext('2d');const sample=document.createElement('canvas'),sctx=sample.getContext('2d',{willReadFrequently:true});if(!ctx||!sctx)return;
  let points=[],w=0,h=0,raf=0,mx=-10000,my=-10000,visible=true,color='',size=2;const resetPointer=()=>{mx=my=-10000;wake();};
  function paint(){ctx.clearRect(0,0,w,h);ctx.fillStyle=color;for(const p of points)ctx.fillRect(p.x,p.y,size,size);}
@@ -2628,7 +2704,7 @@ function initParticles(){
  window.addEventListener('jp-theme-change',()=>{const next=getComputedStyle(brand).color;if(next!==color){color=next;if(visible)paint();}});measure();
 }
 // Fail independently: a missing or replaced section must not stop another module.
-for(const init of [initProgress,initJourney,initFooter,initTrail,initGhost,initParticles]){try{init();}catch(error){console.warn('Optional portfolio animation unavailable:',init.name,error);}}
+for(const init of [initProgress,initFooter,initTrail,initGhost,initParticles]){try{init();}catch(error){console.warn('Optional portfolio animation unavailable:',init.name,error);}}
 })();
 
 </script>
@@ -2654,6 +2730,7 @@ for(const init of [initProgress,initJourney,initFooter,initTrail,initGhost,initP
 </dialog>
 <div class="jp-project-nav" id="jpProjectNav" role="group" aria-label="Project navigation" hidden data-no-reveal>
 <button type="button" id="jpProjectPrev" aria-label="Previous project">←</button><div class="jp-project-nav__info"><span class="jp-project-nav__number" id="jpProjectNumber"></span><select id="jpProjectSelect" aria-label="Jump to project"></select><div class="jp-project-nav__progress" aria-hidden="true"><i></i></div></div><button type="button" id="jpProjectNext" aria-label="Next project">→</button>
+<a class="jp-skip-projects" href="#about">Skip projects <span aria-hidden="true">↓</span></a>
 </div>
 
 
@@ -2693,7 +2770,7 @@ for(const init of [initProgress,initJourney,initFooter,initTrail,initGhost,initP
   if(points.length!==cards.length)points=positions();let i=0;const trigger=scrollY+h+Math.min(170,Math.max(40,(innerHeight-h)*.23));points.forEach((p,j)=>{if(p-offset(cards[j])<=trigger)i=j;});index=i;const label=String(i+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');if(number.textContent!==label)number.textContent=label;if(document.activeElement!==select)select.value=String(i);prev.disabled=i===0;next.disabled=i===cards.length-1;nav.style.setProperty('--jp-project-progress',((i+1)/cards.length*100)+'%');
  }
  function schedule(){if(!raf)raf=requestAnimationFrame(update);}
- function jump(i){if(!cards[i])return;points=positions();const top=points[i]-(header?.offsetHeight||0)-12-offset(cards[i])+4;const distance=Math.abs(scrollY-top);window.scrollTo({top:Math.max(0,top),behavior:motion.matches||distance>innerHeight*2?'instant':'smooth'});schedule();}
+ function jump(i){if(!cards[i])return;section.dispatchEvent(new CustomEvent('jp-project-jump',{detail:i}));points=positions();const top=points[i]-(header?.offsetHeight||0)-12-offset(cards[i])+4;const distance=Math.abs(scrollY-top);window.scrollTo({top:Math.max(0,top),behavior:motion.matches||distance>innerHeight*2?'instant':'smooth'});schedule();}
  prev.addEventListener('click',()=>jump(index-1));next.addEventListener('click',()=>jump(index+1));select.addEventListener('change',()=>jump(Number(select.value)));select.addEventListener('blur',schedule);
  const refresh=()=>{points=positions();schedule();};window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',refresh,{passive:true});window.addEventListener('load',refresh,{once:true});document.fonts?.ready.then(refresh);motion.addEventListener?.('change',refresh);if('ResizeObserver'in window){const ro=new ResizeObserver(refresh);ro.observe(stack);ro.observe(document.body);if(header)ro.observe(header);}refresh();
 })();
@@ -2706,5 +2783,142 @@ for(const init of [initProgress,initJourney,initFooter,initTrail,initGhost,initP
  new IntersectionObserver(([e])=>{onscreen=e.isIntersecting;sync();}).observe(strip);document.addEventListener('visibilitychange',sync);sync();
 })();
 </script>
+
+<script>
+/* Independent assembly module: scroll position, not a timed animation. */
+(function initWebsiteAssembly(){
+ const section=document.getElementById('process');
+ if(!section?.classList.contains('jp-assembly')||section.hasAttribute('data-no-assembly'))return;
+ const panel=section.querySelector('.jpa-panel'),stage=section.querySelector('.jpa-stage');
+ if(!panel||!stage)return;
+ const header=document.querySelector('body > header');
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:640px)');
+ const phase=section.querySelector('.jpa-phase'),percent=section.querySelector('.jpa-percent');
+ const groups=[...stage.querySelectorAll('.jpa-art')].map(art=>({art,frame:art.querySelector('.jpa-frame'),parts:[...art.querySelectorAll('.jpa-fragment')].map(el=>({el,x:+el.dataset.x,y:+el.dataset.y,r:+el.dataset.r,s:+el.dataset.s,cx:+el.dataset.cx,cy:+el.dataset.cy,delay:+el.dataset.delay||0}))}));
+ const clamp=n=>Math.max(0,Math.min(1,n));
+ const ease=n=>n*n*(3-2*n);
+ let top=0,height=0,travel=1,raf=0,last=-1,lastGroup=-1,enabled=false;
+ function paint(progress){
+   const idx=mobile.matches?1:0;
+   if(Math.abs(progress-last)<.00015&&idx===lastGroup)return;
+   last=progress;lastGroup=idx;
+   const g=groups[idx];if(!g)return;
+   // Slightly offset each piece's arrival while keeping the movement reversible.
+   g.parts.forEach((p,i)=>{
+     const start=.015+p.delay*.24,end=.73+p.delay*.25;
+     const k=1-ease(clamp((progress-start)/(end-start)));
+     const scale=1-(1-p.s)*k;
+     const transform=`translate(${(p.x*k).toFixed(3)} ${(p.y*k).toFixed(3)}) translate(${p.cx} ${p.cy}) rotate(${(p.r*k).toFixed(3)}) scale(${scale.toFixed(5)}) translate(${-p.cx} ${-p.cy})`;
+     if(p.lastTransform!==transform){p.el.setAttribute('transform',transform);p.lastTransform=transform;}
+   });
+   // Zoom the actual browser mockup only after the fragments have gathered.
+   // The SVG keeps its aspect ratio; no stretching or clipping on short screens.
+   const camera=ease(clamp((progress-.78)/.22));
+   const from=idx===0?[0,0,1440,650]:[30,45,540,765];
+   const to=idx===0?[84,40,1272,576]:[80,83,442,692];
+   const view=from.map((v,i)=>(v+(to[i]-v)*camera).toFixed(3)).join(' ');if(g.lastView!==view){g.art.setAttribute('viewBox',view);g.lastView=view;}
+   g.frame?.setAttribute('opacity',String(ease(clamp((progress-.66)/.28))));
+   section.style.setProperty('--jpa-edge',(1-ease(clamp((progress-.60)/.38))).toFixed(3));
+   section.style.setProperty('--jpa-progress',progress.toFixed(4));
+   section.style.setProperty('--jpa-finished',progress>=.9999?'1':'0');
+   const label=Math.round(progress*100)+'%',state=progress<.08?'Fragments':progress<.93?'Assembling':'Assembled';
+   if(percent&&percent.textContent!==label)percent.textContent=label;
+   if(phase&&phase.textContent!==state)phase.textContent=state;
+ }
+ function render(){
+   raf=0;if(!section.isConnected)return;
+   if(!enabled){paint(1);return;}
+   const rect=section.getBoundingClientRect();
+   paint(clamp((top-rect.top)/travel));
+ }
+ function schedule(){if(!raf)raf=requestAnimationFrame(render);}
+ function measure(){
+   if(!section.isConnected)return;
+   top=header?.offsetHeight||0;
+   height=Math.max(0,document.documentElement.clientHeight-top);
+   enabled=!motion.matches&&height>=280&&CSS.supports('overflow','clip');
+   section.classList.toggle('jpa-active',enabled);
+   if(enabled){
+     travel=Math.round(Math.max(960,height*2.25));
+     section.style.setProperty('--jpa-top',top+'px');section.style.setProperty('--jpa-height',height+'px');section.style.setProperty('--jpa-travel',travel+'px');
+   }
+   last=-1;render();
+ }
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',measure,{passive:true});
+ window.addEventListener('load',measure,{once:true});motion.addEventListener?.('change',measure);mobile.addEventListener?.('change',measure);
+ if(header&&'ResizeObserver'in window)new ResizeObserver(measure).observe(header);
+ measure();
+})();
+</script>
+
+
+<script>
+(function initSkipProjects(){
+ const links=[...document.querySelectorAll('.jp-skip-projects')];
+ if(!links.length)return;
+ function destination(){
+   const projects=document.getElementById('projects');
+   if(!projects)return null;
+   let el=projects.nextElementSibling;
+   while(el){if(el.matches('section[id]')&&!el.hidden)return el;el=el.nextElementSibling;}
+   return document.getElementById('about')||document.getElementById('contact');
+ }
+ function refresh(){const target=destination();links.forEach(link=>{link.hidden=!target;if(target)link.setAttribute('href','#'+target.id);});}
+ refresh();
+ links.forEach(link=>link.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   const target=destination();if(!target)return;
+   event.preventDefault();
+   const header=document.querySelector('body > header');
+   const top=target.getBoundingClientRect().top+window.scrollY-(header?.offsetHeight||0);
+   // Instant jump avoids traversing the entire long stacking sequence.
+   window.scrollTo({top:Math.max(0,top),behavior:'instant'});
+   const hash='#'+target.id;if(location.hash!==hash){try{history.pushState(null,'',hash);}catch(e){}}
+   const focus=target.querySelector('h2,h1,h3')||target;
+   if(!focus.hasAttribute('tabindex')){focus.setAttribute('tabindex','-1');focus.addEventListener('blur',()=>focus.removeAttribute('tabindex'),{once:true});}
+   focus.focus({preventScroll:true});
+   window.dispatchEvent(new Event('scroll'));
+ }));
+})();
+</script>
+
+
+<script>
+(function initImagePerformance(){
+ const hero=document.querySelector('#top.hero'),heroImage=hero?.querySelector('.mock-shot');
+ const images=[...document.querySelectorAll('#projects .work-art img')];
+ const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ const constrained=()=>!!(connection?.saveData||/^(slow-2g|2g|3g)$/.test(connection?.effectiveType||''));
+ const requestImage=(img,priority='auto')=>{if(!img||img.complete&&img.naturalWidth)return;if(img.fetchPriority!=='high'||priority==='high')img.fetchPriority=priority;img.loading='eager';};
+ images.forEach(img=>{
+   const art=img.parentElement;
+   if(!art)return;
+   const update=()=>{art.classList.remove('jp-image-pending');art.classList.toggle('jp-image-ready',img.naturalWidth>0);};
+   if(!img.complete)art.classList.add('jp-image-pending');
+   img.addEventListener('load',update);img.addEventListener('error',update);
+   if(img.complete)update();
+ });
+ if('IntersectionObserver'in window){
+   const near=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).forEach(({target})=>{
+     const i=images.indexOf(target);requestImage(target);if(!constrained())requestImage(images[i+1],'low');near.unobserve(target);
+   });},{rootMargin:constrained()?'350px 0px':'1200px 0px'});
+   images.forEach(img=>near.observe(img));
+   if(hero){const floats=[...hero.querySelectorAll('.h-cert')];let visible=false;const sync=()=>floats.forEach(el=>{el.style.animationPlayState=visible&&!document.hidden?'running':'paused';});new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync();}).observe(hero);document.addEventListener('visibilitychange',sync);sync();}
+ }
+ // Explicit jumps should request the destination screenshot immediately.
+ document.getElementById('projects')?.addEventListener('jp-project-jump',e=>{const i=e.detail;requestImage(images[i],'high');if(!constrained())requestImage(images[i+1],'low');});
+ // After the hero is available, warm the first two projects one at a time on idle.
+ const idle=fn=>typeof requestIdleCallback==='function'?requestIdleCallback(fn,{timeout:1200}):setTimeout(fn,250);
+ let started=false;
+ function warm(){if(started||constrained())return;started=true;idle(()=>{
+   const first=images[0];if(!first)return;
+   if(first.complete){requestImage(images[1],'low');return;}
+   const next=()=>{first.removeEventListener('load',next);first.removeEventListener('error',next);if(!constrained())idle(()=>requestImage(images[1],'low'));};
+   first.addEventListener('load',next);first.addEventListener('error',next);requestImage(first,'low');
+ });}
+ if(!heroImage||heroImage.complete)warm();else{heroImage.addEventListener('load',warm,{once:true});heroImage.addEventListener('error',warm,{once:true});}
+})();
+</script>
+
 </body>
 </html>
